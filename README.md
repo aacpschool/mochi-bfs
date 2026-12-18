@@ -41,19 +41,19 @@ $$
 截至 2026-12-18，這份研究得到
 
 ```math
-\boxed{20.278922534816666\%\ \le R_*\le\ 22.998953825\%}.
+\boxed{20.278922534816666\%\ \le R_*\le\ 22.979296875\%}.
 ```
 
-下界的小數向下截取。兩界相差約 **2.72003129 個百分點**，$`R_*`$ 的精確數值仍未知。
+下界的小數向下截取。最近一次[改善](studies/crest/README.md)約 $2.27\times10^{-30}$ 個百分點，在此顯示精度下看不出來。兩界相差約 **2.70037434 個百分點**，$`R_*`$ 的精確數值仍未知。
 
 | 想知道什麼 | 結論與證明 |
 |---|---|
 | 為什麼有一個共同的極限？ | [正方形與角落起點](studies/limit/README.md)都收斂到同一個值。極窄的長方形另見[短邊條件](studies/crossings/README.md)。 |
 | 如何超過五分之一？ | [斜向分岔](studies/diamond/README.md)給出漸近構造。[原賽可輸出的盤面](studies/flex/README.md)在 $5645\times5645$ 格裡，第 13,896 回合拿到 6,376,492 顆。 |
-| 最新下界怎麼來的？ | [兩支各提早兩步](studies/summit/README.md)，逐層拼接，再由[獨立驗證器](studies/summit/verify.py)核對每次合併。 |
-| 如何限制任何盤面的得分？ | [全域上界](studies/stone/README.md)把可能的局部標記分類，以整數逐一驗算。[歷史比較表](studies/overnight/README.md)整理每一步的改善。 |
+| 最新下界怎麼來的？ | [重排分岔](studies/crest/README.md)，第 97 層多 4 顆。一路到第 352 層，這套拼法有 [557 次刷新紀錄](studies/crest/crest.html)，都能[獨立驗算](studies/crest/verify.py)。 |
+| 如何限制任何盤面的得分？ | [全域上界](studies/nook/README.md)把高分視窗從 4×4 逐層拼到 7×7，利用相鄰兩窗重建缺角。[互動小圖](studies/nook/nook.html)可以試算。[歷史比較表](studies/overnight/README.md)整理每一步的改善。 |
 | Thue–Morse 序列為何出現？ | [五種符號與精確級數](studies/signal/README.md)用它辨別時間差。這個證明沒有要求最佳盤面本身呈現這個序列。 |
-| 現在研究到哪裡？ | [固定斜框的 271,357,114 種末層](studies/plume/README.md)給出第五、第六個新位置的代價，還能用三問推斷必經的中線格。此分類有額外條件，不能當作全域上界。 |
+| 現在研究到哪裡？ | [放開第 21 回合仍最多 131 顆](studies/lantern/README.md)，恰有 96 種滿分末層。換到[最多 69 個新位置](studies/ford/README.md)時，必經一段能反著走的路。 |
 
 ## 動手試試
 
@@ -69,12 +69,12 @@ python3 tools/check.py
 
 ## 一起研究
 
-[四個待解問題](OPEN_PROBLEMS.md)分成兩組。喜歡小盤搜尋，可以試著在固定斜框裡找到第七個新位置，或把第 38 回合推到 132 顆。想直接縮小漸近密度的範圍，可以挑戰 20.28% 的下界，或改進現有的全域上界。
+[待解問題](OPEN_PROBLEMS.md)分成兩組。喜歡小盤搜尋，可以從[69 個新位置](studies/ford/ford.html)挑戰多留一個舊位置，或從[第 21 回合的 575 種走法](studies/lantern/lantern.html)再往前放開兩回合，挑戰 132 顆。想直接縮小漸近密度的範圍，可以挑戰 20.28% 的下界，或改進現有的全域上界。
 
-第一次參加，可以先驗[這張有六個新位置的盤面](studies/plume/six0.txt)。改幾格再跑一次，看看總顆數和新位置數是否一起增加。
+第一次參加，可以先驗[這張有九個新位置的盤面](studies/harbor/nine.txt)。改幾格再跑一次，看看總顆數和新位置數是否一起增加。
 
 ```bash
-python3 -B tools/frame.py studies/plume/six0.txt
+python3 -B tools/frame.py studies/harbor/nine.txt
 ```
 
 [共同研究指南](CONTRIBUTING.md)說明如何提交盤面、證明、排除結果或驗證錯誤。討論時用「086 plume」這樣的編號與目錄名，就能找到同一篇研究。
@@ -83,7 +83,7 @@ python3 -B tools/frame.py studies/plume/six0.txt
 
 - 想看猜想怎麼被推翻，可以從[超過六分之一的那一格](studies/sixth/README.md)讀到[突破五分之一](studies/diamond/README.md)。
 - 想找更好的圖，可以先試[兩個 79 顆的構造](studies/summit/README.md)，再看[第 72 顆](studies/north/README.md)和[131 顆的兩群排法](studies/latch/README.md)。
-- 想研究上界，可以從[相鄰視窗](studies/flow/README.md)讀到[最後兩步的放寬](studies/routes/README.md)，再核對[倒數第 21 步](studies/stone/README.md)。
+- 想研究上界，可以從[相鄰視窗](studies/flow/README.md)讀到[最後兩步的放寬](studies/routes/README.md)，再核對[倒數第 21 步](studies/stone/README.md)、[逐層拼窗](studies/loft/README.md)與[缺角估計](studies/nook/README.md)。
 
 ## 來源與範圍
 

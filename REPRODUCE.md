@@ -18,10 +18,22 @@ python3 tools/check.py
 
 ## 檢查自己畫的斜框
 
-針對[問題 Q1、Q2](OPEN_PROBLEMS.md)，可直接檢查一張盤面。把指令末尾的路徑換成你自己的檔案即可。
+針對[問題 Q1d 與 Q2b](OPEN_PROBLEMS.md)，可直接檢查一張盤面。把指令末尾的路徑換成你自己的檔案即可。
 
 ```bash
 python3 -B tools/frame.py studies/plume/six0.txt
+```
+
+若要放開第 21 回合，可以加上 `--free-l20`。這個模式只列總分、第 21 回合的位置及缺少的原位，仍檢查第 19 回合。
+
+```bash
+python3 -B tools/frame.py --free-l20 studies/lantern/both.txt
+```
+
+要連第 19 回合也放開，改用 `--free-l18`。這個模式保留前九格的早到要求，列出總分、第 19 和第 21 回合的位置。
+
+```bash
+python3 -B tools/frame.py --free-l18 studies/lantern/early.txt
 ```
 
 輸入沿用 [086 的盤面](studies/plume/six0.txt)。原點自動加入，不寫尺寸與起點。第 $i$ 列對應斜座標 $i=1,\ldots,29$，依序寫出 $-19$ 至 $19$ 中與 $i$ 同奇偶的 $j$。因此奇數列長 20，偶數列長 19。`#` 可走，`.` 留空。
@@ -35,14 +47,23 @@ python3 -B tools/frame.py studies/plume/six0.txt
 | 目標 | 指令 | 成功時要看到什麼 |
 |---|---|---|
 | [原賽大盤](studies/flex/README.md) | `(cd studies/flex && bash run.sh)` | 兩張盤面都超過 20%，佇列與位元模擬一致。 |
-| [漸近下界](studies/summit/README.md) | `(cd studies/summit && python3 -B verify.py)` | 兩種第 96 層構造得到相同分數，最後顯示 `All independent checks passed.` |
-| [全域上界](studies/stone/README.md) | `(cd studies/stone && python3 -B verify.py)` | 重新解壓、編譯並枚舉，結果為 `919958153/4000000000`。 |
+| [漸近下界與分岔拼法的極限](studies/crest/README.md) | `(cd studies/crest && python3 -B verify.py)` | `candidate packs 21303 records 557` 和 `All checks passed.`。加 `--lower` 可只驗構造。 |
+| [第 96 層下界](studies/summit/README.md) | `(cd studies/summit && python3 -B verify.py)` | 兩種第 96 層構造得到相同分數，最後顯示 `All independent checks passed.` |
+| [逐層拼窗](studies/loft/README.md) | `(cd studies/loft && python3 -B verify.py)` | 重新解壓、編譯並枚舉，結果為 `588413/2560000`。 |
+| [全域上界](studies/nook/README.md) | `python3 -B studies/nook/verify.py` | 比對四份報告，得到 `58827/256000`。加 `--quick` 可只跑三色小圖與報告算術。 |
 | [固定斜框](studies/plume/README.md) | `(cd studies/plume && bash replay.sh)` | `all 2 271357114` 和 `Only optimal first probe [(29, -1)]`。 |
+| [固定斜框的加枝上限](studies/sprout/README.md) | `python3 -B studies/sprout/verify.py` | 實盤 2,160 組，720 個上界全部吻合，依序得到 4、4、5、6、8。 |
+| [放開第 23 回合和外邊](studies/harbor/README.md) | `python3 -B studies/harbor/verify.py` | 144 組上下界相符，20 組繞路可多拿一顆，總數最多 131。加 `--examples` 可只驗盤面和分區。 |
+| [新位置上限的所有等號](studies/wharf/README.md) | `python3 -B studies/wharf/verify.py` | 逐組核對七組加枝的 85 種配對，得到 `All seven sets match exactly.`。加 `--examples` 可快驗 90 張實盤和分區。 |
+| [第 21 回合自由](studies/lantern/README.md) | `python3 -B studies/lantern/verify.py` | 575 種排法都有實盤，四個上限是 131、130、130、129。加 `--examples` 可只驗盤面、可達範圍和分區。 |
+| [69 個新位置的兩條路](studies/ford/README.md) | `python3 -B studies/ford/verify.py` | 對上 132 種讓格數和 25 張反向實盤。加 `--examples` 可快驗幾何、實盤與儲存的上界。 |
 | [歷史上界的變化](studies/overnight/README.md) | `(cd studies/overnight && python3 -B interval.py)` | 讀入 14 份整數報告。這張歷史表使用當時的 pivot 下界。 |
 
 ### 下界怎麼驗？
 
-[verify.py](studies/summit/verify.py) 逐一檢查小盤面與模組的合併，利用重複結構驗算大盤的總數。第 96 層的下界是
+[091 的驗證器](studies/crest/verify.py) 對 4,371 張基本圖跑 BFS，再沿著共用的 11,107 個節點重算 557 組八圖。第 352 層的 [完整分數](studies/crest/checks.txt) 由最後一組的 `total` 除以 $8W_0B_0$ 得到。接著 [upper.py](studies/crest/upper.py) 檢查任意樹形，證明這套拼法的極限與新下界相差至多 $10^{-106}$ 個百分點。這一步的上界只適用於該家族。整套重跑約 10 至 15 秒，另跑 `(cd studies/crest && python3 -B find.py)` 可重建證書。
+
+作為比較，[076 的驗證器](studies/summit/verify.py) 算出的第 96 層下界是
 
 $$
 \frac{1875540489953098994293643422263}{9248718647319666452716314411088}.
@@ -52,7 +73,19 @@ $$
 
 ### 上界怎麼驗？
 
-[verify.py](studies/stone/verify.py) 會從兩個 .xz 檔還原整數表。這是耗時最長的核心檢查，包含 1,847,613,186 種距離標記。只想核對最後換算時，可讀[完整報告](studies/stone/upper-report.txt)末段。取三個整數上限的最大值 1,839,916,306，直接除以 8,000,000,000 即得 22.998953825%。原報告最後一行另採先進位的舊格式，較精確的數值見[換算結果](studies/stone/exact-report.txt)。
+[090 的驗證器](studies/nook/verify.py) 解開四張係數表，重跑三色小圖、實盤、座標與完整枚舉。它沿用 [055](studies/stone/README.md) 的 1,847,613,186 種距離標記，重算邊長 5、6、7 的費用和上限，並把 4,741 類帶缺角的 6×6 窗送進下一輪。Apple Silicon 上完整重算約需 8 分鐘，視負載而定。
+
+只想核對數值時，可讀[完整報告](studies/nook/upper-report.txt)最後三個 `upper`。每多拼一次，分母乘四。最後得到 $29413500000/128000000000=58827/256000$，即 22.979296875%。
+
+### 斜框的 131 顆怎麼驗？
+
+[089 的輕量驗證](studies/harbor/verify.py) 加上 `--examples` 只需要 Python 標準函式庫。省略此參數就會編譯三支 C++17 程式，從空表重建[全部上界](studies/harbor/checks.txt)。每個掃描程序的兩張主表合計約 1.52 GiB。在 Apple Silicon 上以 `--jobs 2` 同時跑兩批下段，實測約 50 分鐘，實際耗時依機器及其他負載而異。
+
+[092 的驗證器](studies/wharf/verify.py) 另記錄同一最高分下所有新位置數。每個掃描程序兩張主表合計約 2.02 GiB，另請留 2 GiB 暫存空間。加 `--jobs 2` 在同一台機器實測約 40 分鐘。
+
+[093 的驗證器](studies/lantern/verify.py) 把九種時間放在同一張分數表。上段主表合計約 3.1 GiB，下段每批約 1.6 GiB，另需分數表和約 1 GiB 暫存空間。下段可加 `--jobs 2` 同時跑兩批。
+
+[094 的驗證器](studies/ford/verify.py) 在每份邊界保存一整條新舊位置取捨曲線，單批主表最多約 4.03 GiB，另需曲線表與暫存檔。重算要數小時，記憶體足夠時可加 `--jobs 2` 同時跑兩批下段。
 
 ### 兩億多種末層怎麼驗？
 

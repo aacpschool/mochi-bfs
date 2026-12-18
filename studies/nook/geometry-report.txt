@@ -1,0 +1,3 @@
+reduced boards 459 deleted 67305 real terminals 3259 virtual terminals 9336
+non-root windows 61648 small diagrams 246592
+large windows 51943

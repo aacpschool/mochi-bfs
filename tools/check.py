@@ -61,27 +61,104 @@ def boards():
 
 
 def frames():
-    for name, expected in [("base", (131, 131, 0, 0)), ("six0", (126, 120, 6, 3)),
-                           ("six1", (126, 120, 6, 3))]:
-        rows = (DATA / "plume" / (name + ".txt")).read_text().splitlines()
+    cases = [
+        ("plume", "base", (131, 131, 0, 0)),
+        ("plume", "six0", (126, 120, 6, 3)),
+        ("plume", "six1", (126, 120, 6, 3)),
+        ("sprout", "six", (128, 122, 6, 3)),
+        ("sprout", "seven", (128, 121, 7, 4)),
+        ("sprout", "eight", (127, 119, 8, 4)),
+        ("harbor", "nine", (127, 118, 9, 5)),
+        ("wharf", "last", (125, 90, 35, 31)),
+        ("wharf", "forty", (124, 84, 40, 37)),
+        ("ford", "first", (123, 82, 41, 39)),
+        ("ford", "high", (94, 25, 69, 101)),
+        ("ford", "back", (92, 23, 69, 103)),
+        ("ford", "pure", (69, 0, 69, 127)),
+        ("ford", "last", (65, 0, 65, 131)),
+    ]
+    for slug, name, expected in cases:
+        rows = (DATA / slug / (name + ".txt")).read_text().splitlines()
         scores = frame.score(rows)
         require(tuple(scores[k] for k in ("F", "old", "M", "e")) == expected, name)
-    print("Fixed-frame examples verified  base, six0, six1")
+    print("Fixed-frame examples verified ", ", ".join(name for _, name, _ in cases))
+    relaxed = (DATA / "lantern/both.txt").read_text().splitlines()
+    result = frame.score(relaxed, free_l20=True)
+    require(result == {"F": 129, "L20": [(12, 4), (12, 6), (14, -6), (14, -4)],
+                       "missing": [(14, 6), (16, -6)]}, "free L20")
+    try:
+        frame.score(relaxed)
+    except ValueError as error:
+        require("distance 20" in str(error), "fixed L20 diagnostic")
+    else:
+        raise AssertionError("A fixed-L20 board must retain both roots")
+    early = (DATA / "lantern/early.txt").read_text().splitlines()
+    require(frame.score(early, free_l18=True) == {
+        "F": 130, "L18": [(12, 4), (14, 4), (16, -4)], "L20": [(12, 6), (16, -6)]
+    }, "free L18")
+    try:
+        frame.score(early, free_l20=True)
+    except ValueError as error:
+        require("distance 18" in str(error), "fixed L18 diagnostic")
+    else:
+        raise AssertionError("Free L20 must keep the L18 check")
+    print("Relaxed frame examples verified  129 with both roots absent, 130 after adding an L18 cell")
+
+
+def overlap(slug, expected):
+    report = (DATA / f"{slug}/upper-report.txt").read_text()
+    widths = re.findall(r"^width (\d+) bias (\d+) cap (\d+)$", report, re.M)
+    limits = re.findall(r"^missing (\d+) excluded (\d+) listed (\d+) high (\d+)$", report, re.M)
+    bounds = re.findall(r"^upper (\d+)/(\d+)$", report, re.M)
+    require(len(widths) == len(limits) == len(bounds) == 3, "three overlaps")
+    offset, denominator = 405000000, 2 * 10**9
+    excess = int(re.search(r"small cap \d+ reached (\d+)", report)[1]) - offset
+    for n, (step, scores, result) in enumerate(zip(widths, limits, bounds), 5):
+        width, bias, cap = map(int, step)
+        missing, excluded, listed, positive = map(int, scores)
+        require(width == n and cap > 0 and 3 * excess <= missing <= bias, "missing corner")
+        require(excluded <= bias and (positive > 0) == (listed > bias), "overlap threshold")
+        if slug == "nook" and n >= 6:
+            require(missing == max(3 * excess, 2 * excess + cap), "two or three windows")
+            require(n != 7 or positive == 0, "no positive windows at width seven")
+        offset, denominator = 4 * offset + bias, 4 * denominator
+        excess = max(0, listed - bias)
+        require(tuple(map(int, result)) == (offset + excess, denominator), "overlap bound")
+    hi = Fraction(offset + excess, denominator)
+    record = (DATA / f"{slug}/exact-report.txt").read_text().strip()
+    require(record == f"upper {hi}" and hi == expected, f"{slug} report")
+    return hi
 
 
 def interval():
     log = (DATA / "summit/checks.txt").read_text()
     lo = Fraction(1875540489953098994293643422263, 9248718647319666452716314411088)
     require(log.count("ratio " + str(lo) + " percent") == 2, "two lower certificates")
+    crest = (DATA / "crest/checks.txt").read_text()
+    packs = re.findall(r"^record (\d+) height (\d+) W (\d+) B (\d+) D \d+\ntotal (\d+)$", crest, re.M)
+    require(len(packs) == 2, "first and last records")
+    first, height, w, b, n = map(int, packs[0])
+    require((first, height) == (1, 97) and n - 8*w*b*lo == 4, "first gain")
+    last, height, w, b, n = map(int, packs[1])
+    require((last, height) == (557, 352) and "candidate packs 21303 records 557" in crest,
+            "arbitrary tree enumeration")
+    lo = Fraction(n, 8*w*b)
+    cap = lo + Fraction(1, 10**108)
+    require(f"lower {lo}\n" in crest and f"family upper {cap}\n" in crest
+            and int(lo * 10**107) == int(cap * 10**107) and cap < Fraction(507, 2500),
+            "restricted family interval")
     report = (DATA / "stone/upper-report.txt").read_text()
     vals = [int(re.search(word + r" bound (\d+)", report)[1])
             for word in ("missing", "skipped", "listed")]
     hi = Fraction(max(vals), 8 * 10**9)
     record = (DATA / "stone/exact-report.txt").read_text().strip()
     require(record == f"upper {hi}" and hi == Fraction(919958153, 4000000000), "upper report")
-    require(Fraction(1, 5) < lo < hi < Fraction(23, 100), "interval")
+    stone = hi
+    previous = overlap("loft", Fraction(588413, 2560000))
+    hi = overlap("nook", Fraction(58827, 256000))
+    require(Fraction(1, 5) < lo < hi < previous < stone < Fraction(23, 100), "interval")
     with localcontext() as ctx:
-        ctx.prec = 30
+        ctx.prec = 36
         for k, x in [("lower", lo), ("upper", hi)]:
             print(k, 100 * Decimal(x.numerator) / x.denominator, "%")
     print("Report arithmetic only. See REPRODUCE.md for full verification.")

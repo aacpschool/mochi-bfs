@@ -1,0 +1,83 @@
+Verified 96 reference sets and 143 old sites.
+Four-neighbour BFS witnesses: 85
+Achieved e: 0 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31
+One point below maximum: 36 37 38 39 40
+Checked both cuts, all three cases and label ranges from the original grid.
+top size 135759 best 31 peak 12697798 visits 107831014
+cut8-0 input 135759 distinct 135759 kept 44678
+part-8-0-1-0 size 240062 best 61 peak 21605471 visits 203283216
+side8-0 input 240062 distinct 240062 kept 115349
+top size 197775 best 30 peak 20069601 visits 178831045
+cut8-1 input 197775 distinct 197775 kept 68170
+part-8-1-1-0 size 238850 best 61 peak 40445093 visits 374150850
+side8-1 input 238850 distinct 238850 kept 115851
+top size 144742 best 31 peak 19512093 visits 171363747
+cut8-2 input 144742 distinct 144742 kept 59617
+part-8-2-4-0 size 198866 best 60 peak 29858604 visits 271389005
+part-8-2-4-1 size 198866 best 60 peak 29100695 visits 264036514
+part-8-2-4-2 size 198866 best 60 peak 27305041 visits 250761401
+part-8-2-4-3 size 198866 best 61 peak 30195099 visits 273394644
+side8-2 input 795464 distinct 198866 kept 95309
+side8 input 326509 distinct 123019 kept 115066
+top size 135759 best 31 peak 12697798 visits 107831014
+cut7-0 input 135759 distinct 135759 kept 44596
+part-7-0-20-0 size 1613022 best 65 peak 38729135 visits 508324101
+part-7-0-20-10 size 1613022 best 64 peak 33132375 visits 462410118
+part-7-0-10-1 size 1613022 best 64 peak 17902370 visits 310796684
+part-7-0-10-2 size 1613022 best 63 peak 14490457 visits 276986572
+part-7-0-10-3 size 1613022 best 64 peak 23499960 visits 372199950
+part-7-0-10-4 size 1613022 best 65 peak 23204289 visits 358343145
+part-7-0-10-5 size 1613022 best 62 peak 13332239 visits 252455618
+part-7-0-10-6 size 1613022 best 65 peak 14190075 visits 267056288
+part-7-0-10-7 size 1613022 best 65 peak 18992219 visits 318320001
+part-7-0-10-8 size 1613022 best 65 peak 23620768 visits 363821474
+part-7-0-10-9 size 1613022 best 63 peak 14274062 visits 262628348
+side7-0 input 17743242 distinct 1613022 kept 635652
+top size 197775 best 30 peak 20069601 visits 178831045
+cut7-1 input 197775 distinct 197775 kept 68140
+part-7-1-48-0 size 1606958 best 64 peak 33257364 visits 485644918
+part-7-1-48-24 size 1601185 best 61 peak 5277178 visits 110729535
+part-7-1-24-12 size 1604069 best 64 peak 25886961 visits 421397323
+part-7-1-12-1 size 1606958 best 64 peak 33839965 visits 522133560
+part-7-1-24-2 size 1604069 best 64 peak 20127410 visits 325718335
+part-7-1-24-14 size 1606958 best 64 peak 34318701 visits 499550512
+part-7-1-12-3 size 1606958 best 63 peak 21257771 visits 376547781
+part-7-1-12-4 size 1604069 best 64 peak 42543162 visits 606314351
+part-7-1-12-5 size 1606958 best 64 peak 28173828 visits 464422369
+part-7-1-12-6 size 1606958 best 64 peak 41599225 visits 595273731
+part-7-1-12-7 size 1604069 best 64 peak 33269862 visits 509554358
+part-7-1-12-8 size 1606958 best 65 peak 38188139 visits 546677443
+part-7-1-12-9 size 1606958 best 64 peak 31978443 visits 500682705
+part-7-1-12-10 size 1606958 best 64 peak 44059169 visits 642623691
+part-7-1-12-11 size 1606958 best 64 peak 35204192 visits 541531228
+side7-1 input 24087041 distinct 1606958 kept 632877
+top size 144742 best 31 peak 19512093 visits 171363747
+cut7-2 input 144742 distinct 144742 kept 59407
+part-7-2-14-0 size 1207984 best 63 peak 21233011 visits 248745655
+part-7-2-14-1 size 1207582 best 62 peak 26821188 visits 302798376
+part-7-2-14-2 size 1207582 best 63 peak 22199240 visits 258488514
+part-7-2-14-3 size 1021783 best 63 peak 22001606 visits 247016627
+part-7-2-14-4 size 1207582 best 62 peak 23145308 visits 267281040
+part-7-2-14-5 size 977847 best 61 peak 19333727 visits 219229741
+part-7-2-14-6 size 1212962 best 62 peak 23595122 visits 272397970
+part-7-2-14-7 size 977654 best 61 peak 18903790 visits 214485507
+part-7-2-14-8 size 1230018 best 60 peak 27178498 visits 308724995
+part-7-2-14-9 size 976346 best 60 peak 20337005 visits 227727493
+part-7-2-14-10 size 1261933 best 61 peak 29937993 visits 338959485
+part-7-2-14-11 size 976874 best 61 peak 22589235 visits 249307460
+part-7-2-14-12 size 1319021 best 62 peak 29996610 visits 342048476
+part-7-2-14-13 size 983887 best 65 peak 25357117 visits 276373550
+side7-2 input 15769055 distinct 1322585 kept 532330
+side7 input 1800859 distinct 698474 kept 634853
+keys 34928 187301
+right cap 72 steps 193728
+left steps 39879327 records 1228811
+right steps 11133573 matched 56707
+pair 3 3 cap 131 M 4
+pair 3 7 cap 131 M 4 9 10 11 12 13 14 15
+pair 3 11 cap 132 M 8 9 10 11
+pair 7 3 cap 131 M 4
+pair 7 7 cap 131 M 4 9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35
+pair 7 11 cap 132 M 8 9 10 11 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34 35
+pair 11 7 cap 132 M 14 15 16 17 18 19 20 21 22 23 24 25 26 27 28 29 30 31 32 33 34
+All seven sets match exactly.

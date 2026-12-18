@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>走到第 69 個新位置 · 094 ford</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f6f4ec;--ink:#173636;--soft:#526461;--line:#dadfd5;--leaf:#146050;--mint:#e1f2e7;--orange:#d95a20;--ocean:#296592}
+body{background:var(--paper);font:16px/1.55 system-ui,"PingFang TC","Noto Sans TC",sans-serif;color:var(--ink);margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1180px;margin:auto;padding:28px 26px 40px}
+header,.bar,.tools,.legend,.title{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.title{justify-content:space-between}
+h1,h2,p{margin:0}
+header{margin-bottom:18px}
+header p{font-size:.76rem;letter-spacing:.14em;color:var(--leaf);font-weight:750;margin-bottom:3px}
+h1{font-size:clamp(1.65rem,3vw,2.2rem);line-height:1.3;letter-spacing:-.025em}
+h2{font-size:1.05rem}
+.layout{display:grid;grid-template-columns:1fr 1.12fr;gap:18px;align-items:start}
+section{background:#fffefa;padding:20px 22px;border:1px solid var(--line);border-radius:18px;min-width:0}
+.small,footer{font-size:.87rem;color:var(--soft)}
+button,a,input{font:inherit;color:inherit}
+button,a{font-size:.9rem;cursor:pointer;font-weight:600;background:#fffefa;border:1px solid #c5d1c8;border-radius:9px;padding:7px 12px;line-height:1.42;text-decoration:none}
+button:hover,a:hover{background:var(--mint);border-color:var(--leaf)}
+button[aria-pressed=true],button.active{background:var(--leaf);color:white;border-color:var(--leaf)}
+button:disabled{color:#9aa49d;background:#f5f6f3;cursor:default;border-color:var(--line)}
+:focus-visible{outline:3px solid #d77a34;outline-offset:3px}
+input[type=range]{margin:0;flex:1;min-width:54px;height:34px;accent-color:var(--leaf);cursor:ew-resize}
+input[type=number]{font-weight:750;font-size:1.08rem;width:70px;border:1px solid #bacdc1;border-radius:8px;padding:5px 3px 5px 7px;background:#fff}
+.chart{display:block;width:100%;touch-action:pan-y;cursor:crosshair;margin-top:4px;overflow:visible}
+.metrics{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;border-block:1px solid var(--line);margin:15px 0 14px;padding:13px 0}
+.metric{text-align:center;font-size:.83rem;font-weight:600;color:var(--soft)}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric b{display:block;color:var(--ink);font-size:1.9rem;font-weight:730;line-height:1.3}
+#fresh{color:#c8450f}
+#kept{color:var(--ocean)}
+#blocked{color:#755875}
+#summary{margin-top:6px;min-height:3.1em}
+#cross{border-top:1px solid var(--line);padding-top:12px;margin-top:12px}
+#cross .tools{margin:0 0 4px}#cross p{font-size:.84rem;color:#46645c}
+.step{display:flex;align-items:center;gap:8px}
+.step button{font-size:1.15rem;width:35px;height:35px;padding:0}
+.tools{gap:6px;margin:8px 0 0}
+.tools button{padding:5px 10px;font-size:.85rem}
+#board{display:block;width:100%;touch-action:manipulation;cursor:crosshair;margin:6px auto 2px;overflow:visible}
+#info{font-size:.88rem;color:#26594d;background:#eaf4ec;padding:8px 12px;border-radius:9px;min-height:2.7em}
+.legend{gap:6px 15px;font-size:.84rem;color:var(--soft);margin:10px 0 8px}
+.legend span{display:inline-flex;gap:5px;align-items:center}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:50%}
+i.new{background:var(--orange)}
+i.old{background:var(--ocean);border-radius:2px;transform:rotate(45deg);margin:0 2px}
+i.added{border:2px solid var(--leaf)}
+i.banned{font-style:normal;color:#815880;font-size:18px;font-weight:bold;line-height:9px}
+i.empty{border:1.5px dashed #667781}
+.round{display:flex;align-items:center;gap:12px;font-size:.94rem}
+.round strong{display:inline-block;text-align:center;min-width:2ch}
+#rounds{margin-top:3px}
+#rounds button{font-size:.82rem;padding:4px 8px}
+footer{margin-top:16px;line-height:1.8}
+.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+@media(max-width:900px){main{max-width:640px;padding:18px 16px}.layout{grid-template-columns:1fr;gap:12px}#summary{min-height:0}}
+@media(max-width:510px){#jump{display:grid;grid-template-columns:repeat(3,1fr)}section{padding:15px 14px;border-radius:15px}main{padding:16px 10px 26px}.metric{font-size:.77rem}.metric b{font-size:1.63rem}button,a{font-size:.84rem}.bar{gap:6px}.step{gap:4px}.legend{font-size:.77rem;gap:6px 10px}.small,footer{font-size:.82rem}header{margin-bottom:12px}.tools button{padding:6px 8px}}
+</style>
+<main>
+<header>
+<div><p>094　DUNE　/　固定斜框</p><h1>走到第 69 個新位置</h1></div>
+<a id="download" download="ford.txt">下載這張盤面 ↓</a>
+</header>
+<div class="layout">
+<section>
+<div class="title"><h2>多讓幾格，能換到幾個新位置？</h2><span class="small">第 38 回合</span></div>
+<svg id="chart" class="chart" viewBox="0 0 480 226" role="img" aria-label="額外讓掉 e 格時，最多能拿到幾個新位置。可用下方滑桿選擇。"></svg>
+<div class="bar">
+<label for="e">多讓 <b>e</b></label><input id="e" type="number" min="0" max="131" value="101">
+<input type="range" id="range" min="0" max="131" value="101" aria-label="額外讓掉的格數">
+<div class="step"><button id="prev" aria-label="少讓一格">−</button><button id="next" aria-label="多讓一格">+</button></div>
+</div>
+<div class="tools" id="jump">
+<button data-e="0">起點</button><button data-e="37">40 新</button><button data-e="39">41 新</button>
+<button data-e="101">首達 69</button><button data-e="127">純 69 新</button><button data-e="131">無加枝</button>
+</div>
+<div class="metrics" aria-live="polite">
+<div class="metric"><b id="fresh"></b>最多新 M</div>
+<div class="metric"><b id="kept"></b>保留舊 O</div>
+<div class="metric"><b id="total"></b>末層 F</div>
+<div class="metric"><b id="blocked"></b>擋掉 d</div>
+</div>
+<p id="math" class="small"></p>
+<p id="summary"></p>
+<div id="cross">
+<div class="tools"><button id="out">32 左 ＋ 37 右</button><button id="back">33 左 ＋ 36 右</button><button id="compare">比較兩種走法</button></div>
+<p id="clue"></p>
+</div>
+</section>
+<section>
+<div class="title"><h2>選定代價的實盤</h2><span id="now" class="small"></span></div>
+<svg id="board" viewBox="0 0 580 444" role="img" aria-label="糰子盤面。點選格子，查看到達回合和一條最短路。"></svg>
+<div id="info" aria-live="polite">點一格，看看最短路怎麼走。</div>
+<div class="legend">
+<span><i class="new"></i>新位置</span><span><i class="old"></i>舊位置</span>
+<span><i class="added"></i>加枝</span><span><i class="banned">×</i>擋掉</span>
+<span><i class="empty"></i>其他未拿的舊位置</span>
+</div>
+<div class="round"><label for="time">第 <strong id="step">38</strong> 回合</label>
+<input type="range" id="time" min="1" max="38" value="38">
+<button id="play">播放</button></div>
+<div class="tools" id="rounds">
+<button data-t="1">起點</button><button data-t="17">早到格</button>
+<button data-t="19">分岔</button><button data-t="21">看加枝</button><button data-t="38">末層</button>
+</div>
+</section>
+</div>
+<footer>舊位置來自 96 種滿分末層的聯集，共 143 格。每張圖都把新位置數 M 做到最大，總數 F 是這張圖的實績。切換 e 時盤面也可能換一張。下載檔可用 tools/frame.py 驗算。</footer>
+</main>
+<script type="application/json" id="data">{"old":[64,66,68,70,72,74,76,78,80,124,126,128,130,132,134,136,138,140,146,148,152,154,156,162,206,212,214,216,220,222,228,230,236,244,288,296,302,304,310,324,326,370,372,386,392,406,408,452,468,474,476,478,484,490,534,540,546,548,550,566,568,570,572,616,618,620,622,648,650,652,654,698,700,702,704,718,720,722,724,730,732,734,736,780,786,792,794,796,798,800,806,812,818,862,874,880,882,898,900,944,946,962,964,966,980,982,1026,1034,1042,1044,1046,1054,1056,1064,1108,1116,1118,1124,1126,1128,1136,1138,1146,1190,1192,1194,1196,1198,1200,1202,1204,1206,1208,1210,1212,1214,1216,1218,1220,1222,1224,1226,1228],"curve":[[4,6,"ffa0055a00ffeff27255ebfff53ab2d5fd75da65fffab242dcfc7ff55a13fb23f07ed5f7edf541f0ffdef25415effff54952dffef0b49dd2ffb51564edf973b8cffffff6b56bfffff"],[4,6,"ffa0055a00ffeff27255ebfff53ab2d5fd75da65fffab242dcfc7ff55a13fb23f07ed5f7edf541f0ffdef25415effff54952dffef0b49dd2ffb51564edf973b8cffffff6b56b7ffff"],[5,8,"ffa006aa00ffeff39a55ebfff532b2d5fd70da65dffab542ddec7ff25a12fb23f57e55f7fdf041f0ffcef554d5ffe2f249a3fffbf5b55dd2f7b51565edf973b8cefffff5ad6bfffff"],[6,6,"ff20055200ffffe26aaaebffe5324cd5fd71dae5fffaf642defc7ff55a13fb23f07ed5f7edf541f0ffdef25415effff54953dffef0b59cd2ffb51465edf973b9cefffff6b5adfffff"],[8,8,"ffa0055a00fffff272adebfff52acfd5fd70e264dbfab55addf4fff33212fda3f5bed5fd6df039f0f61ef54015fffff65553f7fef1c89cdfffb53565e9f973984effdff6b4abffdff"],[9,8,"ffa0056a00fffff272d5ebfff53af3d5fd70da64dffab542ddf47ff33a12fd23f5bed5fdedf031f0f61ef54015fffff25553f7fef5c89cdfffb53565e9f973984effdff5b4adffdff"],[10,8,"ffa0056a00fffff272d5ebfff53af3d5fd70da64dffab542ddf47ff33a12fd23f5bed5fdedf031f0f61ef54015fffff25553f7fef5cc9cdfffb53965e9f973944effdff5a8adff9ff"],[11,8,"ffa005aa00fffff392d5ebfff53af3d5fd70da64dffab542ddf47ff33a12fd23f5bed5fdedf031f0f61ef54015fffff65553f7fef1c89cdfffb53565e9f973904eff9ff6a8adff9ff"],[12,8,"ffa006aa00fffff392d5ebfff73af3d5fd76da64effab0c2dddc7ff53a12ed23f3bed5fdedf6b1f0fbdef01415f6fff56953f9fef2749cfeffb59565e5f973384effdff6acadffdff"],[13,8,"7fa002aa00fffff592d5ebfff33af3d5fd76da64effab0c2dddc7ff53a12ed23f3bed5fdedf5b1f0fbdef01415f6fff56953f9fef2749cfeffb59565e5f973384effdff6b4adffdff"],[14,8,"ffa006aa00fffff792d5ebfff33af3d5fd76da64effab0c2dddc7ff53a12ed23f3bed5fdedf6b1f0fbdef01415f6fff56953f9fef2749cfeffb59565e5f971384e7fdff2acad7fdff"],[15,8,"7fa002aa00fffff592d5ebfff33af3d5fd76da64effab0c2dddc7ff53a12ed23f3bed5fdedf5b1f0fbdef01415f6fff56953f9fef2749cfeffb59565e5f971384e7fdff2b4ad7fdff"],[16,10,"ffa006aa00ffeff39255ebfff53ab2d5fd70da65dffab542dcf47ff33a13fd23f5bed5fdedf031f0f6daf5446dffe3f65766ebff71609ddbfdb5eaa4e7ff73114ffffff6aaadfffff"],[17,10,"ffa006aa00fffff392adebfff53ac6d5fef0da75dff9b542dcf47ef33a13fd23f5bed5fdeef031e0f6dbf5446dfff3f657e7ebff71609cdbfdb5eaa5e7ff73114efffff6aaadfffff"],[18,10,"ffa006aa00fffff392b5ebfff53a73d5fd70dae4dffab542ddf47ff33a12fd23f5bed5fdedf031f0f6daf54465fff2f657e3ebfff1609cdbfcb5eaade7f7731112fffff6aaadfffff"],[19,10,"ffa0056a00fffff272adebfff53aced5fd70da65effab6c2dcdc7ff33a13ed23f7bed5fdedf6b1f0f6daf04465fff2f557e3fbfff2609cfbfdb5eaa5e7ff73114efffff6aaadfffff"],[20,10,"ffa0056a00fffff272adebfff53aced5fd70da65effab6c2dcdc7ff33a13ed23f5bed5fdedf2b1f076daf04465fff2f557e3fbfff2609cfbfdb7eaa5e7ff75114efffff2aaad7ffff"],[21,10,"ffa005aa00fffff392adebfff53aced5fd70da65effab6c2dcdc7ff33a13ed23f7bed5fdedf6b1f0f6daf04465fff2f557e3fbfff2609cfbfdb5eaa5e7ff71114e7ffff2aaad7ffff"],[22,10,"7fa002aa00fffff592adebfff33aced5fd76da65effab0c2dcdc7ff53a13ed23f3bed5fdedf6b1f0f6daf04465fff2f557e3fbfff6609cfbfdb3eaa5e7ff75114efffff2aaad7ffff"],[23,10,"7fa002aa00fffff59aadebfff332ced5fd76da65effab0c2dcdc7ff53a13ed23f3bed5fdedf6b1f0f6daf04465fff2f557e3fbfff2609cfbfdb5eaa5e7ff71114e7ffff2aaad7ffff"],[24,10,"7fa002aa00ffeff59a55ebfff332b2d5fd76da65effab0c2dcdc7ff53a13ed23f3bed5fdedf6b1f0f6daf0446dffe3f55766fbff72609dfbfdb5eaa4e7ff71114f7ffff2aaad7ffff"],[25,10,"7fa002aa00fffff59aadebfff332c6d5fef6da75eff9b0c2dcdc7ef53a13ed23f3bed5fdeef6b1e0f6dbf0446dfff3f557e7fbff72609cfbfdb5eaa5e7ff71114e7ffff2aaad7ffff"],[26,10,"7fa002aa00fffff59ab5ebfff33273d5fd76dae4effab0c2dddc7ff53a12ed23f3bed5fdedf6b1f0f6daf04465fff2f557e3fbfff2609cfbfcb5eaade7f77111127ffff2aaad7ffff"],[27,10,"7fa002aa00ffeff59a55ebfff332b2d5fd76da65effab0c2dcdc7ff53a13ed23f3bed5fdedf6b1f0f6daf0446dffe3f55766fbff72609dfbfcb5eaade7f77111127ffff2aab57ffff"],[28,10,"7fa002aa00fffff59aadebfff332c6d5fef6da75eff9b0c2dcdc7ef53a13ed23f3bed5fdeef6b1e0f6dbf0446dfff3f557e6fbff72609dfbfcb5eaace7f77111137ffff2aaab7ffff"],[29,10,"7fa002aa00fffff59aadebfff332c6d5fe76da7deff9f0c2d2dc7ff53a15ed23f3bed0fdeef6b1ebf6dbf0446efff37557e5fbffb26098fbfdb5eaa5e7ff71114e7ffff2aaab7ffff"],[30,10,"7fa002aa00ffffe59aaaebfff33245d5fe76daffeff9f0c2d2dc7ff53a15ed23f3bed0fdeef6b1ebf6dbf0446effe3755765fbffb26098fbfdb5eaa5e7ff71114e7ffff2aaab7ffff"],[31,10,"7fa002aa00ffffe59aaaebffe33244d5fe76dafdeff9f0c2d2dc7ff53a15ed23f3bed0fdeef6b1ebf6dbf0446effe3755765fbffb26098fbfdb5eaa5e7ff71114e7ffff2aaab7ffff"],[32,10,"7fa002aa00fffff59aabebfff33246d5fe76dafdeff9f0c2d2dc7ff53a15ed23f3bed0fdeef6b1ebf6dbf0446efff37557e5fbffb26098fbfcb5eaade7f77111127ffff2aab57ffff"],[33,10,"7fa002aa00ffffe59aaaebfff33245d5fe76daffeff9f0c2d2dc7ff53a15ed23f3bed0fdeef6b1ebf6dbf0446efff37557e5fbffb26098fbfcb5eaade7f77111127ffff2aab57ffff"],[34,10,"7fa002aa00ffffe59aaaebffe33244d5fe76dafdeff9f0c2d2dc7ff53a15ed23f3bed0fdeef6b1e5f6dbf0446efff37557e5fbffb26098fbfcb5eaade7f77111127ffff2aab57ffff"],[35,10,"7fa002aa00ffffe592aaebffe33a44d5fe76dafdeff9f0c2d2dc7ff53a15ed23f3bed0fdeef6b1ebf61bf0406efff3755565fbefb26298fbf4b5ed2de7ef7111927ffff2aaad7ffff"],[35,10,"7fa002aa00ffffe592aaebffe33a44d5fe76dafdeff9f0c2d2dc7ff53a15ed23f3bed0fdeef6b1ebf61bf0406efff3755565fbefb26298fbf4b5ed2de7ef7111927ffff2aaad3ffff"],[36,10,"7fa002aa007fffe11aaae7fff5f245f9fe725afefff9f542d3f47ff03a15fd22f5bee0fbebf3b1ebecddf52a6edbe370e4e5edfdb68b38dfbbb7a345efdff24c9afffff56adbfffff"],[37,10,"7fa002aa007fffe11aaae7ffe5f244f9fe725afdfff9f542d2f47ff03a15fd22f5bee0fbebf3b1ebecddf52a6edbe370e4e5edfdb68b38dfbbb7a345efdff24c9afffff56adbfffff"],[38,10,"7fa002aa007fffe11aaae7fff5f24df9fd725ae6fffab542dbf47f703a10fd22f5bee5fbeaf3b1d2ecdf752a6ddbe370e4ecedfcb68b05dfbfb7a357efdff24c8afffff56adbfffff"],[39,10,"7fa002aa007ffff11aabe7fff5f24ff9fd725ae6fffab542dbf47f703a10fd23f5bed5fbebf3b1d2ecdf752a6ddbe370e4ecedfcb68b05dfbfb7a356efdff24c89fffff56ad4ffffc"],[40,10,"7fa002aa007fffe11aaae7fff5f24df9fd725ae6fffab542dbf47f703a10fd23f5bed5fbebf3b1d2ecdf752a6ddbe370e4ecedfcb68b05dfbfb7a356efdff24c89fffff56ad4ffffc"],[40,10,"7fa002aa007fffe11aaae7fff5f24df9fd725ae6fffab542dbf47f703a10fd23f5bed5fbebf3b1d2ecdf752a6ddbe370e4ecedfcb68b05dfbfb7a356efdff24c89fffff56ad47fffc"],[41,10,"7fa002aa007ffff112ade7fff5eac7f9fe72627cf779f51ad3fcfff15a15fd22f49e60fdfbf351eddfcdf514eedec370e2e5f5ddb68b38dfeab7a68defff724932fffff6a2b5fe7ff"],[42,10,"7fa002aa007fffe112aae7fff5eac5f9fe72627ff779f51ad2fcfff15a15fd22f49e60fdfbf351eddfcdf514eedec370e2e5f5ddb68b38dfeab7a68defff724932fffff6a2abfe7ff"],[43,10,"7fa002aa007fffe112aae7ffe5ea44f9fe7262fdf779f51ad2fcfff15a15fd22f49e60fdfbf351eddfcdf514eedec370e2e5f5ddb68b38dfeab7a68defff724932fffff6a2abfe7ff"],[43,10,"7fa002aa007fffe112aae7ffe5ea44f9fe7262fdf779f51ad2fcfff15a15fd22f49e60fdfbf351eddfcdf514eedec370e2e5f5ddb68b38dfeab7a68defff724932fffff6a2ab7e7ff"],[44,10,"7fa002aa007fffe112aae7fff5ea4df9fd7262e6f77ab51adbfcff715a10fd23f49ed5fdebf351d2dfdf75146ddec370e2ecf5dcb68b05dfffb7a556efbff24989fffff562d4fe7fc"],[45,10,"7fa002aa007fffe112aae7fff5ea4df9fd7262e6f77ab51adbfcff715a10fd23f49ed5fdedf351f2de9f751c4ddff370e3ecf5feb68a25dfbeb7a68fefff724932fffff5a2b5fe7ff"],[45,10,"7fa002aa007ffff112abe7fff5fa46f9fe725abffff9f54231f46ef032c4fdb3f5bed9fb6bf3b9d6ed5bb52e45daebb0e178eda6f68a0bdfbfb7a6aeefff724913fffff6a2b5fe7ff"],[46,10,"7fa002aa007fffe11aaae7fff5f245f9fe725abefff9f54231f46ef032c4fdb3f6bed9fb6bf3b9d6ed5bb52e45daebb0e178eda6f68a0bdfbfb3a6afefff764b12fffff5a5adfefff"],[47,10,"7fa002aa007ffff112ade7fff5ea47f9fe7262bef779f51a31fceef15ac4fd33f49ed9fdebf351d6de9bb51c45dfcbb0e278f5e6f68a0bdfbfb7a6aeefff724913fffff562b5fe7ff"],[48,10,"7fa002aa007fffe112aae7fff5ea45f9fe7262bef779f51a31fceef15ac4fd33f49ed9fdebf351d6dfdbb51e45deebb0e178f5a6f68a0bdfbfb7a6afefff724b12fffff6a5adfefff"],[48,9,"7fa002aa007fffc112d4e7fff5fa99f9dff25b46ffdbb5433bf45d703ae0fd23f5be6dfbfdf3b1eeeccb7524a5dac5b0e2f8eddb768b0bdfefb3a6afefff764912fffff5a2b5fe7ff"],[49,9,"7fa002aa007fffe112dae7fff5ea9df9dff26346f75bb51b3bfcdd715ae0fd23f49e6bfdfdf351eedfcb7514a5dec5b0e2f8f5db768b0bdfefb7a6aeefff724913fffff562adfe7ff"],[50,9,"7fa002aa007fffc112d4e7fff5ea99f9dff26346f75bb51b3bfcdd715ae0fd23f49e6dfdfdf351eedfcb7514a5dec5b0e2f8f5db768b0bdfefb7a6afefff724912fffff562b5fe7ff"],[50,9,"7fa002aa007fffc112d4e7fff5ea99f9dff26346f75bb51b3bfcdd715ae0fd23f49e6dfdfdf351eedfcb7514a5dec5b0e2f8f5db768b0bdfefb7a6afefff724912fffff562b57e7ff"],[51,9,"7fa002aa007fffc112d4e7fff5ea99f9dff26346f75bb51b3bfcdd715ae0fd23f49e6dfdfdf351eedfcb7514a5dec5b0e2f8f5db768b0bdfefb3a6afffff74c912fffff162b53e7ff"],[51,9,"7fa002aa007fffc112d4e7fff5ea99f9dff26346f75bb51b3bfcdd715ae0fd23f49e6dfdfdf351eedfcb7514a5dec5b0e2f8f5db768b0bdfefb3a6afffff74c912fffff162b51e7ff"],[52,9,"7fa002aa007fffc112d4e7fff5ea99f9dff26346f75bb51b3bfcdd715ae0fd23f49e6dfdfdf351eedfcb7514a5dec5b0e2f8f5db768b0bdfefb3a6aefffff4c919fffff162b43e7fc"],[52,9,"7fa002aa007fffc112d4e7fff5ea99f9dff26346f75bb51b3bfcdd715ae0fd23f49e6dfdfdf351eedfcb7514a5dec5b0e2f8f5db768b0bdfefb3a6aefffff4c919fffff162b41e7fc"],[53,9,"7fa002aa007fffc112d4e7fff5ea99f9dff26346f75bb51b3bfcdd715ae0fd23f49e6dfdfdf351eedfcb7514a5dec5b0e2f875db728b0b6fefb1a6af7fff7249127ffff0a2b51e7ff"],[53,9,"7fa002aa007fffc112d4e7fff5ea99f9dff26346f75bb51b3bfcdd715ae0fd23f49e6dfdfdf351eedfcb7514a5dec5b0e2f875db728b0b6fefb1a6af7fff7249127ffff0a2b50e7ff"],[54,9,"7fa002aa007fffc112d4e7fff5ea99f9dff26346f75bb51b3bfcdd715ae0fd23f49e6dfdfdf351eedfcb7514a5dec5b0e2f875db728b0b6fefb1a6ae7ffff249197ffff0a2b41e7fc"],[54,9,"7fa002aa007fffc112d4e7fff5ea99f9dff26346f75bb51b3bfcdd715ae0fd23f49e6dfdfdf351eedfcb7514a5dec5b0e2f875db728b0b6fefb1a6ae7ffff249197ffff0a2b40e7fc"],[55,10,"7fa002aa007fdfc11354e7dff5ea89f9dff26356f75fb51b05fcdcb15aecfd23749eedfdef7351d2de99751c4ddff370e3e875fff28a2b6fbfb1a68e7ffff249397ffff0a2ac1e7fc"],[55,10,"7fa002aa007fdfc11354e7dff5ea89f9dff26356f75fb51b05fcdcb15aecfd23749eedfdef7351d2de99751c4ddff370e3e875fff28a2b6fbfb1a68e7ffff249397ffff0a2ac0e7fc"],[56,9,"7fa002aa007fffc112d4e7fff5ea99f9dff26346f75bb51b3bfcdd715ae0fd23f49e6dfdfdf351eedfcb7514a5dec5b0e2f875db628b0a6fef61a6ac7fffe249127fffe0a2a81e7f8"],[56,9,"7fa002aa007fffc112d4e7fff5ea99f9dff26346f75bb51b3bfcdd715ae0fd23f49e6dfdfdf351eedfcb7514a5dec5b0e2f875db628b0a6fef61a6ac7fffe249127fffe0a2a80e7f8"],[57,10,"7fa002aa007fdfc11354e7dff5ea89f9dff26356f75fb51b05fcdcb15aecfd23749eedfdef7351f2de9f751c4ddff370e3e875ffe28a2a6fbf61a68c7fffe249327fffe0a2a81e7f8"],[57,10,"7fa002aa007fdfc11354e7dff5ea89f9dff26356f75fb51b05fcdcb15aecfd23749eedfdef7351f2de9f751c4ddff370e3e875ffe28a2a6fbf61a68c7fffe249327fffe0a2a80e7f8"],[57,9,"71a0032a006fffc1d2d47dfff32a997fdff2a3467b5bb01b3bfcdd755ae0fd23f29e6dfdfdf751eedfcb7514a5dec5b0e2f875db728b0b6fefb1a6ae7ffff249197ffff0a2b41e7fc"],[58,7,"7fa002aa007fdfc11354e7dff5ea89f9dff26356f75fb51b05fcdcb15aecfd23749e6dfdff7351f2de81751daddfff70e24875ffe28aaa6fbf61a60c7fffe249b27fffe0a2a81e7f8"],[58,7,"7fa002aa007fdfc11354e7dff5ea89f9dff26356f75fb51b05fcdcb15aecfd23749e6dfdff7351f2de81751daddfff70e24875ffe28aaa6fbf61a60c7fffe249b27fffe0a2a80e7f8"],[58,7,"7fa002aa007fdfc11354e7dff5ea89f9dff26356f75fb51b05fcdcb15aecfd23749e6dfdff7351f2de81751daddfff70e24875ffe28aaa6fbf61a60c7fffe249b27fffe0a2a8067f8"],[59,9,"71a0032a006fffc1d2d47dfff32a997fdff2a3467b5bb01b3bfcdd755ae0fd23f29e6dfdfdf751eedfcb7514a5dec5b0e2f875db628b0a6fef61a6ac7fffe249127fffe0a2a81e7f8"],[59,9,"71a0032a006fffc1d2d47dfff32a997fdff2a3467b5bb01b3bfcdd755ae0fd23f29e6dfdfdf751eedfcb7514a5dec5b0e2f875db628b0a6fef61a6ac7fffe249127fffe0a2a80e7f8"],[60,9,"39a001ea0067ffc2d2d47dfff12a997fdff2a3467b5bb01b3bfcdd755ae0fd23f29e6dfdfdf751eedfcb7514a5dec5b0e2f875db628b0a6fef61a6ac7fffe249127fffe0a2a81e7f8"],[60,9,"3fa0015a00fffc648acaffbde35694deb6e50aeadb5be0f320f45fe6daaad733f33e6dedfd77b1e6fccab5a4abfec57022f075db634b0a6bef61a6ac7fffe249127fffe0a2a81e7f8"],[61,10,"39a001ea0067dfc2d3547ddff12a897fdff2a3567b5fb01b05fcdcb55aecfd23729eedfdef7751f2de9f751c4ddff370e3e875ffe28a2a6fbf61a68c7fffe249327fffe0a2a81e7f8"],[61,9,"3ba001ba0034dfc1f3543b5ff0ca893fdff1ab563fdeb00b0bfd5b7552f0fda5729eabfd6ab759f6de1f751c4ddff370e3ec75ff728a296fbff1a68e7fff324b337ffff0a6a81eff8"],[61,9,"3ba001ba0034dfc1f3543b5ff0ca893fdff1ab563fdeb00b0bfd5b7552f0fda5729eabfd6ab759f6de1f751c4ddff370e3ec75ff728a296fbff1a68e7fff324b337ffff0a6a80eff8"],[62,10,"3ba001ba0034dfc1f3543b5ff0ca893fdff1ab563fdfb00b05fd5cb552ecfda3729eedfd6f7759d2de19751c4bdff3f0e3e875ffe28a0a6fbf61a6ac7fffe249127fffe0a2a81e7f8"],[62,10,"3fa0015a00ffeac48af4ffb7c356c8deb7c50ad4db77c0f240f46fe6d25ad7aff33ecded6bf5b9d6fd5bb2ae457eebb0217875a6e34a0a6bbf61a6ac7fffe249127fffe0a2a81e7f8"],[62,10,"3fa0015a00ffeac48af4ffb7c356c8deb7c50ad4db77c0f240f46fe6d25ad7aff33ecded6bf5b9d6fd5bb2ae457eebb0217875a6e34a0a6bbf61a6ac7fffe249127fffe0a2a80e7f8"],[63,9,"34200162003f5fc09b543edff15a893edff01b563edfb15b05fed9b492dcfda7735ea5dd6b7519eedd5df0fe43f6eb768178dfa6e3aa0aefbf6646acffffe6ab12ffffe006a800ff8"],[63,7,"3fa0015a00ffeac48af4ffb7c356c8dfb7c506d4dcb7c0f640f3afe6aa5ad22ff33ecdedebf5b1d6fddbb2ae457eebb0217875a6e34a0a6bbf61a6ac7fffe249127fffe0a2a81e7f8"],[64,7,"3fa0015a00ffede48afeffb2e356aadeb5e50a54db6fc0f340f41fc6d354d7eff33ec9ed2bf7b5d6fcd7b5aa45ffd7b023f875bae34a0a6bbf61a6ac7fffe249127fffe0a2a81e7f8"],[64,7,"3fa0015a00ffede48afeffb2e356aadeb5e50a54db6fc0f340f41fc6d354d7eff33ec9ed2bf7b5d6fcd7b5aa45ffd7b023f875bae34a0a6bbf61a6ac7fffe249127fffe0a2a80e7f8"],[64,7,"3fa0015a00ffede48afeffb2e356aadeb5e50a54db6fc0f340f41fc6d354d7eff33ec9ed2bf7b5d6fcd7b5aa45ffd7b023f875bae34a0a6bbf61a6ac7fffe249127fffe0a2a8067f8"],[64,5,"3c20014200ffaac496f4ffb7c34ac8dfb7c516d4dbb7c0c640f7afe6ba5ad42ff33ecdebebf5b1d6fc97b22c456d77b0dbf873bae2820a6fbf61aeac7fffe249127fffe0a2a81e7f8"],[65,10,"34200162003f6ac09af43ef7c15ac83ef7c01ad43ef7c15a40feefe4925afdaff35ecddd6bf519d6dd5bb0fe45eeebb68178cfa6e7aa0af7bf62e6acefffe64b12ffffe0a6a81eff8"],[65,7,"3520017a003ebaf096bf3fbd7156553fbaf012aa3f6fe15320ff15e4934afdeff35edddd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a81e7f8"],[66,10,"34200162003f6ac09af43ef7c15ac83ef7c01ad43ef7c15a40feefe4925afdaff35ecddd6bf519d6dd5bb0fe45f6ebb68178dfa6e3aa0aefbf6646acffffe6ab12ffffe006a800ff8"],[66,7,"3520017a003ead6096fa3fb3e156a43fbfe0122a3f65e15340ff1fe4935afdeff35ecddd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a81e7f8"],[66,7,"3520017a003ead6096fa3fb3e156a43fbfe0122a3f65e15340ff1fe4935afdeff35ecddd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a80e7f8"],[67,7,"3520017a003ead6096fa3fb2e156ac3fb5e012563f6fe15340ff1fe49356fdeff35ecddd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a81e7f8"],[67,7,"3520017a003ead6096fa3fb2e156ac3fb5e012563f6fe15340ff1fe49356fdeff35ecddd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a80e7f8"],[68,7,"3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35ec9dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a81e7f8"],[68,7,"3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35ec9dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a80e7f8"],[68,7,"3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35ec9dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a8067f8"],[68,7,"3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35ec9dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a8027f8"],[68,7,"3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35ec9dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a8007f8"],[68,7,"3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35ec9dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a8003f8"],[68,7,"3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35ec9dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a8001f8"],[69,5,"3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a8007f8"],[69,5,"3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a8003f8"],[69,5,"3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a8001f8"],[69,5,"3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a8000f8"],[69,5,"3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a800078"],[69,5,"3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a800038"],[69,5,"3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a800018"],[69,5,"3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a800008"],[69,5,"3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a800000"],[69,5,"3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe3691277ffe002a800000"],[69,5,"3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe3691273ffe002a800000"],[69,5,"3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe3691273bfe002a800000"],[69,4,"34200162003a6200d2303d67c16a4c3fefc00a543defc14b40fd1fe493569defe75e4c7e3bc515d65ed7b2ea4575d7b083f87fbae2aa0a7fbf6146ac7fffe2a9927f9fe0002800078"],[69,4,"34200162003a6200d2303d67c16a4c3fefc00a543defc14b40fd1fe493569defe75e4c7e3bc515d65ed7b2ea4575d7b083f87fbae2aa0a7fbf6146ac7fffe2a9927f9fe0002800038"],[69,4,"34200162003a6200d2303d67c16a4c3fefc00a543defc14b40fd1fe493569defe75e4c7e3bc515d65ed7b2ea4575d7b083f87fbae2aa0a7fbf6146ac7fffe2a9927f9fe0002800018"],[69,4,"34200162003a6200d2303d67c16a4c3fefc00a543defc14b40fd1fe493569defe75e4c7e3bc515d65ed7b2ea4575d7b083f87fbae2aa0a7fbf6146ac7fffe2a9927f9fe0002800008"],[69,4,"34200162003a6200d2303d67c16a4c3fefc00a543defc14b40fd1fe493569defe75e4c7e3bc515d65ed7b2ea4575d7b083f87fbae2aa0a7fbf6146ac7fffe2a9927f9fe0002800000"],[69,4,"34200162003a6200d2303d67c16a4c3fefc00a543defc14b40fd1fe493569defe75e4c7e3bc515d65ed7b2ea4575d7b083f87fbae2aa0a7fbf6146ac7fffe2a992779fe0002800000"],[69,4,"34200162003a6200d2303d67c16a4c3fefc00a543defc14b40fd1fe493569defe75e4c7e3bc515d65ed7b2ea4575d7b083f87fbae2aa0a7fbf6146ac7fffe2a992739fe0002800000"],[69,4,"34200162003a6200d2303d67c16a4c3fefc00a543defc14b40fd1fe493569defe75e4c7e3bc515d65ed7b2ea4575d7b083f87fbae2aa0a3fbf6146ac7fffe2a992739fe0002800000"],[69,4,"34200162003a6200d2303d67c16a4c3fefc00a543defc14b40fd1fe493569defe75e4c7e3bc515d65ed7b2ea4575d7b083f87fbae2aa0a3fbf4146ac7fffe2a992739fe0002800000"],[69,4,"34200162003a6200d2303d67c16a4c3fefc00a543defc14b40fd1fe493569defe75e4c7e3bc515d65ed7b2ea4575d7b083f83fbae2aa0a3fbf4146ac7fffe2a992739fe0002800000"],[69,4,"34200162003a6200d2303d67c16a4c3fefc00a543defc14b40fd1fe493569defe75e4c7e3bc515d65ed7b2ea4575d7a083f83fbae2aa0a3fbf4146ac7fffe2a992739fe0002800000"],[69,4,"34200162003a6200d2303d67c16a4c3fefc00a543defc14b40fd1fe493569defe75e4c7e3bc515d65ed7a2ea4575d7a083f83fbae2aa0a3fbf4146ac7fffe2a992739fe0002800000"],[69,4,"34200162003a6200d2303d67c16a4c3fefc00a543defc14b407d1fe493569defe75e4c7e3bc515d65ed7a2ea4575d7a083f83fbae2aa0a3fbf4146ac7fffe2a992739fe0002800000"],[69,4,"14200162003a6200d2303d67c16a4c3fefc00a543defc14b407d1fe493569defe75e4c7e3bc515d65ed7a2ea4575d7a083f83fbae2aa0a3fbf4146ac7fffe2a992739fe0002800000"],[69,4,"04200162003a6200d2303d67c16a4c3fefc00a543defc14b407d1fe493569defe75e4c7e3bc515d65ed7a2ea4575d7a083f83fbae2aa0a3fbf4146ac7fffe2a992739fe0002800000"],[67,2,"382001c2003c6200a2303a67c1524c3f6fc012543f6fc153407f1fe493569eefe75e4c7b3bc525d65ad7a2ea4575d7a083f83fbae2aa0a3fbf4146ac7fffe2a992739fe0002800000"],[67,2,"182001c2003c6200a2303a67c1524c3f6fc012543f6fc153407f1fe493569eefe75e4c7b3bc525d65ad7a2ea4575d7a083f83fbae2aa0a3fbf4146ac7fffe2a992739fe0002800000"],[65,0,"0320001a0002e0000a4077adc5369c7faec256ec7fb3c586a06dafe15a2a7e27e71e2cbffb44e1e64d84a29dca7ffb60a2703fe5e28a162fbd41a6ac7fffe269127f9fe080a800000"],[65,0,"0120001a0002e0000a4077adc5369c7faec256ec7fb3c586a06dafe15a2a7e27e71e2cbffb44e1e64d84a29dca7ffb60a2703fe5e28a162fbd41a6ac7fffe269127f9fe080a800000"]],"back":["3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a927fffe0002800078","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a927fffe0002800038","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a927fffe0002800018","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a927fffe0002800008","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a927fffe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a9277ffe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a9273ffe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a9273bfe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a92739fe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a92738fe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e4d7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a92738fe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e4d7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a3fff61452c7fffe36a92738fe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e4d7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a3fff41452c7fffe36a92738fe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e4d7e2bf51dd6dfd7b6e245f5e7b08a383fbae2ae8a3fff41452c7fffe36a92738fe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e4d7e2bf51dd6dfd7b6e24575e7b08a383fbae2ae8a3fff41452c7fffe36a92738fe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e4d7e2bf51dd6dfd7b6e24575e7a08a383fbae2ae8a3fff41452c7fffe36a92738fe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e4d7e2bf51dd6dfd7a6e24575e7a08a383fbae2ae8a3fff41452c7fffe36a92738fe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e4d7e2be51dd6dfd7a6e24575e7a08a383fbae2ae8a3fff41452c7fffe36a92738fe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9defe75e4d7e2be51dd6dfd7a6e24575e7a08a383fbae2ae8a3fff41452c7fffe36a92738fe0002800000","3520017a003ea2c096343fa7c156483fabc012943f6bc153407f1fe4935a9defe75e4d7e2be51dd6dfd7a6e24575e7a08a383fbae2ae8a3fff41452c7fffe36a92738fe0002800000","3520017a003ea2c096343fa7c156483f2bc012943f6bc153407f1fe4935a9defe75e4d7e2be51dd6dfd7a6e24575e7a08a383fbae2ae8a3fff41452c7fffe36a92738fe0002800000","3520017a003ea24096343fa7c156483f2bc012943f6bc153407f1fe4935a9defe75e4d7e2be51dd6dfd7a6e24575e7a08a383fbae2ae8a3fff41452c7fffe36a92738fe0002800000","3520017a003ea20096343fa7c156483f2bc012943f6bc153407f1fe4935a9defe75e4d7e2be51dd6dfd7a6e24575e7a08a383fbae2ae8a3fff41452c7fffe36a92738fe0002800000","1520017a003ea20096343fa7c156483f2bc012943f6bc153407f1fe4935a9defe75e4d7e2be51dd6dfd7a6e24575e7a08a383fbae2ae8a3fff41452c7fffe36a92738fe0002800000","0520017a003ea20096343fa7c156483f2bc012943f6bc153407f1fe4935a9defe75e4d7e2be51dd6dfd7a6e24575e7a08a383fbae2ae8a3fff41452c7fffe36a92738fe0002800000"]}</script>
+<script>
+"use strict"
+const $=id=>document.getElementById(id)
+const {curve,old,back}=JSON.parse($("data").textContent)
+const U=new Set(old)
+let reverse=false, loss=101, time=38, state, focus=null, timer=0, url
+const clamp=(n,a,b)=>Math.min(b,Math.max(a,Math.round(n)))
+const X=e=>37+426*e/131, Y=m=>186-2.05*m
+const svgText=(x,y,text,anchor="middle",color="#526461",extra="")=>
+`<text x="${x}" y="${y}" text-anchor="${anchor}" fill="${color}" font-size="14" ${extra}>${text}</text>`
+function plot(){
+  const M=curve[loss][0], x=X(loss),y=Y(M)
+  let g=svgText(10,17,"最多新位置 M","start")
+  for(const z of [0,20,40,60,69]){
+    g+=svgText(26,Y(z)+5,z,"end")
+    g+=`<path d="M37 ${Y(z)}H463" stroke="#d1ddd7" stroke-dasharray="${z?4:0}"/>`
+  }
+  for(const t of [0,20,40,60,80,101,131])g+=svgText(X(t),206,t)
+  g+=svgText(465,224,"多讓 e 格","end")
+  const path=curve.map(([m],e)=>e?`H${X(e)}V${Y(m)}`:`M37 ${Y(m)}`).join("")
+  g+=`<path d="${path}V186H37Z" fill="#c7e8d9" opacity=".55"/>
+    <path d="${path}" fill="none" stroke="#146050" stroke-width="2.6" stroke-linejoin="round"/>
+    <path d="M${x} 186V${y}" stroke="#b44513" stroke-width="1.5" stroke-dasharray="3 3"/>
+    <circle cx="${x}" cy="${y}" r="6.5" stroke="#fffefa" stroke-width="2.5" fill="#d95a20"/>`
+  const rx=clamp(x,88,415), ry=y-35
+  g+=`<rect x="${rx-56}" y="${ry}" width="112" height="24" rx="7" fill="#173636"/>`
+  g+=svgText(rx,ry+17,`讓 ${loss} → ${M} 新`,"middle","white",'font-weight="650"')
+  $("chart").innerHTML=g
+}
+function describe(e,m){
+  if(e===131)return "完全不加枝，舊位置也全部讓掉。末層只剩 65 個新位置。"
+  if(e>=128)return "每加一組枝，至少會擋住 2 個舊位置。這裡已經沒辦法左右都加枝，能拿到的新位置反而減少。"
+  if(e===127)return "第 38 回合的 69 顆全是新位置。再多讓一格，至少一側不能加枝，上限就會降到 67。"
+  if(e===101)return "第一次換到 69 新。讓到 127 格也能保住這個數目。"
+  if(e>101)return "已到達 69 個新位置的上限。讓到 127 格時，能拿到的舊位置剛好歸零。"
+  if(e===37||e===38)return "讓 37 格和 38 格都只能拿 40 新。要拿第 41 個，得讓到 39 格。"
+  if(e===39)return "終於換到第 41 個新位置。這張圖的 10 個舊位置被加枝擋住，再少拿 39 個，還能保住 82 個。"
+  if(e===0||e>=4&&e<=31)return "這裡拿到了 e + 4 個新位置。整條曲線都滿足 M ≤ e + 4，這裡剛好取到等號。"
+  const target=curve.findIndex(([v])=>v>m)
+  if(m===68)return `距離第 69 個新位置還要再讓 ${target-e} 格。上限停在 68 的這一段一共有 7 個刻度。`
+  return `要拿到第 ${m+1} 個新位置，至少要讓掉 ${target} 格。從現在算起還差 ${target-e} 格。`
+}
+const id=(i,j)=>41*i+j+20
+const source=id(0,0)
+const neighbors=z=>[z-42,z-40,z+40,z+42]
+function decode(e){
+  const [m,d,primary]=curve[e],code=reverse?back[e-103]:primary
+  const points=new Set([source]),extra=new Set(),blocked=new Set()
+  let text=""
+  for(let i=1;i<=29;i++){
+    const bits=parseInt(code.slice(5*i-5,5*i),16)
+    for(let j=-18-i%2,k=0;j<20;j+=2,k++){
+      if(bits>>k&1){points.add(id(i,j));text+="#"}
+      else text+="."
+    }
+    text+="\n"
+  }
+  const at=new Map([[source,1]]),parent=new Map(),queue=[source],count=Array(39).fill(0)
+  count[1]=1
+  let fresh=0,kept=0
+  for(const v of queue){
+    for(const z of neighbors(v)){
+      if(!points.has(z)||at.has(z))continue
+      const t=at.get(v)+1
+      at.set(z,t);parent.set(z,v);queue.push(z);count[t]++
+      if(t===38)U.has(z)?kept++:fresh++
+      if(t===21&&z!==id(16,-6)&&z!==id(14,6)){
+        extra.add(z)
+        for(const q of neighbors(z))if(U.has(q))blocked.add(q)
+      }
+    }
+  }
+  if(queue.length!==points.size||count.length!==39||fresh!==m||d!==blocked.size||kept+d+e!==131)
+    throw Error(`檢查盤面失敗，e = ${e}`)
+  return {points,extra,blocked,at,parent,count,text,kept}
+}
+const xy=z=>[290+13.4*(z%41-20),19+14.05*Math.floor(z/41)]
+const ring=(z,r,fill,style="")=>{
+  const [x,y]=xy(z)
+  return `<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}" ${style}/>`
+}
+function diagram(){
+  const {points,extra,blocked,at,parent,count}=state
+  let grid="",dots="",lines="",goals="",trail="",path=new Set()
+  if(focus!==null)for(let z=focus;z!==undefined;z=parent.get(z))path.add(z)
+  for(let i=1;i<=29;i++)
+    for(let j=-18-i%2;j<20;j+=2){
+      const z=id(i,j)
+      if(!points.has(z)&&!U.has(z))grid+=ring(z,1.55,"#d7e0d9")
+    }
+  for(const z of points){
+    const t=at.get(z),[x,y]=xy(z)
+    for(const v of [z+40,z+42]){
+      if(!points.has(v))continue
+      const a=xy(v),seg=`M${x} ${y}L${a.join(" ")}`
+      lines+=seg
+      if(path.has(z)&&path.has(v))trail+=seg
+    }
+    if(t===38&&t<=time){
+      if(U.has(z))goals+=`<rect x="${x-6.2}" y="${y-6.2}" width="12.4" height="12.4" rx="2" transform="rotate(45 ${x} ${y})" fill="#296592"/>`
+      else goals+=ring(z,8.4,"#d95a20")+ring(z,2.2,"#fffaf0")
+    }else{
+      const hot=t===time||z===source
+      dots+=ring(z,hot?7.4:4.1,hot?"#146050":time<t?"#cad7d0":"#708883")
+      if(z===source)dots+=ring(z,2,"white")
+    }
+    if(extra.has(z)&&time>=21)goals+=ring(z,9.1,"none",'stroke="#146050" stroke-width="2.3"')
+  }
+  if(time===38||time===21)for(const z of U){
+    const [x,y]=xy(z)
+    if(blocked.has(z))goals+=`<path d="M${x-5} ${y-5}l10 10m0 -10l-10 10" stroke="#815880" stroke-width="2.7" stroke-linecap="round"/>`
+    else if(at.get(z)!==38&&time===38)goals+=ring(z,7.9,"none",'stroke="#72847f" stroke-width="1.35" stroke-dasharray="3 2.8"')
+  }
+  let g=grid+`<path d="${lines}" stroke="#ccd9d3" stroke-width="3"/>`
+  if(trail)g+=`<path d="${trail}" stroke="#1a5a48" stroke-width="4.4"/>`
+  g+=dots+goals+svgText(308,17,"起點","start","#146050")
+  if(focus===null&&103<=loss&&loss<=127){
+    const v=at.get(id(19,1))===(reverse?30:32)?1:-1
+    const route=[id(16,2),id(17,1),id(18,0),id(19,v),id(20,0)]
+    if(!reverse)route.reverse()
+    g+=`<path d="M`+route.map(z=>xy(z).join(" ")).join("L")+`" stroke="#146050" stroke-width="4.3" fill="none" stroke-linejoin="round"/>`
+    for(let k=0;k<route.length;k++){
+      const z=route[k], [x,y]=xy(z)
+      const active=at.get(z)<=time
+      g+=ring(z,9.45,active?"#146050":"#ecf5ee",'stroke="#146050" stroke-width="1.3"')
+      g+=svgText(x,y+4,at.get(z),"middle",active?"white":"#146050",'style="font-weight:750;font-size:12px"')
+    }
+  }
+  if(focus!==null)g+=ring(focus,11,"none",'stroke="#142f30" stroke-width="2.4"')
+  $("board").innerHTML=g
+  $("step").textContent=time
+  $("now").textContent=`第 ${time} 回合 · ${count[time]} 顆`
+  for(const b of document.querySelectorAll("[data-t]"))b.setAttribute("aria-pressed",+b.dataset.t===time)
+  if(focus!==null){
+    const t=at.get(focus)
+    const kind=extra.has(focus)?"加枝":t===38?U.has(focus)?"舊位置":"新位置":blocked.has(focus)?"擋掉的舊位置":U.has(focus)?"其他舊位置":t===1?"起點":"途中"
+    $("info").textContent=`(${Math.floor(focus/41)}, ${focus%41-20})　${kind} · ${t?`第 ${t} 回合抵達`:"此盤為空格"}`
+  }else $("info").textContent=time===21?`綠圈是新加的 ${extra.size} 顆，紫色叉號是因此被擋住的 ${blocked.size} 格。`:time===38?"點一格，看看最短路怎麼走。":"深綠色標出這一回合抵達的位置和起點。"
+}
+function stop(){
+  clearInterval(timer);timer=0
+  $("play").textContent="播放"
+}
+function setLoss(e){
+  loss=clamp(e,0,131)
+  const both=103<=loss&&loss<=127
+  if(!both)reverse=false
+  state=decode(loss)
+  $("compare").hidden=both
+  $("out").hidden=$("back").hidden=!both
+  $("out").setAttribute("aria-pressed",!reverse)
+  $("back").setAttribute("aria-pressed",reverse)
+  $("clue").textContent=!both?"多讓 103 至 127 格時，有兩種走法可以拿到 69 新。":reverse?
+    "第 27 回合先到 (16, 2)，再沿中線走到 (20, 0)。":
+    "第 31 回合先到 (20, 0)，再沿中線走到 (16, 2)。"
+  focus=null
+  const [m,d]=curve[loss],o=state.kept
+  $("e").value=$("range").value=loss
+  $("prev").disabled=loss===0
+  $("next").disabled=loss===131
+  $("fresh").textContent=m
+  $("kept").textContent=o
+  $("total").textContent=m+o
+  $("blocked").textContent=d
+  $("math").textContent=`保留舊位置　131 − ${d} − ${loss} = ${o}`
+  $("summary").textContent=describe(loss,m)
+  for(const b of document.querySelectorAll("[data-e]"))b.setAttribute("aria-pressed",+b.dataset.e===loss)
+  if(url)URL.revokeObjectURL(url)
+  url=URL.createObjectURL(new Blob([state.text],{type:"text/plain"}))
+  $("download").href=url
+  $("download").download=`ford-e${loss}-m${m}${reverse?"-back":""}.txt`
+  plot();diagram()
+}
+function local(event,svg){
+  return new DOMPoint(event.clientX,event.clientY).matrixTransform(svg.getScreenCTM().inverse())
+}
+$("board").onclick=event=>{
+  const p=local(event,$("board"))
+  let near=null,dist=14
+  for(const z of [...state.points,...U]){
+    const [x,y]=xy(z),d=Math.hypot(x-p.x,y-p.y)
+    if(d<dist){near=z;dist=d}
+  }
+  stop();focus=focus===near?null:near;diagram()
+}
+$("chart").onclick=event=>setLoss((local(event,$("chart")).x-37)*131/426)
+$("e").onchange=event=>setLoss(Number(event.target.value))
+$("e").onkeydown=event=>{if(event.key==="Enter")event.target.blur()}
+$("range").oninput=event=>setLoss(+event.target.value)
+$("prev").onclick=()=>setLoss(loss-1)
+$("next").onclick=()=>setLoss(loss+1)
+for(const b of document.querySelectorAll("[data-e]"))b.onclick=()=>setLoss(+b.dataset.e)
+function jump(t){time=t;focus=null;$("time").value=t;diagram()}
+$("time").oninput=event=>{stop();jump(+event.target.value)}
+for(const b of document.querySelectorAll("[data-t]"))b.onclick=()=>{stop();jump(+b.dataset.t)}
+$("play").onclick=()=>{
+  if(timer){stop();return}
+  if(time===38)jump(1)
+  $("play").textContent="暫停"
+  timer=setInterval(()=>{jump(time+1);if(time===38)stop()},340)
+}
+$("compare").onclick=()=>{stop();jump(38);setLoss(103)}
+$("out").onclick=()=>{reverse=false;setLoss(loss)}
+$("back").onclick=()=>{reverse=true;setLoss(loss)}
+setLoss(loss)
+</script>
+</html>

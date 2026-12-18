@@ -1,0 +1,26 @@
+oriented windows 2 overlap keys 1
+processed 9 omitted 0
+retained squares 4
+oriented windows 11 overlap keys 4
+width 3 bias 36 cap 12
+nonzero strips 9 simple 36
+processed 64 omitted 0
+four listed queried 58 peak 88
+triples 51 refined 22 peak 56
+distinct gaps 4 probes 6
+wildcard classes 12
+missing 36 excluded 32 listed 88 high 34
+retained squares 34
+oriented windows 188 overlap keys 54
+width tested 3 arrays 19683 positive 128 wildcard 92 overestimates 80 negative gap 224
+width 4 bias 156 cap 52
+nonzero strips 125 simple 156
+processed 125 omitted 0
+four listed queried 115 peak 336
+triples 565 refined 73 peak 200
+distinct gaps 21 probes 47
+wildcard classes 24
+missing 156 excluded 152 listed 336 high 46
+retained squares 46
+oriented windows 301 overlap keys 183
+width tested 4 arrays 43046721 positive 293 wildcard 468 overestimates 324 negative gap 6648

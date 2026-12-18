@@ -25,8 +25,8 @@ TOPICS = {
     "08": "研究紀錄",
     "09": "補充構造",
 }
-BADGES = {"diamond": "突破五分之一", "flex": "原賽大盤", "summit": "目前下界",
-          "latch": "第 131 顆", "plume": "三問找中線"}
+BADGES = {"diamond": "突破五分之一", "flex": "原賽大盤", "crest": "目前下界",
+          "nook": "目前上界", "latch": "第 131 顆", "plume": "三問找中線"}
 
 
 @dataclass(frozen=True)

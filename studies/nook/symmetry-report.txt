@@ -1,0 +1,28 @@
+retained small windows 103
+oriented windows 789 overlap keys 602
+checked 4 by 4
+processed 3146 omitted 0
+opposing strip pairs 1200
+retained squares 84
+oriented windows 637 overlap keys 721
+checked 5 by 5
+processed 61 omitted 0
+opposing strip pairs 800
+retained squares 61
+oriented windows 481 overlap keys 553
+checked 6 by 6
+processed 48 omitted 0
+opposing strip pairs 480
+retained squares 46
+oriented windows 337 overlap keys 401
+checked 7 by 7
+processed 29 omitted 0
+opposing strip pairs 240
+retained squares 29
+oriented windows 225 overlap keys 273
+checked 8 by 8
+processed 22 omitted 0
+opposing strip pairs 80
+retained squares 17
+oriented windows 105 overlap keys 153
+checked 9 by 9

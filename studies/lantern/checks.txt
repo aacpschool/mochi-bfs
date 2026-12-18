@@ -1,0 +1,67 @@
+0 0 L20 [(14, 6), (16, -6)] F 131
+0 1 L20 [(12, 6), (16, -6)] F 130
+0 2 L20 [(12, 4), (12, 6), (16, -6)] F 130
+1 0 L20 [(14, -6), (14, 6)] F 130
+1 1 L20 [(12, 6), (14, -6)] F 129
+1 2 L20 [(12, 4), (12, 6), (14, -6)] F 129
+2 0 L20 [(14, -6), (14, -4), (14, 6)] F 130
+2 1 L20 [(12, 6), (14, -6), (14, -4)] F 129
+2 2 L20 [(12, 4), (12, 6), (14, -6), (14, -4)] F 129
+Verified nine diagrams and their offline copies.
+Verified the single-cell change at (12, 4) in the relaxed L18 example.
+All 575 nonempty L20 choices realized. By size: 10 43 104 155 146 85 28 4
+No start on side 8 bands 6 8 8 10 10 10 10 cap 53
+No start on side 7 bands 7 9 9 11 11 11 11 cap 60
+Checked the two cuts, the ten possible starting corners and all label domains.
+high0 size 204811 best 31 peak 52769710 visits 442903330 vectors 0
+high1 size 306592 best 32 peak 37162448 visits 308834756 vectors 0
+high2 size 285517 best 32 peak 37125742 visits 307369253 vectors 0
+high3 size 273224 best 32 peak 35261415 visits 293065399 vectors 0
+high4 size 277326 best 31 peak 35895198 visits 297751464 vectors 0
+high5 size 280441 best 31 peak 35438600 visits 294518148 vectors 0
+high6 size 295123 best 31 peak 36303888 visits 300949415 vectors 0
+high7 size 226051 best 31 peak 30318696 visits 251544449 vectors 0
+high8 size 326664 best 31 peak 47824113 visits 392318197 vectors 0
+cut input 2475749 distinct 2475749 kept 610502
+low8-1-0 size 143598 best 62 peak 47160033 visits 455975289 vectors 605089
+side8 input 143598 distinct 143598 kept 61366
+low7-24-0 size 968539 best 66 peak 45051360 visits 808572908 vectors 110848
+low7-24-1 size 962013 best 63 peak 21394343 visits 439245563 vectors 28936
+low7-24-2 size 955276 best 64 peak 19868827 visits 374110709 vectors 5515
+low7-24-3 size 968680 best 64 peak 17369518 visits 368522801 vectors 74292
+low7-24-4 size 968532 best 63 peak 26299108 visits 525626546 vectors 54270
+low7-24-5 size 960749 best 64 peak 20002856 visits 420894621 vectors 72079
+low7-24-6 size 968532 best 65 peak 33169524 visits 484296697 vectors 42052
+low7-24-7 size 968532 best 66 peak 31729879 visits 509931210 vectors 46814
+low7-24-8 size 962001 best 64 peak 25225915 visits 486023211 vectors 11133
+low7-24-9 size 968687 best 64 peak 19485629 visits 363033029 vectors 10362
+low7-24-10 size 955830 best 62 peak 10780768 visits 199811817 vectors 8306
+low7-24-11 size 968532 best 65 peak 29500327 visits 585239262 vectors 42705
+low7-24-12 size 968532 best 65 peak 33629567 visits 565606254 vectors 50431
+low7-24-13 size 968532 best 63 peak 30973853 visits 495920599 vectors 29275
+low7-24-14 size 968702 best 66 peak 34020347 visits 642641619 vectors 12813
+low7-24-15 size 950034 best 64 peak 8959427 visits 166241928 vectors 3105
+low7-24-16 size 967537 best 64 peak 18720522 visits 395581789 vectors 12800
+low7-24-17 size 964841 best 64 peak 17607621 visits 323745529 vectors 36327
+low7-24-18 size 961954 best 62 peak 30348168 visits 536394888 vectors 54555
+low7-24-19 size 961207 best 64 peak 17418341 visits 353358079 vectors 27706
+low7-24-20 size 968532 best 67 peak 23789827 visits 435608897 vectors 36637
+low7-24-21 size 968522 best 64 peak 24793966 visits 481694371 vectors 31813
+low7-24-22 size 968702 best 66 peak 37786195 visits 723776566 vectors 54514
+low7-24-23 size 965230 best 65 peak 24551158 visits 402876206 vectors 30801
+side7 input 23158228 distinct 968702 kept 347801
+individual 62 67
+keys 61366 347801
+right cap 71 steps 350207
+left steps 15428203 records 483112
+right steps 2099693 matched 404
+ 131 131 130 130
+ 131 131 130 130
+ 130 130 129 129
+ 130 130 129 129
+middle 0 0 000000
+middle 0 1 000000
+middle 1 0 000000
+middle 1 1 000000
+Global caps with a start on one side only: 127 128
+All four sharp bounds verified. F = 131, 130, 130, 129. Nine optimal L20 sets.

@@ -1,4 +1,4 @@
-"""Check a single proposed board under the hypotheses of study 086, without enumeration."""
+"""Check a board in the slanted frame of study 086 or its relaxed variants."""
 from argparse import ArgumentParser
 from functools import cache
 import json
@@ -22,7 +22,7 @@ def old_positions():
     return old
 
 
-def score(rows):
+def score(rows, *, free_l20=False, free_l18=False):
     try:
         points = shapes.unpack(rows)
     except AssertionError:
@@ -38,13 +38,18 @@ def score(rows):
     early = {(i, 0) for i in range(2, 16, 2)} | {(16, -2), (14, 2)}
     if any(distances.get(p, 38) >= 18 for p in early):
         raise ValueError("Nine required trunk cells must be reached before distance 18")
+    if max(distances.values()) != 37:
+        raise ValueError("The maximum distance must be 37")
+    if free_l18:
+        return {"F": len(layer(37)), "L18": sorted(layer(18)), "L20": sorted(layer(20))}
     if layer(18) != {(16, -4), (14, 4)}:
         raise ValueError("Incorrect layer at distance 18")
     required = {(16, -6), (14, 6)}
-    if not required <= layer(20):
+    if not free_l20 and not required <= layer(20):
         raise ValueError("Missing a required branch at distance 20")
-    if max(distances.values()) != 37:
-        raise ValueError("The maximum distance must be 37")
+    if free_l20:
+        return {"F": len(layer(37)), "L20": sorted(layer(20)),
+                "missing": sorted(required - layer(20))}
 
     old = old_positions()
     added = layer(20) - required
@@ -58,9 +63,14 @@ def score(rows):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("board", type=Path, help="same diagonal format as studies/plume/six0.txt")
+    parser.add_argument("--free-l20", action="store_true",
+                        help="allow any layer at distance 20 and report the two original roots")
+    parser.add_argument("--free-l18", action="store_true",
+                        help="allow any layers at distances 18 and 20, retaining the nine early cells")
     args = parser.parse_args()
     try:
-        result = score(args.board.read_text().splitlines())
+        result = score(args.board.read_text().splitlines(), free_l20=args.free_l20,
+                       free_l18=args.free_l18)
     except (OSError, ValueError) as e:
         parser.error(str(e))
     for key, value in result.items():

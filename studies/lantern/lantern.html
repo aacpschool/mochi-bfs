@@ -1,0 +1,354 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>兩個指定位置 · 093 lantern</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#ecf1ed;--paper:#fffef9;--ink:#1c3740;--muted:#526e71;--line:#d2ded8;--green:#006c60;--gold:#efa02d;--red:#ad3b4c}
+body{margin:0;background:var(--bg);font:16px/1.55 system-ui,"PingFang TC",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+main{max-width:1090px;margin:auto;padding:26px}
+header,.top,.modes,.row,.legend,.heading{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+header,.top,.heading{justify-content:space-between}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.35;letter-spacing:-.03em}
+h2{font-size:1.05rem}
+header{margin-bottom:20px}
+header p{font-size:.78rem;letter-spacing:.14em;font-weight:700;color:var(--green);margin-bottom:6px}
+button{color:inherit;font:inherit;font-weight:600;font-size:.92rem;line-height:1.4;background:var(--paper);border:1px solid #b9ccc5;border-radius:9px;padding:7px 12px;cursor:pointer;touch-action:manipulation}
+button:hover{background:#e7f2ec;border-color:var(--green)}
+button[aria-pressed=true]{border-color:var(--green);color:white;background:var(--green)}
+:focus-visible{outline:3px solid #cc7416;outline-offset:2px}
+article{display:grid;grid-template-columns:minmax(350px,.86fr) minmax(390px,1.14fr);gap:18px;align-items:start}
+section{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}
+aside{display:grid;gap:16px}
+section p,.legend{font-size:.9rem;color:var(--muted)}
+section p{margin-top:9px}
+table{width:100%;font-size:.87rem;color:var(--muted);border-collapse:separate;border-spacing:5px;table-layout:fixed;margin:12px -4px 6px}
+th,td{padding:0;text-align:center}
+th{font-weight:570}
+th:first-child{width:24%;text-align:left}
+th.focus{color:var(--green);font-weight:700}
+td button{width:100%;height:50px;font-size:1.25rem;border-color:transparent;background:#edf3ed}
+td button:hover{border-color:var(--green)}
+td button[data-lost="0"]{background:#fceac9;color:#754106}
+td button[aria-pressed=true]{background:var(--green);color:white}
+#loss{border-radius:7px;padding:3px 9px;color:#894121;background:#fff1d5;font-weight:650;font-size:.88rem}
+#small{width:100%;display:block;margin:9px 0 4px}
+#sites{color:var(--ink);font-family:ui-monospace,monospace;font-size:.92rem;margin-top:5px}
+.head{font-size:.85rem;color:var(--muted);font-weight:580}
+#counter{font-size:1.85rem;color:var(--green);line-height:1.25;letter-spacing:-.04em}
+#round{font-size:1.12rem}
+#board{display:block;width:100%;max-height:476px;margin:7px auto}
+svg text{font-size:12.5px;font-family:inherit;fill:var(--muted);text-anchor:middle}
+.row{gap:7px}
+input{min-width:70px;flex:1;accent-color:var(--green);cursor:pointer}
+.modes{gap:6px}
+.legend{justify-content:center;gap:14px;min-height:24px;font-size:.84rem}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+i{display:inline-block;width:11px;height:11px;border-radius:50%;background:var(--green)}
+.gold{background:var(--gold)}
+.gone{background:none;border:2px solid var(--red)}
+.after{background:#cbd9d7}
+.note{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+footer{font-size:.84rem;color:var(--muted);margin:18px 2px 0}
+@media(max-width:850px){
+  main{padding:14px;max-width:580px}
+  aside{display:contents}article{grid-template-columns:minmax(0,1fr);gap:12px}
+  section{padding:15px}header{margin:6px 0 16px}.start{order:3}
+  #board{max-height:430px}
+  td button{height:42px}
+}
+@media(max-width:470px){
+  main{padding:11px}section{padding:13px}
+  button{padding:7px 8px;font-size:.87rem}th{font-size:.78rem}
+  #counter{font-size:1.6rem}#round{font-size:1rem}.legend{gap:9px}
+  .row{margin-top:6px}.modes{gap:5px}.top{gap:5px}
+  #sites{font-size:.83rem}
+}
+#lab{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-top:18px}
+#lab summary{padding:16px 20px;cursor:pointer;font-size:1.03rem;font-weight:650;color:var(--green)}
+#lab[open] summary{border-bottom:1px solid var(--line)}
+#bench{display:grid;grid-template-columns:1fr 1fr;gap:26px;padding:20px}
+#bench p{font-size:.91rem;color:var(--muted);margin:10px 0}
+#switches{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:8px 0 14px}
+#switches>div{display:grid;grid-template-columns:1fr 1fr;gap:6px;text-align:center;align-items:center}
+#switches strong{grid-column:span 2;font-size:.9rem}
+#switches button{font-size:.87rem;padding:7px 2px}
+#switches span{font-size:.79rem;color:var(--muted)}
+#switches button:disabled{cursor:default}
+#rank{font-weight:650;color:var(--green)!important}
+.strip{align-self:center}
+#path{width:100%;max-height:425px;display:block}
+@media(max-width:850px){#bench{grid-template-columns:minmax(0,1fr);padding:14px;gap:8px}}
+@media(max-width:470px){
+ #lab summary{font-size:.92rem;padding:14px}
+ #switches{gap:8px}
+ #switches>div{gap:4px}
+ #switches button{font-size:.73rem}
+ #switches span{font-size:.74rem}
+}
+</style>
+<main>
+<header>
+ <div><p>糰子大家族　/　093 LANTERN</p><h1>少一個指定位置，最後少幾顆？</h1></div>
+ <button id="download">下載這張盤面 ↓</button>
+</header>
+<article>
+ <aside>
+  <section>
+   <div class="heading"><h2>選一格，看第 38 回合</h2><span id="loss"></span></div>
+   <p>左側選橫列，右側選直欄。格內是這一組能吃到的最多顆數。</p>
+   <table id="choices" aria-label="左、右兩側第 21 回合的九種選法"></table>
+   <p id="detail"></p>
+  </section>
+  <section class="start">
+   <div class="heading"><h2>第 21 回合的位置</h2><span id="early" class="head"></span></div>
+   <svg id="small" viewBox="0 0 356 126" role="img" aria-label="左側和右側的局部位置"></svg>
+   <div class="legend"><span><i></i>吃到</span><span><i class="gone"></i>空出的原位</span><span><i class="after"></i>其他候選</span></div>
+   <div id="sites"></div>
+   <p>原位在左側 (16, −6)、右側 (14, 6)。上移是讓第一個座標減 2。選「上移＋內」還會多吃一顆靠近中線的糰子。</p>
+  </section>
+ </aside>
+ <section>
+  <div class="top">
+   <div><h2 id="round"></h2><strong id="counter" aria-live="polite"></strong></div>
+   <div class="modes" id="modes"><button>看盤面</button><button>和原位比較</button></div>
+  </div>
+  <svg id="board" viewBox="0 0 465 505" role="img"></svg>
+  <div class="legend" id="legend"></div>
+  <div class="row">
+   <button id="play">播放</button>
+   <input type="range" min="1" max="38" aria-label="回合" id="step">
+   <button data-turn="21">21</button><button data-turn="23">23</button><button data-turn="38">38</button>
+  </div>
+  <p id="summary" class="note"></p>
+ </section>
+</article>
+<footer>每格是一張可重跑的實盤。比較基準是表格左上角的 131 顆範例。末層換位數描述這九張範例，其他盤面可能不同。</footer>
+<details id="lab">
+ <summary>自己選第 21 回合的位置　·　575 種排法</summary>
+ <div id="bench">
+  <div>
+   <h2>這次只求走到第 38 回合</h2>
+   <p>按座標增減糰子。全盤至少選一格，每側的兩個內角只能取一個。若換選另一個內角，原來的會自動取消。</p>
+   <div id="switches"></div>
+   <div class="row">
+    <button id="single">只選一顆</button>
+    <button id="eight">最多八顆</button>
+    <button id="next">下一種</button>
+   </div>
+   <p id="rank" aria-live="polite"></p>
+   <p>挑一顆離中線最遠的往外走。到了外邊就往下轉，最後在第 38 回合吃掉一顆。這條路只示範能接完，沒有追求最高分。</p>
+   <button id="export">下載這條路 ↓</button>
+  </div>
+  <div class="strip">
+   <svg id="path" viewBox="0 0 465 390" role="img" aria-label="走到外邊再往下轉的路"></svg>
+   <div class="legend"><span><i class="after"></i>前段</span><span><i></i>第 21 回合</span><span><i class="gold"></i>後續路線</span></div>
+  </div>
+ </div>
+</details>
+</main>
+<script type="application/json" id="data">[[".........#..########",".........#..#.#.#.#","########.##.########","#.#.#.#..#...##..#.","########.#####.#.###",".#..##...#.#.#..#.#","###.#.#########.#.##","#.#..#.#.#..#.###.#","##.#.#########.#####","#.###.#..#.#.##..#.","##############.#####",".#..#.##.#....#.#.#","##########.###.#####","#.#.#....######....","#####.#########.####","....#####.....#.#.#","####.####.##########","#.#.#.....#.#.#..#.","################.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#.#########",".........#.#.##.#.#","########.###########","#.#.#.#..#..###..#.","########.#####.#.###",".#..##...#.###..#.#","###.#.#######.#.#.##","#.#..#.#.#.##.###.#","##.#.###############","#.###.#..#....#..#.","###########...######",".#..#.##.#..#.#.#.#","##########.###.#####","#.#.#....###.##....","#####.#########.####","....#####.....#.#.#","####.####.##########","#.#.#.....#.#.#..#.","################.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#.#########",".........#.#.##.#.#","########.###########","#.#.#.#..#..###..#.","########.#####.#.###",".#..##...#.###..#.#","###.#.#######.#.#.##","#.#..#.#.#.##.###.#","##.#.###############","#.###.#..#....#..#.","###########...######",".#..#.##.#.##.#.#.#","##########..##.#####","#.#.#....###.##....","#####.#########.####","....#####.....#.#.#","####.####.##########","#.#.#.....#.#.#..#.","################.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#..########",".........#..#.#.#.#","###########.########","#.#.#.##.#...##..#.","##############.#.###",".#..###..#.#.#..#.#","###.#.#########.#.##","#.#..###.#..#.###.#","##.#.#.#######.#####","#.###.##.#.#.##..#.","##############.#####",".#..#....#....#.#.#","######...#.###.#####","#.#.#.#..######....","#####.#########.####","....##.##.....#.#.#","####.####.##########","#.#.#.....#.#.#..#.","################.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#.#########",".........#.#.##.#.#","####################","#.#.#.##.#..###..#.","##############.#.###",".#..###..#.###..#.#","###.#.#######.#.#.##","#.#..###.#.##.###.#","##.#.#.#############","#.###.##.#....#..#.","###########...######",".#..#....#..#.#.#.#","######...#.###.#####","#.#.#.#..###.##....","#####.#########.####","....##.##.....#.#.#","####.####.##########","#.#.#.....#.#.#..#.","################.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#.#########",".........#.#.##.#.#","####################","#.#.#.##.#..###..#.","##############.#.###",".#..###..#.###..#.#","###.#.#######.#.#.##","#.#..###.#.##.###.#","##.#.#.#############","#.###.##.#....#..#.","###########...######",".#..#....#.##.#.#.#","######...#..##.#####","#.#.#.#..###.##....","#####.#########.####","....##.##.....#.#.#","####.####.##########","#.#.#.....#.#.#..#.","################.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#..########",".........#..#.#.#.#","###########.########","#.#.#.##.#...##..#.","##############.#.###",".#..###..#.#.#..#.#","###.#.#########.#.##","#.#..###.#..#.###.#","##.#.#.#######.#####","#.###.##.#.#.##..#.","##############.#####",".#..#....#....#.#.#","######...#.###.#####","#.#.#.##.######....","#####.##.######.####","....##.##.....#.#.#","####.####.##########","#.#.#.....#.#.#..#.","################.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#.#########",".........#.#.##.#.#","####################","#.#.#.##.#..###..#.","##############.#.###",".#..###..#.###..#.#","###.#.#######.#.#.##","#.#..###.#.##.###.#","##.#.#.#############","#.###.##.#....#..#.","###########...######",".#..#....#..#.#.#.#","######...#.###.#####","#.#.#.##.###.##....","#####.##.######.####","....##.##.....#.#.#","####.####.##########","#.#.#.....#.#.#..#.","################.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"],[".........#.#########",".........#.#.##.#.#","####################","#.#.#.##.#..###..#.","##############.#.###",".#..###..#.###..#.#","###.#.#######.#.#.##","#.#..###.#.##.###.#","##.#.#.#############","#.###.##.#....#..#.","###########...######",".#..#....#.##.#.#.#","######...#..##.#####","#.#.#.##.###.##....","#####.##.######.####","....##.##.....#.#.#","####.####.##########","#.#.#.....#.#.#..#.","################.###","##..#.#.#..#..#.#.#","####.############.##","..###..#..#.##.#...","##.#########.#..#.##","#.#..##.#.#.#...#.#","###.#..######.##.###",".###..##...###.###.","####################","##.#.##.#.##.#.##.#","####################"]]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v;
+const options=['原位','上移','上移＋內'];
+const input=JSON.parse($('data').textContent);
+const code=(i,j)=>41*i+j+20;
+const coords=k=>[Math.floor(k/41),k%41-20];
+const rows=input[0].map((s,index)=>[...s].map((_,k)=>code(index+1,-19+index%2+2*k)));
+const origin=code(0,0);
+function solve(grid){
+  const open=new Set();
+  grid.forEach((s,i)=>[...s].forEach((c,k)=>{if(c==='#')open.add(rows[i][k])}));
+  const order=[origin],t=new Map([[origin,1]]);
+  for(const v of order){
+    for(const d of [-42,-40,40,42]){
+      const q=v+d;
+      if(open.has(q)&&!t.has(q)){t.set(q,t.get(v)+1);order.push(q)}
+    }
+  }
+  if(t.size!==open.size+1 || Math.max(...t.values())!==38)throw Error('Invalid diagram');
+  return {t,layer:n=>order.filter(v=>t.get(v)===n)};
+}
+const boards=input.map(solve);
+let pick=8,turn=38,compare=true,timer=null;
+const root=[code(16,-6),code(14,6)];
+function circle(x,y,r,fill,title='',stroke='none'){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="2.1"><title>'+title+'</title></circle>';
+}
+function textAt(x,y,t){return '<text x="'+x+'" y="'+y+'">'+t+'</text>'}
+function zoom(){
+  const pts=boards[pick].layer(21);
+  put('early',pts.length+' 顆');
+  put('sites',pts.map(k=>'('+coords(k).join(', ')+')').join('　'));
+  const svg=['<path d="M178 5V122" stroke="#d2ded8"/>'];
+  root.forEach((k,a)=>{
+    const x=a?264:92;
+    svg.push(textAt(x,16,a?'右側':'左側'));
+    const [i,j]=coords(k);
+    for(let r=-1;r<=1;r++)for(let c=0;c<=1;c++){
+      if(c===1&&r===0)continue;
+      const v=code(i+2*r,j+(a?-2:2)*c);
+      const fill=pts.includes(v)?'#006c60':v===k?'#fffef9':'#cbd9d7';
+      svg.push(circle(x+(a?1:-1)*(25-50*c),74+31*r,9.8,fill,coords(v).join(', '),v===k&&!pts.includes(v)?'#ad3b4c':'none'));
+    }
+    svg.push(textAt(x+(a?-24:24),78,'內'));
+  });
+  $('small').innerHTML=svg.join('');
+}
+function draw(){
+  const now=boards[pick],ref=boards[0];
+  let kept=0,more=0,less=0;
+  const items=['<path d="M232.5 15V495" stroke="#9eb0ab" stroke-dasharray="3 5"/>',textAt(25,18,'左'),textAt(440,18,'右')];
+  for(const v of [origin,...rows.flat()]){
+    const [i,j]=coords(v),t=now.t.get(v),was=ref.t.get(v)===turn;
+    let color='#e4ebe7',r=1.5,stroke='none';
+    if(t===turn){
+      if(was)kept++;else more++;
+      r=7.15;color=compare&&!was?'#efa02d':'#006c60';
+    }else if(was&&compare){
+      less++;r=6.65;color='#fffef9';stroke='#ad3b4c';
+    }else if(t){
+      color=t<turn?'#a9bfbb':'#dce6e3';
+      r=compare?2.75:t<turn?3.4:4.7;
+    }
+    if(v===origin&&turn>1){r=6;color='#1c3740'}
+    let title='('+i+', '+j+') '+(t?'第 '+t+' 回合':'留白');
+    if(compare&&was&&t!==turn)title+='，原位範例在這一回合吃到';
+    items.push(circle(232.5+11.25*j,16+16.25*i,r,color,title,stroke));
+  }
+  $('board').innerHTML=items.join('');
+  $('board').setAttribute('aria-label','第 '+turn+' 回合共 '+(kept+more)+' 顆');
+  put('round','第 '+turn+' 回合');
+  put('counter',(kept+more)+' 顆');
+  $('step').value=turn;
+  $('legend').innerHTML=compare?
+    '<span><i></i>相同 '+kept+'</span><span><i class="gold"></i>移入 '+more+'</span><span><i class="gone"></i>移出 '+less+'</span>':
+    '<span><i></i>本回合</span><span><i class="after"></i>其他回合</span>';
+  put('summary',compare?'兩側都留在原位時，這回合有 '+ref.layer(turn).length+' 顆。現在'+
+    (more||less?'移出 '+less+' 個位置、移入 '+more+' 個位置。':'位置完全相同。'):
+    '左邊選「'+options[Math.floor(pick/3)]+'」，右邊選「'+options[pick%3]+'」。這張盤面最後可以吃到 '+now.layer(38).length+' 顆。');
+  document.querySelectorAll('[data-turn]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.turn===turn));
+  [...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===+compare));
+}
+function stop(){clearInterval(timer);timer=null;put('play','播放')}
+function select(n){
+  stop();pick=n;
+  const a=Math.floor(n/3),b=n%3,lost=131-boards[n].layer(38).length;
+  put('loss',lost?'少 '+lost+' 顆':'滿分');
+  put('detail',lost?'改選「上移」或「上移＋內」，末層分數一樣。試看第 21 和 23 回合有什麼不同。':'這是比較用的原位範例。改動左側或右側，都會少一顆。');
+  document.querySelectorAll('td button').forEach((x,k)=>x.setAttribute('aria-pressed',k===n));
+  document.querySelectorAll('th[data-a]').forEach(x=>x.classList.toggle('focus',+x.dataset.a===a));
+  document.querySelectorAll('th[data-b]').forEach(x=>x.classList.toggle('focus',+x.dataset.b===b));
+  zoom();draw();
+}
+let table='<tr><th>左＼右</th>'+options.map((v,j)=>'<th scope="col" data-b="'+j+'">'+v+'</th>').join('')+'</tr>';
+options.forEach((name,i)=>{
+  table+='<tr><th scope="row" data-a="'+i+'">'+name+'</th>';
+  options.forEach((other,j)=>{
+    const n=i*3+j,v=boards[n].layer(38).length;
+    table+='<td><button data-lost="'+(131-v)+'" aria-label="左'+name+'、右'+other+'、末層 '+v+' 顆">'+v+'</button></td>';
+  });
+  table+='</tr>';
+});
+$('choices').innerHTML=table;
+document.querySelectorAll('td button').forEach((x,k)=>x.onclick=()=>select(k));
+document.querySelectorAll('[data-turn]').forEach(x=>x.onclick=()=>{stop();turn=+x.dataset.turn;draw()});
+[...$('modes').children].forEach((b,i)=>b.onclick=()=>{compare=!!i;draw()});
+$('step').oninput=e=>{stop();turn=+e.target.value;draw()};
+$('play').onclick=()=>{
+  if(timer!==null){stop();return}
+  if(turn===38)turn=1;
+  put('play','暫停');draw();
+  timer=setInterval(()=>{turn++;draw();if(turn===38)stop()},390);
+};
+function download(grid,name){
+  const url=URL.createObjectURL(new Blob([grid.join('\n')+'\n'],{type:'text/plain'}));
+  const a=document.createElement('a');a.href=url;
+  a.download=name+'.txt';a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+$('download').onclick=()=>download(input[pick],'lantern-'+Math.floor(pick/3)+'-'+pick%3);
+select(pick);
+const candidates=[
+ [14,-6],[14,-4],[16,-6],[18,-4],[18,-6],
+ [12,6],[12,4],[14,6],[16,4],[16,6]
+].map(([i,j])=>code(i,j));
+const variants=Array.from({length:1023},(_,j)=>j+1).filter(n=>(n&10)!==10&&(n&320)!==320);
+function tail(mask){
+  const starts=candidates.filter((_,j)=>(mask>>j)&1);
+  const d=new Map();
+  for(let i=2;i<=14;i+=2)d.set(code(i,0),i);
+  for(const [i,j] of [[16,-2],[14,2],[16,-4],[14,4]])d.set(code(i,j),Math.abs(j)+14);
+  for(const v of starts)d.set(v,20);
+  const a=new Set([...d.keys(),code(1,-1)]);
+  for(let z=0;z<rows.length;z+=2)for(const v of rows[z]){
+    if(!z&&coords(v)[1]<=2)continue;
+    const near=[-42,-40,40,42].map(k=>d.get(v+k)).filter(Boolean);
+    if(Math.max(...near)-Math.min(...near)===2)a.add(v);
+  }
+  const dist=k=>Math.abs(coords(k)[1]);
+  const source=starts.sort((x,y)=>dist(y)-dist(x)||y-x)[0];
+  let [i,j]=coords(source);
+  const s=Math.sign(j),turns=Math.abs(j)===4?1:2;
+  if(turns===1){
+    const dir=i>(s>0?14:16)?1:-1;
+    a.add(code(i+dir,j+s));i+=2*dir;j+=2*s;a.add(code(i,j));
+  }
+  while(Math.abs(j)<18){
+    a.add(code(i-1,j+s));j+=2*s;a.add(code(i,j));
+  }
+  for(let t=0;t<turns;t++){a.add(code(i+1,j+s));i+=2;a.add(code(i,j))}
+  a.add(code(i+1,j+s));
+  return {grid:rows.map(r=>r.map(v=>a.has(v)?'#':'.').join('')),source};
+}
+let mask=1;
+function experiment(bits){
+  const rank=variants.indexOf(bits);
+  if(rank<0)throw Error('Invalid selection');
+  mask=bits;
+  const {grid,source}=tail(mask),v=solve(grid);
+  document.querySelectorAll('[data-choice]').forEach(b=>{
+    const bit=1<<Number(b.dataset.choice);
+    b.setAttribute('aria-pressed',!!(mask&bit));
+    b.disabled=mask===bit;
+  });
+  put('rank','第 '+(rank+1)+' / 575 種　·　第 21 回合吃 '+v.layer(21).length+' 顆');
+  const at=k=>[232.5+11.25*coords(k)[1],13+12.46*coords(k)[0]];
+  const parts=['<path d="M232.5 12V380" stroke="#c9d3ce" stroke-dasharray="3 5"/>'];
+  const route=[source];
+  for(let t=22;t<=38;t++)route.push(...v.layer(t));
+  parts.push('<polyline points="'+route.map(k=>at(k).join(',')).join(' ')+'" fill="none" stroke="#b36600" stroke-width="3"/>');
+  for(const k of [origin,...rows.flat()]){
+    const t=v.t.get(k),[x,y]=at(k);
+    const r=!t?1.45:t===38?7.6:t===21?7:t>21?5.6:4.3;
+    const color=!t?'#dde6e1':t===21?'#006c60':t>21?'#efa02d':'#adbfbb';
+    parts.push(circle(x,y,r,color,coords(k).join(', ')+(t?' · 第 '+t+' 回合':' 留空'),t===38?'#a1520b':'none'));
+  }
+  $('path').innerHTML=parts.join('');
+}
+for(let k=0;k<2;k++){
+  const group=document.createElement('div');
+  group.innerHTML='<strong>'+(k?'右側':'左側')+'</strong>';
+  for(const t of (k?[1,0,-1,2,3,4]:[0,1,2,-1,4,3])){
+    if(t===-1){group.innerHTML+='<span>內角</span>';continue}
+    const j=5*k+t;
+    group.innerHTML+='<button data-choice="'+j+'">('+coords(candidates[j]).join(', ')+')</button>';
+  }
+  $('switches').append(group);
+}
+document.querySelectorAll('[data-choice]').forEach(b=>b.onclick=()=>{
+  const j=Number(b.dataset.choice),k=j%5;
+  let next=mask^(1<<j);
+  if(k===1||k===3)next&=~(1<<(j+4-2*k));
+  experiment(next);
+});
+$('single').onclick=()=>experiment(1<<6);
+$('eight').onclick=()=>experiment(23+32*23);
+$('next').onclick=()=>experiment(variants[(variants.indexOf(mask)+1)%variants.length]);
+$('export').onclick=()=>download(tail(mask).grid,'route-'+(variants.indexOf(mask)+1));
+experiment(1<<6);
+</script>
+</html>

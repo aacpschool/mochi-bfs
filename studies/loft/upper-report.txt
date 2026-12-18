@@ -1,0 +1,274 @@
+3x3 321773
+3x4 10371323 prices 2591046
+exterior 0 weight 10884486 A 163 B 114
+turn prices 9014
+mixed level 1 radius 0 weight 56576238
+mixed level 1 radius 1 weight 56576238
+mixed level 1 radius 2 weight 23469762
+mixed level 1 radius 3 weight 1448144
+mixed level 1 radius 4 weight 3003345
+mixed level 1 radius 5 weight 411296
+mixed level 1 radius 6 weight 64258
+mixed level 1 radius 7 weight 8694182
+mixed level 2 radius 0 weight 8
+mixed level 2 radius 1 weight 8
+mixed level 2 radius 3 weight 4083318
+mixed level 2 radius 4 weight 597549
+mixed level 2 radius 5 weight 1099282
+mixed level 2 radius 6 weight 11256702
+mixed level 2 radius 7 weight 3223028
+mixed level 3 radius 0 weight 12758
+mixed level 3 radius 1 weight 12758
+mixed level 3 radius 3 weight 1321761
+mixed level 3 radius 4 weight 2134225
+mixed level 3 radius 5 weight 28786
+mixed level 3 radius 6 weight 6426527
+mixed level 3 radius 7 weight 5761083
+mixed level 4 radius 0 weight 4117133
+mixed level 4 radius 1 weight 4117133
+mixed level 4 radius 2 weight 3889499
+mixed level 4 radius 3 weight 483927
+mixed level 4 radius 4 weight 4666776
+mixed level 4 radius 5 weight 7837348
+mixed level 4 radius 6 weight 2403877
+mixed level 4 radius 7 weight 2
+mixed level 5 radius 0 weight 112094
+mixed level 5 radius 1 weight 112094
+mixed level 5 radius 2 weight 424512
+mixed level 5 radius 3 weight 7339915
+mixed level 5 radius 4 weight 35867
+mixed level 5 radius 5 weight 17365850
+mixed level 5 radius 6 weight 429164
+mixed level 5 radius 7 weight 2
+mixed level 6 radius 0 weight 15
+mixed level 6 radius 1 weight 15
+mixed level 6 radius 2 weight 33387
+mixed level 6 radius 3 weight 3454881
+mixed level 6 radius 4 weight 8779106
+mixed level 6 radius 5 weight 6039269
+mixed level 6 radius 6 weight 429164
+mixed level 6 radius 7 weight 2
+mixed level 7 radius 0 weight 11151
+mixed level 7 radius 1 weight 11151
+mixed level 7 radius 2 weight 19641951
+mixed level 7 radius 3 weight 13528701
+mixed level 7 radius 4 weight 16188819
+mixed level 7 radius 5 weight 6039269
+mixed level 7 radius 6 weight 429164
+mixed level 7 radius 7 weight 2
+mixed level 8 radius 0 weight 39109
+mixed level 8 radius 1 weight 39109
+mixed level 8 radius 2 weight 4731415
+mixed level 8 radius 3 weight 23437597
+mixed level 8 radius 4 weight 16188819
+mixed level 8 radius 5 weight 6039269
+mixed level 8 radius 6 weight 429164
+mixed level 8 radius 7 weight 2
+mixed level 9 radius 0 weight 21659
+mixed level 9 radius 1 weight 21659
+mixed level 9 radius 2 weight 39852738
+mixed level 9 radius 3 weight 23437597
+mixed level 9 radius 4 weight 16188819
+mixed level 9 radius 5 weight 6039269
+mixed level 9 radius 6 weight 429164
+mixed level 9 radius 7 weight 2
+mixed level 10 radius 0 weight 33028973
+mixed level 10 radius 1 weight 33028973
+mixed level 10 radius 2 weight 39852738
+mixed level 10 radius 3 weight 23437597
+mixed level 10 radius 4 weight 16188819
+mixed level 10 radius 5 weight 6039269
+mixed level 10 radius 6 weight 429164
+mixed level 10 radius 7 weight 2
+flexible cut 0 weight 25471973
+flexible cut 1 weight 10916909
+flexible cut 2 weight 45098
+flexible cut 5 weight 2191
+flexible cut 6 weight 181
+flexible cut 7 weight 4
+flexible cut 9 weight 290020
+flexible cut 11 weight 13120
+flexible cut 12 weight 18140
+flexible cut 13 weight 29159
+flexible cut 14 weight 35245
+flexible cut 15 weight 6588037
+flexible cut 16 weight 4606035
+flexible cut 17 weight 48803
+flexible cut 18 weight 4004
+flexible cut 19 weight 12398
+flexible cut 20 weight 26249
+flexible cut 21 weight 37032
+flexible cut 22 weight 5597063
+flexible cut 23 weight 5282851
+flexible cut 24 weight 40933
+flexible cut 25 weight 32105
+flexible cut 26 weight 38843
+flexible cut 27 weight 40137
+flexible cut 28 weight 1477116
+flexible cut 29 weight 4261338
+flexible cut 30 weight 25782
+flexible cut 31 weight 29316
+flexible cut 32 weight 30999
+flexible cut 33 weight 2163400
+flexible cut 34 weight 760013
+flexible cut 35 weight 35707
+flexible cut 36 weight 8063414
+flexible cut 37 weight 11934728
+flexible cut 38 weight 10394387
+flexible cut 39 weight 29848
+distance term 0 weight 126396067
+distance term 1 weight 62555528
+distance term 2 weight 51462702
+distance term 3 weight 96257075
+distance term 4 weight 46854289
+distance term 5 weight 39840271
+distance term 6 weight 77049711
+distance term 7 weight 39220802
+distance term 8 weight 32415897
+distance term 9 weight 57167272
+distance term 10 weight 25837058
+distance term 11 weight 23455304
+distance term 12 weight 37283481
+distance term 13 weight 16670090
+distance term 14 weight 16726250
+distance term 15 weight 17653389
+distance term 16 weight 2
+distance term 17 weight 1
+distance term 18 weight 61854
+distance term 21 weight 6629
+marked prices 363210
+4x4 after first comparisons 208051791 orbits 100479044 admitted 75088445
+scale 1000000000
+level 1 term 0 weight 1410
+level 1 term 1 weight 1670
+level 1 term 3 weight 11939
+level 1 term 5 weight 26426868
+level 2 term 0 weight 4127028
+level 2 term 1 weight 5104284
+level 2 term 2 weight 34000
+level 2 term 3 weight 19467743
+level 2 term 4 weight 2335026
+level 2 term 10 weight 3529175
+level 2 term 11 weight 21129
+level 2 term 12 weight 2
+level 3 term 0 weight 1922
+level 3 term 1 weight 5752100
+level 3 term 2 weight 5111
+level 3 term 3 weight 20161
+level 3 term 4 weight 11806
+level 3 term 5 weight 6922
+level 3 term 9 weight 23130
+level 3 term 10 weight 2710328
+level 3 term 11 weight 6976834
+level 3 term 12 weight 6922
+level 4 term 0 weight 7167382
+level 4 term 1 weight 12199465
+level 4 term 2 weight 7461188
+level 4 term 3 weight 6822251
+level 4 term 4 weight 1798657
+level 4 term 5 weight 9153
+level 4 term 9 weight 773233
+level 4 term 10 weight 5577910
+level 4 term 11 weight 14356694
+level 4 term 12 weight 2780013
+level 5 term 0 weight 3640
+level 5 term 1 weight 1320302
+level 5 term 2 weight 9103
+level 5 term 3 weight 1693700
+level 5 term 4 weight 347110
+level 5 term 5 weight 50306
+level 5 term 9 weight 2025182
+level 5 term 10 weight 6213139
+level 5 term 11 weight 9230
+level 5 term 12 weight 57849
+level 6 term 0 weight 558700
+level 6 term 1 weight 1237446
+level 6 term 2 weight 10972
+level 6 term 3 weight 154565
+level 6 term 4 weight 7961
+level 6 term 9 weight 45890
+level 6 term 10 weight 545082
+level 6 term 11 weight 10681
+level 6 term 12 weight 16
+level 7 term 0 weight 560761
+level 7 term 1 weight 34083605
+level 7 term 2 weight 11352625
+level 7 term 3 weight 8648
+level 7 term 4 weight 54902066
+level 7 term 5 weight 10402240
+level 7 term 9 weight 7092
+level 7 term 10 weight 5942
+level 7 term 11 weight 574263
+level 7 term 12 weight 8704
+level 8 term 0 weight 235528
+level 8 term 1 weight 2935616
+level 8 term 2 weight 156530
+level 8 term 3 weight 4125721
+level 8 term 4 weight 27851
+level 8 term 5 weight 20814
+level 8 term 9 weight 43066
+level 8 term 10 weight 58499
+level 8 term 11 weight 160939
+level 8 term 12 weight 22785
+level 9 term 0 weight 59945916
+level 9 term 1 weight 59850049
+level 9 term 2 weight 942655
+level 9 term 3 weight 29096387
+level 9 term 4 weight 14830
+level 9 term 5 weight 14057
+level 9 term 6 weight 487
+level 9 term 7 weight 88
+level 9 term 9 weight 22343
+level 9 term 10 weight 20404
+level 9 term 11 weight 2884837
+level 9 term 12 weight 14057
+level 10 term 0 weight 37406517
+level 10 term 1 weight 37958510
+level 10 term 2 weight 48125295
+level 10 term 3 weight 19184715
+level 10 term 4 weight 19266681
+level 10 term 5 weight 23664442
+level 10 term 6 weight 509
+level 10 term 7 weight 100
+level 10 term 9 weight 28627520
+level 10 term 10 weight 48608997
+level 10 term 11 weight 42784339
+level 10 term 12 weight 40822852
+stage 7 priority 33653300 ordinary 41435145
+expanded 8 trials 412923947 prices 2818095
+stage 8 priority 9296658 ordinary 70557540
+expanded 9 trials 565451168 prices 4186985
+stage 9 priority 13451025 ordinary 112962283
+expanded 10 trials 756105361 prices 5972567
+stage 10 priority 18664498 ordinary 172402668
+admissible distances 1847613186
+terminal 9323171 adjacent 152029011
+small cap 466855005 reached 466855005
+distance patterns 545 406 406 406 406 406 406 406 406 406
+retained small windows 1437962
+oriented windows 11488402 overlap keys 3854338
+width 5 bias 195000000 cap 12960000
+processed 58813487 omitted 173084851
+listed rows 58805849
+wide tests rejected 0 14735 66910
+strip variables 7087056
+missing 195000000 excluded 195000000 listed 219348701 high 2832578
+processed 58813487 omitted 173084851
+upper 1839348701/8000000000
+retained squares 2660562
+oriented windows 21241948 overlap keys 3676341
+width 6 bias 94900000 cap 18000000
+processed 1552784111 omitted 130224093
+listed rows 92848517
+strip variables 2384686
+missing 94900000 excluded 94900000 listed 95174208 high 1827
+processed 1552784111 omitted 130224093
+upper 7355174208/32000000000
+retained squares 1813
+oriented windows 14448 overlap keys 11854
+width 7 bias 1050000 cap 400000
+processed 2808 omitted 0
+listed rows 2808
+strip variables 4650
+missing 1050000 excluded 0 listed 1048668 high 0
+upper 29420650000/128000000000

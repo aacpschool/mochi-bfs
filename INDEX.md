@@ -2,7 +2,7 @@
 
 [首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [待解問題](OPEN_PROBLEMS.md) · [重現方式](REPRODUCE.md) · [離線互動圖集](index.html)
 
-共 84 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
+共 92 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
 
 ## 01 極限、長寬與指定回合
 
@@ -42,6 +42,7 @@
 | [040](studies/00-timeline/README.md#s040) | [多一顆，突破 20.27%](studies/seam/README.md) | [seam](studies/seam/) | [互動圖](studies/seam/one-more.html) |
 | [041](studies/00-timeline/README.md#s041) | [第 54 顆在哪裡？](studies/pivot/README.md) | [pivot](studies/pivot/) | — |
 | [076](studies/00-timeline/README.md#s076) | [同樣 79 顆，快兩回合有什麼用？](studies/summit/README.md) | [summit](studies/summit/) | [互動圖](studies/summit/compare.html) |
+| [091](studies/00-timeline/README.md#s091) | [從多 4 顆開始，557 次刷新紀錄](studies/crest/README.md) | [crest](studies/crest/) | [互動圖](studies/crest/crest.html) |
 
 ## 03 上界的局部限制與分支
 
@@ -76,6 +77,8 @@
 | [053](studies/00-timeline/README.md#s053) | [只有對角相接時，路得從哪一格走？](studies/pearl/README.md) | [pearl](studies/pearl/) | — |
 | [054](studies/00-timeline/README.md#s054) | [只剩三扇窗，還能拿幾分？](studies/dune/README.md) | [dune](studies/dune/) | — |
 | [055](studies/00-timeline/README.md#s055) | [倒數第 21 步，怎麼看見較遠的路？](studies/stone/README.md) | [stone](studies/stone/) | — |
+| [088](studies/00-timeline/README.md#s088) | [把高分的窗再拼兩次](studies/loft/README.md) | [loft](studies/loft/) | — |
+| [090](studies/00-timeline/README.md#s090) | [缺一角，還能算幾分？](studies/nook/README.md) | [nook](studies/nook/) | [互動圖](studies/nook/nook.html) |
 
 ## 05 接縫與倒數幾步
 
@@ -121,6 +124,11 @@
 | [084](studies/00-timeline/README.md#s084) | [保住最多舊位置後，還能在哪裡多一顆？](studies/shoal/README.md) | [shoal](studies/shoal/) | [互動圖](studies/shoal/shoal.html) |
 | [085](studies/00-timeline/README.md#s085) | [少一格能換回兩顆，少兩格就能打破舊排法](studies/kite/README.md) | [kite](studies/kite/) | [互動圖](studies/kite/kite.html) |
 | [086](studies/00-timeline/README.md#s086) | [第五顆和第六顆在哪裡？](studies/plume/README.md) | [plume](studies/plume/) | [互動圖](studies/plume/plume.html) |
+| [087](studies/00-timeline/README.md#s087) | [第七個新位置，還差多少？](studies/sprout/README.md) | [sprout](studies/sprout/) | [互動圖](studies/sprout/sprout.html) |
+| [089](studies/00-timeline/README.md#s089) | [放開整圈外邊，多一顆還得走同一條路嗎？](studies/harbor/README.md) | [harbor](studies/harbor/) | [互動圖](studies/harbor/harbor.html) |
+| [092](studies/00-timeline/README.md#s092) | [多讓 31 格，換到 35 個新位置](studies/wharf/README.md) | [wharf](studies/wharf/) | [互動圖](studies/wharf/wharf.html) |
+| [093](studies/00-timeline/README.md#s093) | [少一個指定位置，最後少幾顆？](studies/lantern/README.md) | [lantern](studies/lantern/) | [互動圖](studies/lantern/lantern.html) |
+| [094](studies/00-timeline/README.md#s094) | [69 顆新糰子，兩條相反的路](studies/ford/README.md) | [ford](studies/ford/) | [互動圖](studies/ford/ford.html) |
 
 ## 08 研究紀錄
 

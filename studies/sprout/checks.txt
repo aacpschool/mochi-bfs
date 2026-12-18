@@ -1,0 +1,33 @@
+Verified 96 reference sets and 2160 physical combinations by four-neighbour BFS.
+e 0 M by frequency [(0, 36), (1, 48), (2, 40), (3, 16), (4, 4)] best F 131
+e 1 M by frequency [(0, 9), (1, 7), (2, 64), (3, 36), (4, 28)] best F 130
+e 2 M by frequency [(1, 9), (2, 37), (3, 30), (4, 60), (5, 8)] best F 130
+e 3 M by frequency [(2, 9), (3, 37), (4, 55), (5, 35), (6, 8)] best F 130
+e 4 M by frequency [(3, 9), (4, 37), (5, 51), (6, 35), (7, 10), (8, 2)] best F 130
+Minimum losses in four disjoint patches: (3, 3, 4, 2)
+side 0 option 0 states 91312 peak 668584 visits 10971581
+side 0 option 1 states 91312 peak 1460438 visits 16894223
+side 0 option 2 states 91312 peak 697608 visits 11008056
+side 0 option 3 states 91312 peak 712187 visits 14384541
+side 0 option 4 states 116350 peak 668584 visits 11961328
+side 0 option 5 states 116350 peak 1460438 visits 18056848
+side 0 option 6 states 116350 peak 697608 visits 12231560
+side 0 option 7 states 116350 peak 712187 visits 15648816
+side 0 option 8 states 295300 peak 668584 visits 11156411
+side 0 option 9 states 295300 peak 1460438 visits 16941718
+side 0 option 10 states 359422 peak 668584 visits 13314539
+side 0 option 11 states 359422 peak 1460438 visits 19410111
+side 1 option 0 states 251561 peak 3013597 visits 47965279
+side 1 option 1 states 251561 peak 6912629 visits 76995939
+side 1 option 2 states 251561 peak 2509501 visits 47532686
+side 1 option 3 states 251561 peak 3262999 visits 60942527
+side 1 option 4 states 359328 peak 3013597 visits 65309192
+side 1 option 5 states 359328 peak 6912629 visits 94912742
+side 1 option 6 states 359328 peak 2509501 visits 66287846
+side 1 option 7 states 359328 peak 3262999 visits 81204413
+side 1 option 8 states 323865 peak 3013597 visits 51897872
+side 1 option 9 states 323865 peak 6912629 visits 80951197
+side 1 option 10 states 391080 peak 3013597 visits 66423679
+side 1 option 11 states 391080 peak 6912629 visits 96027264
+Visits 1008430368 peak 6912629
+All 720 upper bounds match. Maxima for losses 0 to 4: 4 4 5 6 8.

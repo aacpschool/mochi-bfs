@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>多一顆，一定得繞路嗎？ · 089 harbor</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#16384a;--mute:#536c77;--paper:#fffefa;--wash:#edf3f2;--line:#d4e0df;--sea:#006d6c;--sun:#d47b0a;--plum:#7945ac;--cherry:#ad3947}
+body{margin:0;background:var(--wash);color:var(--ink);font:16px/1.6 system-ui,"PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:28px 24px 44px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(1.68rem,3.1vw,2.25rem);line-height:1.35;letter-spacing:-.035em}
+h2{font-size:1.02rem}
+header,.row,.modes,.score,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:9px}
+header,.apart{justify-content:space-between}
+header{margin-bottom:20px}
+header p{font-weight:750;color:var(--sea);font-size:.76rem;letter-spacing:.13em;margin-bottom:6px}
+button,select{font:inherit;font-size:.93rem;font-weight:550;line-height:1.4;border:1px solid #bfcdce;border-radius:9px;background:var(--paper);color:var(--ink);padding:7px 12px;cursor:pointer;touch-action:manipulation}
+button:hover,select:hover{border-color:var(--sea);background:#e3f0eb}
+:focus-visible{outline:3px solid #ca6426;outline-offset:2px}
+.layout{display:grid;grid-template-columns:1.12fr 1fr;align-items:start;gap:18px}
+section,aside{border-radius:18px;background:var(--paper);padding:20px;border:1px solid var(--line)}
+.modes{border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px;background:#eff3f2}
+.modes button{border:0;flex:1;padding:7px 4px;background:none}
+button[aria-pressed=true],#download,.modes button[aria-pressed=true]{background:var(--ink);color:white}
+.score{justify-content:space-between;align-items:baseline;margin:14px 0 4px}
+.score strong{font-size:1.8rem;color:var(--sea);line-height:1.15}
+.score span{font-weight:650}
+.score small,small,.hint,.legend{color:var(--mute);font-size:.86rem}
+svg{width:100%;height:auto;display:block;max-height:520px;overflow:visible;margin:0 auto}
+svg text{fill:var(--mute);text-anchor:middle;font-size:12px;font-family:inherit}
+.legend{justify-content:center;gap:6px 16px;margin:4px 0 12px}
+.legend span{display:flex;align-items:center;gap:6px}
+i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--sea)}
+i.new{background:#edaa36;border:1px solid #a9690a}
+i.turn{background:none;border:2px solid var(--plum)}
+i.old{background:none;border:2px solid var(--cherry)}
+i.common{background:#8ca6b0}
+i.live{background:var(--ink)}
+.line{border-top:1px solid var(--line);padding-top:13px;margin-top:14px}
+.time{display:grid;grid-template-columns:56px 1fr 100px;gap:12px;align-items:center}
+.time button{padding:6px 3px}
+.time output{font-weight:700;text-align:right}
+input{width:100%;accent-color:var(--sea);margin:0}
+.steps{margin-top:9px;gap:6px}
+.steps button{font-size:.85rem;padding:5px 9px}
+#download{margin-left:auto}
+.row label{flex:1;font-size:.87rem;color:var(--mute)}
+select{width:100%;margin-top:3px;min-width:0}
+.pair{margin:11px 0 13px}
+#matrix{display:grid;grid-template-columns:repeat(13,minmax(0,1fr));gap:3px;align-items:center}
+#matrix span{font-size:.77rem;text-align:center;font-weight:700;color:var(--mute)}
+#matrix button{padding:0;border:0;aspect-ratio:1.12;line-height:1;font-size:.74rem;border-radius:5px;background:#e9efef;position:relative;letter-spacing:-.02em}
+#matrix button.gain{background:#ffdda1;color:#733f08;font-weight:750}
+#matrix button.record{background:#9cd9d3;color:#004548}
+#matrix button[aria-pressed=true]{background:var(--ink);color:white;box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink);z-index:2}
+#matrix button:hover{outline:2px solid var(--sea);z-index:3}
+#matrix .axis{color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+.key{display:inline-block;width:.7rem;height:.7rem;background:#ffdda1;border-radius:2px}
+.guide{margin-top:10px}
+.hint strong{color:var(--ink)}
+#formula{font-weight:700;margin:3px 0 5px;letter-spacing:.02em;color:var(--sea)}
+#note{background:#edf6f5;padding:12px 14px;border-radius:10px;font-size:.92rem;margin-top:12px}
+#note b{color:var(--sea)}
+.foot{font-size:.84rem;color:var(--mute);margin:15px 4px 0}
+[hidden]{display:none!important}
+@media(max-width:910px){
+ main{padding:20px 13px 30px}
+ section,aside{padding:15px}
+ .layout{gap:12px;grid-template-columns:1fr 1fr}
+ #matrix{gap:2px}
+ #matrix button{font-size:.67rem}
+ .time{gap:7px;grid-template-columns:50px 1fr 88px}
+}
+@media(max-width:770px){
+ main{max-width:565px;padding:17px 10px}
+ header{gap:14px;margin:0 4px 15px}
+ .layout{grid-template-columns:minmax(0,1fr)}
+ #matrix button{font-size:clamp(.62rem,2.6vw,.81rem)}
+ #matrix button{aspect-ratio:1}
+ .legend{font-size:.8rem;gap:4px 11px}
+ .score{margin:12px 0 3px}
+ button,select{font-size:.88rem}
+ header .row{gap:6px}
+ header button{padding:6px 8px}
+}
+@media(max-width:390px){
+ section,aside{padding:12px}
+ header .row{gap:4px}
+ header button,.steps button{font-size:.79rem;padding:6px}
+ .score small{font-size:.79rem}
+ .score strong{font-size:1.5rem}
+ select{padding:6px 3px}
+}
+</style>
+<main>
+<header>
+ <div><p>089　HARBOR　／　斜框實驗</p><h1>多一顆，一定得繞路嗎？</h1></div>
+ <div class="row" id="quick">
+  <button data-pair="0,11">晚兩步</button><button data-pair="10,5">借中線</button>
+  <button data-pair="3,11">九個新位置</button><button data-pair="0,0">最高分</button>
+ </div>
+</header>
+<div class="layout">
+<section aria-label="逐回合盤面">
+ <div class="modes" id="modes"><button>固定第 23 回合</button><button>放開後</button><button>末層差異</button></div>
+ <div class="score" aria-live="polite">
+   <span id="label"></span><strong id="value"></strong><small id="parts"></small>
+ </div>
+ <svg id="board" viewBox="0 0 460 512" role="img" aria-label="斜座標盤面"></svg>
+ <div class="legend" id="normal"><span><i class="live"></i>本回合</span><span><i></i>末層舊位置</span><span><i class="new"></i>末層新位置</span><span><i class="turn"></i>彎路三格</span></div>
+ <div class="legend" id="diff" hidden><span><i class="common"></i>兩圖共有</span><span><i class="old"></i>固定時才有</span><span><i></i>放開後才有</span></div>
+ <div class="line time"><button id="play">播放</button><input type="range" id="time" aria-label="回合" min="1" max="38" value="38"><output id="round"></output></div>
+ <div class="row steps">
+  <button data-step="21">加枝</button><button data-step="23">23</button><button data-step="24">24</button><button data-step="25">25</button><button data-step="38">末層</button>
+  <button id="download">下載盤面</button>
+ </div>
+</section>
+<aside>
+ <div class="row apart"><h2>第 21 回合的 144 種排法</h2><small>左側看列，右側看欄</small></div>
+ <div class="row pair"><label>左側<select id="left"></select></label><label>右側<select id="right"></select></label></div>
+ <div id="matrix" aria-label="放開後的第 38 回合最佳值"></div>
+ <p class="hint guide">選一格看第 38 回合的最佳盤面。<span class="key"></span> 淡橘色的 20 格，放開第 23 回合後都能多拿一顆。</p>
+ <div class="line">
+  <h2 id="comparison"></h2>
+  <p id="formula"></p>
+  <p class="hint" id="details"></p>
+  <p id="note"></p>
+ </div>
+</aside>
+</div>
+<p class="foot">入口在上方，左、右分別是斜座標 j 的負側與正側。每個位置的回合由瀏覽器即時跑 BFS 算出，可指向圓點查看。下載的文字檔可交給 tools/frame.py。</p>
+</main>
+<script type="application/json" id="data">
+{
+  "pairs": [
+    "000000000001010101000210020010300301002044301011050020000060101009870000000070101101060021020054300103400301022001220101101011",
+    "000000000011010101002210020012300301011044301000050020009060101009870000000070101101060021020054300103400301022001220101101011",
+    "000000000011010101002210020012300301011044301000050020090060101009870000000070101101060021020054300103400301022001220101101011",
+    "000000000011010101002210020012300301011044301000050020099060101009870000000070101101060021020054300103400301022001220101101011",
+    "000000000001010101000210020010300301002044301011050020000060101009870000009070101101060021020054300103400301022001220101101011",
+    "000000000011010101002210020012300301011044301000050020009060101009870000009070101101060021020054300103400301022001220101101011",
+    "000000000011010101002210020012300301011044301000050020090060101009870000009070101101060021020054300103400301022001220101101011",
+    "000000000011010101002210020012300301011044301000050020099060101009870000009070101101060021020054300103400301022001220101101011",
+    "000000000001010101000210020010300301002044301011050020000060101009870000090070101101060021020054300103400301022001220101101011",
+    "000000000011010101002210020012300301011044301000050020009060101009870000090070101101060021020054300103400301022001220101101011",
+    "000000000001010101000210020010300301002044301011050020000060101009870000099070101101060021020054300103400301022001220101101011",
+    "000000000011010101002210020012300301011044301000050020009060101009870000099070101101060021020054300103400301022001220101101011",
+    "001010101000210020010300301002044301010150020000060101009870000000070101101060020020050301103404000103000301022101220110101101",
+    "010110101002210020012300301011044301000050020009060101009870000000070101101060020020050301103404000103000301022101220110101101",
+    "010110101002210020012300301011044301000050020090060101009870000000070101101060020020050301103404000103000301022101220110101101",
+    "010110101002210020012300301011044301000050020099060101009870000000070101101060020020050301103404000103000301022101220110101101",
+    "001010101000210020010300301002044301010150020000060101009870000009070101101060020020050301103404000103000301022101220110101101",
+    "010110101002210020012300301011044301000050020009060101009870000009070101101060020020050301103404000103000301022101220110101101",
+    "010110101002210020012300301011044301000050020090060101009870000009070101101060020020050301103404000103000301022101220110101101",
+    "010110101002210020012300301011044301000050020099060101009870000009070101101060020020050301103404000103000301022101220110101101",
+    "001010101000210020010300301002044301010150020000060101009870000090070101101060020020050301103404000103000301022101220110101101",
+    "010110101002210020012300301011044301000050020009060101009870000090070101101060020020050301103404000103000301022101220110101101",
+    "001010101000210020010300301002044301010150020000060101009870000099070101101060020020050301103404000103000301022101220110101101",
+    "010110101002210020012300301011044301000050020009060101009870000099070101101060020020050301103404000103000301022101220110101101"
+  ],
+  "bends": {
+    "0-11": "00000000000110101011010101000002210020020012000001230030110300301000110440001034402000000050301020050110000960022010106000000097010110000789000099800000101070000000007010112006010101010600200034500200020054301103004301010340030002210022000220012211101011010110101101",
+    "1-11": "00000000000110101011010101100002210020020012200001230030110300321000110440001034401100000050301020050000000960022010106090000097010110000789000099800000101070000000007010112006010101010600200034500200020054301103004301010340030002210022000220012211101011010110101101",
+    "2-11": "00000000000110101011010101100002210020020012200001230030110300321000110440001034401100000050301020050000000960022010106009000097010110000789000099800000101070000000007010112006010101010600200034500200020054301103004301010340030002210022000220012211101011010110101101",
+    "3-11": "00000000000110101011010101100002210020020012200001230030110300321000110440001034401100000050301020050000000960022010106099000097010110000789000099800000101070000000007010112006010101010600200034500200020054301103004301010340030002210022000220012211101011010110101101",
+    "4-11": "00000000000110101011010101000002210020020012000001230030110300301000110440001034402000000050301020050110000960022010106000000097010110000789000099800000101070900000007010112006010101010600200034500200020054301103004301010340030002210022000220012211101011010110101101",
+    "5-11": "00000000000110101011010101100002210020020012200001230030110300321000110440001034401100000050301020050000000960022010106090000097010110000789000099800000101070900000007010112006010101010600200034500200020054301103004301010340030002210022000220012211101011010110101101",
+    "6-11": "00000000000110101011010101100002210020020012200001230030110300321000110440001034401100000050301020050000000960022010106009000097010110000789000099800000101070900000007010112006010101010600200034500200020054301103004301010340030002210022000220012211101011010110101101",
+    "7-11": "00000000000110101011010101100002210020020012200001230030110300321000110440001034401100000050301020050000000960022010106099000097010110000789000099800000101070900000007010112006010101010600200034500200020054301103004301010340030002210022000220012211101011010110101101",
+    "8-11": "00000000000110101011010101000002210020020012000001230030110300301000110440001034402000000050301020050110000960022010106000000097010110000789000099800000101070090000007010112006010101010600200034500200020054301103004301010340030002210022000220012211101011010110101101",
+    "9-11": "00000000000110101011010101100002210020020012200001230030110300321000110440001034401100000050301020050000000960022010106090000097010110000789000099800000101070090000007010112006010101010600200034500200020054301103004301010340030002210022000220012211101011010110101101",
+    "10-5": "00000000000101010111101010100012001220122000210000030030100344300000103440001200502100012054011101061010000960032000007000000097012211101089000009801011022107990010007000010300650321010601010004500400000250020103001030101034430102210020200020002201101010101010101011",
+    "10-6": "00000000000101010111101010100002001220122000210001230030100344300000110440001200502100000054011101061010009060032000007000000097012211101089000009801011022107990010007000010300650321010601010004500400000250020103001030101034430102210020200020002201101010101010101011",
+    "10-7": "00000000000101010111101010100002001220122000210001230030100344300000110440001200502100000054011101061010009960032000007000000097012211101089000009801011022107990010007000010300650321010601010004500400000250020103001030101034430102210020200020002201101010101010101011",
+    "10-10": "00000000000010101011101010100010210021122000210000230030000344320000120443011200520100010150020101060100000006010100007000000097000001010789000099801011020060990000080122010305000010107003010004401100200654000103003210103450330102001220002000200201010101101010101011",
+    "10-11": "00000000000110101011010101000002210020020012000001230030110300301000110440001034402000000050301020050110000960022010106000000097010110000789000099800000101070990000007010112006010101010600200034500200020054301103004301010340030002210022000220012211101011010110101101",
+    "11-5": "00000000000101010111101010100012001220122000210000030030100344320000103440001200501100012054011101060000000960032000007090000097012211101089000009801011022107990010007000010300650321010601010004500400000250020103001030101034430102210020200020002201101010101010101011",
+    "11-6": "00000000000101010111101010100002001220122000210001230030100344320000110440001200501100000054011101060000009060032000007090000097012211101089000009801011022107990010007000010300650321010601010004500400000250020103001030101034430102210020200020002201101010101010101011",
+    "11-7": "00000000000101010111101010100002001220122000210001230030100344320000110440001200501100000054011101060000009960032000007090000097012211101089000009801011022107990010007000010300650321010601010004500400000250020103001030101034430102210020200020002201101010101010101011",
+    "11-10": "00000000000010101011101010100010210021122000200000230030000344321000120443011200501100010150020101060000000006010100007090000097000001010789000099801011020060990000080122010305000010107003010004401100200654000103003210103450330102001220002000200201010101101010101011",
+    "11-11": "00000000000110101011010101100002210020020012200001230030110300321000110440001034401100000050301020050000000960022010106090000097010110000789000099800000101070990000007010112006010101010600200034500200020054301103004301010340030002210022000220012211101011010110101101"
+  },
+  "old": [
+    64,
+    66,
+    68,
+    70,
+    72,
+    74,
+    76,
+    78,
+    80,
+    124,
+    126,
+    128,
+    130,
+    132,
+    134,
+    136,
+    138,
+    140,
+    146,
+    148,
+    152,
+    154,
+    156,
+    162,
+    206,
+    212,
+    214,
+    216,
+    220,
+    222,
+    228,
+    230,
+    236,
+    244,
+    288,
+    296,
+    302,
+    304,
+    310,
+    324,
+    326,
+    370,
+    372,
+    386,
+    392,
+    406,
+    408,
+    452,
+    468,
+    474,
+    476,
+    478,
+    484,
+    490,
+    534,
+    540,
+    546,
+    548,
+    550,
+    566,
+    568,
+    570,
+    572,
+    616,
+    618,
+    620,
+    622,
+    648,
+    650,
+    652,
+    654,
+    698,
+    700,
+    702,
+    704,
+    718,
+    720,
+    722,
+    724,
+    730,
+    732,
+    734,
+    736,
+    780,
+    786,
+    792,
+    794,
+    796,
+    798,
+    800,
+    806,
+    812,
+    818,
+    862,
+    874,
+    880,
+    882,
+    898,
+    900,
+    944,
+    946,
+    962,
+    964,
+    966,
+    980,
+    982,
+    1026,
+    1034,
+    1042,
+    1044,
+    1046,
+    1054,
+    1056,
+    1064,
+    1108,
+    1116,
+    1118,
+    1124,
+    1126,
+    1128,
+    1136,
+    1138,
+    1146,
+    1190,
+    1192,
+    1194,
+    1196,
+    1198,
+    1200,
+    1202,
+    1204,
+    1206,
+    1208,
+    1210,
+    1212,
+    1214,
+    1216,
+    1218,
+    1220,
+    1222,
+    1224,
+    1226,
+    1228
+  ]
+}
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const {pairs, bends, old} = JSON.parse($('data').textContent);
+const U = new Set(old);
+const cell = (i,j) => i*41+j+20;
+const coord = v => [Math.floor(v/41), v%41-20];
+const origin = cell(0,0);
+const neighbors = v => [v-42,v-40,v+40,v+42];
+const range = n => Array.from({length:n}, (_,i)=>i);
+const rows = range(29).map(n => range(20-(n%2)).map(j=>cell(n+1,2*j-19+n%2)));
+const name = ['空','外','內','雙'];
+const types = range(4).flatMap(d=>range(4).filter(u=>!(d&u&2)).map(u=>[u,d]));
+const cost = a => Number(!!types[a][0])+[0,2,2,3][types[a][1]];
+const split = (i,j) => 131-cost(i)-cost(j);
+const bonus = (i,j) => Number(i>=10 && [5,6,7,10].includes(j) || j===11);
+const curve = [cell(16,8),cell(15,9),cell(14,8)];
+const levels = [23,24,25];
+
+function boardFor(i,j,free){
+  const key = i+'-'+j;
+  let row = free && bends[key];
+  if(!row){
+    row = '';
+    for(let t=0;t<126;t+=9){
+      row += [...pairs[i].slice(t,t+9)].reverse().join('')+'0'+pairs[12+j].slice(t,t+9);
+    }
+  }
+  const cells = new Set([cell(1,-1)]);
+  const k = new Map();
+  for(let x=2;x<=14;x+=2) k.set(cell(x,0),19-x/2);
+  for(const [x,y] of [[16,-2],[14,2]]){
+    k.set(cell(x,y),11);
+    k.set(cell(x,2*y),10);
+  }
+  let z=0;
+  for(let r=1;r<rows.length;r+=2){
+    for(const v of rows[r]){
+      const a=Number(row[z++]);
+      if(a) k.set(v,a);
+    }
+  }
+  for(const v of k.keys()) cells.add(v);
+  for(let r=0;r<rows.length;r+=2){
+    for(const v of rows[r]){
+      if(r===0 && coord(v)[1]<=2) continue;
+      const h=neighbors(v).map(p=>k.get(p)).filter(Boolean);
+      if(h.length && (Math.max(...h)===1 || Math.max(...h)-Math.min(...h)===1)) cells.add(v);
+    }
+  }
+  // Start again from the occupied cells. The labels are no longer used.
+  const when = new Map([[origin,1]]);
+  const queue = [origin];
+  for(const v of queue) for(const u of neighbors(v)){
+    if(cells.has(u) && !when.has(u)){
+      when.set(u,when.get(v)+1);
+      queue.push(u);
+    }
+  }
+  const layer = t=>new Set(queue.filter(v=>when.get(v)===t));
+  const last = layer(38);
+  if(when.size!==cells.size+1 || Math.max(...when.values())!==38 ||
+     last.size!==split(i,j)+(free?bonus(i,j):0)) throw Error('BFS '+key);
+  const blocked = new Set();
+  for(const v of layer(21)) for(const p of neighbors(v)) if(U.has(p)) blocked.add(p);
+  const fresh = [...last].filter(v=>!U.has(v)).length;
+  const loss = 131-blocked.size-last.size+fresh;
+  const txt = rows.map(row=>row.map(v=>cells.has(v)?'#':'.').join('')).join('\n')+'\n';
+  return {when,last,txt,layer,fresh,loss};
+}
+
+let left=0, right=11, mode=1, step=38, timer=null, current, fixed, free;
+const xy = v=>{const [i,j]=coord(v);return [230+10.65*j,18+16.2*i]};
+const color={old:'#006d6c',fresh:'#edaa36',gone:'#ad3947',both:'#8ca6b0',ink:'#16384a',turn:'#7945ac'};
+function draw(){
+  const t=mode===2?38:step;
+  const parts=['<path d="M230 20V495" stroke="#9ab4b6" stroke-dasharray="3 5"/>',
+    '<text x="28" y="19">左</text><text x="432" y="19">右</text>'];
+  const showCurve=mode!==2 && bonus(left,right);
+  if(showCurve) parts.push('<polyline points="'+curve.map(v=>xy(v).join(',')).join(' ')+
+    '" fill="none" stroke="'+color.turn+'" stroke-width="2.2"/>');
+  for(const v of [origin,...rows.flat()]){
+    const [x,y]=xy(v),[i,j]=coord(v);
+    let fill='#e5ebec',stroke='none',r=1.4,sw=1;
+    const a=current.when.get(v);
+    let label='留空';
+    if(mode===2){
+      const f=fixed.last.has(v),g=free.last.has(v);
+      label=f && g?'兩圖共有':f?'固定時才有':g?'放開後才有':'';
+      if(f && g){r=5.5;fill=color.both}
+      else if(f){r=6.1;fill='#fffefa';stroke=color.gone;sw=2.3}
+      else if(g){r=7;fill=color.old}
+    }else if(a){
+      label='第 '+a+' 回合';
+      if(a===38 && t===38){
+        fill=U.has(v)?color.old:color.fresh;
+        stroke=U.has(v)?'none':'#b16a0b';
+        r=6.85;
+      }else if(a===t){fill=color.ink;r=7.25}
+      else if(a<t){fill='#a3bcc2';r=3.45}
+      else {fill='#dee7e7';r=4.55}
+      if(v===origin){fill=color.ink;r=7.4;label='起點'}
+    }
+    if(showCurve && curve.includes(v)){
+      parts.push('<circle cx="'+x+'" cy="'+y+'" r="9" fill="none" stroke="'+color.turn+'" stroke-width="1.9"/>');
+    }
+    parts.push('<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+sw+'"><title>('+
+      i+', '+j+') '+label+'</title></circle>');
+  }
+  $('board').innerHTML=parts.join('');
+  $('board').setAttribute('aria-label',mode===2?'第 38 回合新增與消失的位置':'第 '+step+' 回合吃到 '+current.layer(t).size+' 顆');
+  $('round').textContent='第 '+t+' 回合';
+  $('time').value=t;
+  $('normal').hidden=mode===2;
+  $('diff').hidden=mode!==2;
+  $('normal').lastElementChild.hidden=!showCurve;
+  $('normal').firstElementChild.hidden=t===38;
+  $('normal').children[1].hidden=t!==38;
+  $('normal').children[2].hidden=t!==38;
+  $('label').textContent='左 '+left+' × 右 '+right;
+  if(mode===2){
+    const shared=[...free.last].filter(v=>fixed.last.has(v)).length;
+    $('value').textContent='+'+(free.last.size-shared)+'　−'+(fixed.last.size-shared);
+    $('parts').textContent='共有 '+shared+' 格';
+  }else{
+    $('value').textContent=current.layer(step).size+' 顆';
+    $('parts').textContent=t===38?(current.last.size-current.fresh)+' 舊、'+current.fresh+' 新':'末層 '+current.last.size+' 顆';
+  }
+  for(const b of document.querySelectorAll('[data-step]')) b.setAttribute('aria-pressed',b.dataset.step==t);
+}
+
+function stop(){
+  clearInterval(timer);timer=null;$('play').textContent='播放';
+}
+function render(){
+  current=mode===0?fixed:free;
+  [...$('modes').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===mode));
+  $('download').textContent=mode===2?'下載放開後':'下載盤面';
+  $('left').value=left;$('right').value=right;
+  const id=left+','+right;
+  for(const b of document.querySelectorAll('[data-pair]')) b.setAttribute('aria-pressed',b.dataset.pair===id);
+  for(const x of document.querySelectorAll('[data-axis]')){
+    x.classList.toggle('axis',Number(x.dataset.axis)===(x.dataset.side==='l'?left:right));
+  }
+  $('comparison').textContent='第 38 回合　'+fixed.last.size+' → '+free.last.size+' 顆';
+  $('formula').textContent='131 − '+cost(left)+' − '+cost(right)+' + '+bonus(left,right)+' = '+free.last.size;
+  $('details').textContent='由 131 顆扣左側、右側的損失，再加回繞路賺到的顆數。這張'+(mode===0?'固定':'放開後的')+'實盤額外讓 '+current.loss+' 格，拿到 '+current.fresh+' 個新位置。';
+  let note;
+  if(!bonus(left,right)){
+    note=left===0 && right===0?'這是唯一能拿到 131 顆的加枝方式。左右都不加，第 21 回合只有兩顆。':
+      '這組放開後也不能再加分。兩個模式採用同一張最佳實盤。';
+  }else{
+    note='<b>從第 23 回合開始看紫圈。</b> 先到 (16, 8)，經過 (15, 9)，第 25 回合才回到 (14, 8)。';
+    if(right!==11) note+=' 這一組還得借用中線，試著找出 (28, 0)。';
+    if(left===3 && right===11) note+=' 金色的九格都在 96 種舊末層之外。';
+  }
+  $('note').innerHTML=note;
+  draw();
+}
+function choose(i,j){
+  stop();left=i;right=j;mode=1;step=38;
+  fixed=boardFor(i,j,false);
+  free=boardFor(i,j,true);
+  render();
+}
+function go(t){
+  step=t;
+  if(mode===2){mode=1;render()}else draw();
+}
+function axis(n,side){
+  const el=document.createElement('span');
+  el.textContent=n;
+  el.dataset.axis=n;
+  el.dataset.side=side;
+  $('matrix').append(el);
+}
+for(const id of ['left','right']){
+  types.forEach(([u,d],i)=>$(id).add(new Option(i+' · 上'+name[u]+' 下'+name[d],i)));
+  $(id).onchange=()=>choose(+$('left').value,+$('right').value);
+}
+axis('↘','');
+for(let j=0;j<12;j++) axis(j,'r');
+for(let i=0;i<12;i++){
+  axis(i,'l');
+  for(let j=0;j<12;j++){
+    const b=document.createElement('button'),f=split(i,j)+bonus(i,j);
+    b.textContent=f;b.dataset.pair=i+','+j;
+    if(bonus(i,j)) b.className='gain';
+    if(f===131) b.className='record';
+    b.title='左 '+i+'、右 '+j+'　'+split(i,j)+' → '+f+' 顆';
+    b.setAttribute('aria-label',b.title);
+    $('matrix').append(b);
+  }
+}
+for(const b of document.querySelectorAll('[data-pair]')) b.onclick=()=>choose(...b.dataset.pair.split(',').map(Number));
+for(const b of document.querySelectorAll('[data-step]')) b.onclick=()=>{stop();go(+b.dataset.step)};
+[...$('modes').children].forEach((b,i)=>b.onclick=()=>{stop();mode=i;if(i===2)step=38;render()});
+$('time').oninput=e=>{stop();go(+e.target.value)};
+$('play').onclick=()=>{
+  if(timer){stop();return}
+  if(step===38) go(1);
+  $('play').textContent='暫停';
+  timer=setInterval(()=>{go(step+1);if(step===38)stop()},430);
+};
+$('download').onclick=()=>{
+  const a=document.createElement('a');
+  a.download='harbor-'+left+'-'+right+'-'+(mode?'free':'fixed')+'.txt';
+  a.href=URL.createObjectURL(new Blob([current.txt],{type:'text/plain'}));
+  a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
+};
+choose(0,11);
+</script>
+</html>

@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>缺一角，還能算幾分？｜糰子大家族</title>
+<style>
+:root{color-scheme:light;--ink:#163736;--paper:#f6f3e9;--teal:#087461;--line:#d8dbce;--coral:#b74930;--navy:#183b39}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:16px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;background:var(--paper);font-variant-numeric:tabular-nums}
+button{cursor:pointer;color:inherit;font:inherit;border:1px solid #c6cdbf;background:none}
+button:focus-visible,summary:focus-visible{outline:3px solid #e47833;outline-offset:3px}
+button:hover{border-color:var(--teal)}
+button:active{transform:translateY(1px)}
+main{width:min(100% - 48px,1070px);margin:0 auto 60px}
+.banner,header,.row,.intro,.foot,.label,.math{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.banner{border-bottom:1px solid #b9c3b3;padding:19px 0 15px;font-size:14px;font-weight:720;letter-spacing:.08em}
+.banner div{display:flex;gap:12px;align-items:center}
+.symbol{width:27px;height:27px;display:grid;gap:2px;grid-template-columns:repeat(2,1fr);transform:rotate(-8deg)}
+.symbol i{display:block;background:var(--teal);border-radius:2px}
+.symbol i:nth-child(3){border:2px dashed var(--coral);background:transparent}
+.small,.sub,footer{font-size:14px;color:#536963}
+header{padding:26px 0 23px;align-items:flex-end}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(30px,3.5vw,44px);letter-spacing:.01em;line-height:1.35;font-weight:850}
+.intro{margin-top:8px;color:#415e56}
+header .ref{border-left:2px solid #8da99c;padding-left:16px;font-size:14px;text-align:left;flex:none}
+.ref strong{display:block;font-size:20px}
+.examples{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+.examples button,.ghost{padding:7px 15px;border-radius:100px;font-weight:620;font-size:14px}
+.examples button[aria-pressed=true],.select button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy)}
+.ghost{margin-left:auto}
+.layout{display:grid;grid-template-columns:2fr 3fr;gap:18px}
+.panel{border-radius:18px;border:1px solid var(--line);background:#fffef9;box-shadow:0 3px 0 #153a3005;padding:24px 26px}
+h2{font-size:20px;line-height:1.45}
+h3{font-size:16px}
+.tick{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;border-radius:50%;background:#dfebe2;font:700 13px system-ui;color:var(--teal);margin-right:9px;vertical-align:3px}
+.board{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:7px;width:min(100%,286px);margin:23px auto}
+.tile{position:relative;padding:0;display:grid;place-content:center;border-radius:12px;aspect-ratio:1;border:none;font-size:clamp(22px,3vw,31px);font-weight:770}
+.tile::after{content:"";position:absolute;inset:4px;border-radius:9px;border:2px solid transparent}
+.tile[data-kind="0"]{color:#12584b;background:#c9e5d9}
+.tile[data-kind="1"]{background:#f4d391;color:#754b07}
+.tile[data-kind="2"]{background:#f2cdc3;color:#8a3827}
+.tile[data-kind="q"]{background:repeating-linear-gradient(130deg,#fff7ee,#fff7ee 6px,#f7e6d6 6px,#f7e6d6 8px);color:var(--coral);outline:2px dashed #c37558;outline-offset:-3px}
+.tile.dim{opacity:.42}
+.tile.mark::after{border-color:var(--ink)}
+.tile:not([data-kind="q"]):hover::after{border-color:var(--teal)}
+.tile i{position:absolute;font-size:12px;left:9px;top:4px;font-weight:750;font-style:normal}
+.tile span{line-height:1.15}
+.select{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.select button{font-size:14px;display:grid;gap:1px;border-radius:8px;padding:6px 0;font-weight:680}
+.select small{font-size:12px;font-weight:500}
+.select button.gone{border-style:dashed;border-color:#cb7459;color:#af472d}
+.select button.gone[aria-pressed=true]{background:var(--coral);color:white}
+#focus{margin-top:10px;font-size:14px;min-height:24px;text-align:center;color:#4a655e}
+#cover{border-radius:9px;color:var(--teal);padding:9px 10px;font-size:15px;font-weight:750;width:100%;margin-top:12px;border-color:#9dbbb0}
+#cover:disabled{opacity:.58;cursor:default}
+.chart{display:grid;gap:16px;margin:23px 0 18px}
+.meter{display:grid;grid-template-columns:68px 1fr 48px;align-items:center;gap:9px;font-size:15px;font-weight:650}
+.track{position:relative;background:#eef0e9;height:14px;border-radius:4px}
+.track b{display:block;height:100%;background:#91a4a0;border-radius:4px}
+.track::before{content:"";position:absolute;left:var(--line-at);height:26px;top:-6px;border-left:2px dashed #182d2ac2}
+.meter:first-child .track::after{content:"36";position:absolute;left:var(--line-at);top:-26px;transform:translateX(-50%);font-size:12px;font-weight:700}
+.meter strong{text-align:right;font:750 26px/1.1 system-ui}
+.meter:nth-child(2) b{background:var(--teal)}
+.meter:nth-child(2) strong{color:var(--teal)}
+.meter:nth-child(3) b{background:#bf7158}
+.tag{border-radius:100px;padding:3px 12px;background:#e1eee4;color:#14604f;font-size:14px;font-weight:730}
+.tag.keep{color:#903d24;background:#fbe6d6}
+.explain{padding:17px 18px 15px;background:#f4f5ec;border-radius:12px;font-size:15px}
+.explain p+p{margin-top:9px}
+.math{margin-top:13px;border-top:1px solid var(--line);padding-top:11px;font-size:14px}
+.math strong{font-size:19px}
+.decide{padding-top:17px}
+.decide p{margin-top:6px;font-size:15px}
+.choices{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.choices span{font-size:14px;padding:5px 10px;border-radius:7px;color:#596b65;background:#ebeee8}
+.choices .ok{font-weight:700;color:var(--teal);background:#dcece0}
+.choices .no{text-decoration:line-through;text-decoration-thickness:1px;color:#775f55;background:#f6eee8}
+#account{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:9px 0 13px}
+#account div{font-size:13px;padding:6px 0;color:#46665e;border:1px solid #d9e2da;text-align:center;border-radius:7px}
+#account b{display:block;font-size:17px;color:var(--ink)}
+summary{cursor:pointer;font-weight:710}
+details{margin-top:17px;border-top:1px solid #cdd3c5;padding:14px 0 0}
+details p{font-size:15px;max-width:860px;margin:10px 0}
+footer{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-top:24px;flex-wrap:wrap}
+footer strong{color:var(--ink)}
+@media(max-width:800px){
+main{width:min(100% - 28px,580px)}
+.banner{font-size:13px;padding-top:12px}
+.banner span.small{font-size:12px}
+header{padding:19px 0 15px}
+header .ref{display:none}
+.intro{font-size:15px}
+.layout{grid-template-columns:1fr;gap:12px}
+.panel{padding:19px}
+.tile{font-size:27px}
+.board{width:min(100%,251px);margin:15px auto}
+.examples{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.examples button{padding:7px 2px;font-size:13px}
+.ghost{margin:0}
+.tick{vertical-align:1px}
+h2{font-size:18px}
+.tag{font-size:13px;padding:3px 7px}
+.meter{grid-template-columns:64px 1fr 43px;gap:8px}
+.meter strong{font-size:23px}
+.explain{padding:13px}
+#focus{font-size:13px}
+}
+@media(max-width:365px){.banner span.small{display:none}.panel{padding:13px}.examples{grid-template-columns:1fr 1fr}.tile{font-size:24px}}
+</style>
+</head>
+<body>
+<main>
+<div class="banner"><div><span class="symbol" aria-hidden="true"><i></i><i></i><i></i><i></i></span>糰子大家族　·　拼窗實驗</div><span class="small">NOOK　/　3 × 3</span></div>
+<header>
+<div><h1>缺一角，還能算幾分？</h1><p class="intro">只保留分數大於零的小窗。少看一格，能靠隔壁的資訊排除整張圖嗎？</p></div>
+<div class="ref">大窗保留條件<strong>超過 36 分</strong></div>
+</header>
+<nav class="examples" aria-label="選擇例子">
+<button data-code="001000210">剛好排除</button><button data-code="000101110">真的超標</button>
+<button data-code="000000201">估得太高</button><button data-code="001000100">四窗都在</button>
+<button data-code="012010221">多個缺角</button><button class="ghost" id="reset">回到第一張</button>
+</nav>
+<div class="layout">
+<section class="panel">
+<div class="row"><h2><span class="tick">1</span>四扇小窗</h2><span class="small">點格子換分數</span></div>
+<div id="board" class="board" role="group" aria-label="九宮格"></div>
+<div class="select" id="select" role="group" aria-label="對照四個角落"></div>
+<div id="focus"></div>
+<button type="button" id="cover"></button>
+</section>
+<section class="panel" aria-live="polite" aria-atomic="true">
+<div class="row"><h2><span class="tick">2</span>和門檻比一比</h2><span id="outcome" class="tag"></span></div>
+<div class="chart" id="chart">
+<div class="meter"><span>粗估</span><div class="track"><b></b></div><strong></strong></div>
+<div class="meter"><span>缺角上界</span><div class="track"><b></b></div><strong></strong></div>
+<div class="meter"><span>實際分</span><div class="track"><b></b></div><strong></strong></div>
+</div>
+<div class="explain"><p id="base"></p>
+<div id="account"></div>
+<p id="why"></p>
+<div class="math"><span>整張圖的上界</span><strong id="calc"></strong></div>
+</div>
+<div class="decide"><h3 id="question"></h3><p id="detail"></p><div class="choices" id="alts"></div></div>
+</section>
+</div>
+<details>
+<summary>怎麼計分？為什麼可以遮住一格？</summary>
+<p>點每個格子可依序切換 12、8 和 −9 分。A、B、C、D 從左上角順時針排列，每扇窗都是 2 × 2。把四格相加再減 36，若結果大於零就保留。點窗名可看它覆蓋哪四格，再點一次取消。</p>
+<p>大窗得分是四扇小窗的分數，加上四條邊的調整。每條邊由相鄰的小窗決定，有一端沒保留就調整零分。保留的兩窗可能加 12、減 12 或保持原分。把同一條邊放到鄰窗的相對位置，調整正負交換，所以整片內部的總和不變。</p>
+<p>如果恰好少了一扇窗，另外三扇已經透露它的三格。第四格若是 12 或 8，可以直接試算。若這一格本身也沒保留，程式只知道它至多是 0。三個選項中，凡是會讓整扇小窗分數大於零的都和「沒保留」矛盾。留下的最大值就是這扇窗的上界。</p>
+<p>有兩扇以上沒保留，至多剩兩扇各拿 12 分，再加一條邊的 12 分。真的翻開時可以算出更低的分數。這裡示範的三色小圖用來測試估分方法，實際研究從 4 × 4 的距離圖開始。</p>
+</details>
+<footer><span>糰子大家族　·　缺角估分的三色測試</span><strong id="audit"></strong></footer>
+</main>
+<script>
+const words=['0000','0001','0010','0100','1000','0011','0110','1100','1001','0101','1010'];
+const fees=[[0,3,12],[1,3,-12],[1,7,12],[2,2,12],[2,6,12],[2,10,12],[5,6,12],[5,10,12],[9,9,12]];
+const cells=[[0,1,4,3],[2,5,4,1],[8,7,4,5],[6,3,4,7]];
+const points=[12,8,-9];
+const rate=Array.from(words,()=>Array(words.length).fill(0));
+const reflect=(a,order)=>words.indexOf([...order].map(i=>words[a][+i]).join(''));
+const trans=a=>reflect(a,'0321');
+for(const [i,j,p] of fees){
+  const r=reflect(i,'3210'),c=reflect(j,'1032');
+  rate[i][j]=rate[trans(j)][trans(i)]=p;
+  rate[r][c]=rate[trans(c)][trans(r)]=-p;
+}
+const sum=a=>a.reduce((x,y)=>x+y,0);
+function count(board){
+  const w=cells.map(q=>q.map(i=>board[i]).join(''));
+  const ids=w.map(v=>words.indexOf(v));
+  const values=w.map(v=>sum([...v].map(z=>points[z]))-36);
+  const edges=ids.map((a,i)=>a<0||ids[(i+1)%4]<0?0:rate[a][ids[(i+1)%4]]);
+  const exact=sum(values)-sum(edges);
+  const coarse=sum(values.map(v=>Math.max(v,0)))-sum(edges);
+  const gone=ids.filter(i=>i<0).length;
+  const slot=gone===1?ids.indexOf(-1):-1;
+  let penalty=0,known=0,possible=[];
+  if(slot>=0){
+    known=sum([...w[slot].slice(1)].map(v=>points[v]))-36;
+    possible=[known+12,known+8,known];
+    penalty=Math.max(...possible.filter(x=>x<=0));
+  }
+  return {w,ids,values,edges,exact,coarse,gone,slot,penalty,known,possible,upper:coarse+penalty};
+}
+
+const at=id=>document.getElementById(id);
+const letters='ABCD';
+const signed=x=>x<0?'−'+(-x):String(x);
+const bonus=x=>(x>0?'+':'')+signed(x);
+const presets=Array.from(document.querySelectorAll('[data-code]'));
+let board=presets[0].dataset.code,hidden=true,active=-1;
+const buttons=Array.from({length:9},(_,i)=>{
+  const el=document.createElement('button');
+  el.className='tile';
+  el.onclick=()=>{
+    if(el.dataset.kind==='q'){hidden=false;render();return}
+    board=board.slice(0,i)+((+board[i]+1)%3)+board.slice(i+1);
+    hidden=false;
+    render();
+  };
+  at('board').append(el);
+  return el;
+});
+const choices=cells.map((_,i)=>{
+  const el=document.createElement('button');
+  el.onclick=()=>{active=i===active?-1:i;render()};
+  at('select').append(el);
+  return el;
+});
+function choose(b){
+  board=b;active=-1;hidden=count(b).slot>=0;render();
+}
+presets.forEach(el=>el.onclick=()=>choose(el.dataset.code));
+at('cover').onclick=()=>{hidden=!hidden;render()};
+at('reset').onclick=()=>choose(presets[0].dataset.code);
+function render(){
+  const t=count(board);
+  const {values,edges,upper,coarse,slot,penalty,exact}=t;
+  const cover=hidden&&slot>=0;
+  const aim=slot<0?-1:cells[slot][0];
+  presets.forEach(el=>el.setAttribute('aria-pressed',String(el.dataset.code===board)));
+  buttons.forEach((button,i)=>{
+     const id=cells.findIndex(q=>q[0]===i);
+     const mark=id>=0?letters[id]:'';
+     const shade=cover&&i===aim;
+     button.dataset.kind=shade?'q':board[i];
+     button.classList.toggle('dim',active>=0&&!cells[active].includes(i));
+     button.classList.toggle('mark',active>=0&&cells[active].includes(i)&&!shade);
+     const text=shade?'？':signed(points[board[i]]);
+     button.innerHTML=`<i>${mark}</i><span>${text}</span>`;
+     button.setAttribute('aria-label',`第${Math.floor(i/3)+1}列第${i%3+1}格，${shade?"未知，點擊揭開":text+" 分，點擊換分數"}`);
+  });
+  choices.forEach((button,i)=>{
+    button.classList.toggle('gone',t.ids[i]<0);
+    button.setAttribute('aria-pressed',String(active===i));
+    const score=t.ids[i]<0?'未保留':values[i]+' 分';
+    button.innerHTML=letters[i]+'<small>'+score+'</small>';
+  });
+  if(active<0)at('focus').textContent='點 A 到 D 查看每扇窗的四格';
+  else if(active===slot&&cover)at('focus').textContent=letters[active]+' 已知三格加起來是 '+(t.known+36)+' 分';
+  else at('focus').textContent=letters[active]+'　'+[...t.w[active]].map((z,i)=>i&&points[z]<0?'− 9':(i?'+ ':'')+signed(points[z])).join(' ')+' − 36 = '+signed(values[active]);
+  at('cover').disabled=slot<0;
+  at('cover').textContent=slot<0?'恰好缺一扇窗時可以遮格子':(cover?'揭開 ':'遮住 ')+letters[slot]+' 的角落';
+  at('outcome').classList.toggle('keep',upper>36);
+  at('outcome').textContent=upper>36?'保留這張圖':'可以排除';
+  const scale=Math.max(50,coarse+4);
+  at('chart').style.setProperty('--line-at',(3600/scale)+'%');
+  Array.from(document.querySelectorAll('.meter')).forEach((row,i)=>{
+     const v=[coarse,upper,exact][i],hide=i===2&&cover;
+     row.querySelector('strong').textContent=hide?'？':signed(v);
+     row.querySelector('b').style.width=hide?'0%':(Math.max(v,0)*100/scale)+'%';
+  });
+  const subtotal=sum(values.map(v=>Math.max(0,v))),gain=-sum(edges);
+  at('base').textContent='保留的 '+(4-t.gone)+' 扇窗共 '+subtotal+' 分。四條邊合計'+(gain>0?'加 '+gain+' 分':gain<0?'扣 '+(-gain)+' 分':'不加不減')+'，粗估 '+signed(coarse)+' 分。';
+  at('account').innerHTML=edges.map((x,i)=>'<div>'+letters[i]+' · '+letters[(i+1)%4]+'<b>'+bonus(-x)+'</b></div>').join('');
+  at('calc').textContent=signed(coarse)+(penalty<0?' − '+(-penalty):' + 0')+' = '+signed(upper);
+  at('why').textContent=t.gone===0?'四扇窗分數都在表內，直接加總就能得到實際分數。':slot<0?'至少缺兩扇窗，這些窗各算零分，剩下至多一條邊還能調分。':penalty<0?letters[slot]+' 的已知三格迫使它至少扣掉 '+(-penalty)+' 分。':'另外三格仍容許這扇窗拿到零分，暫時不能多扣。';
+  at('alts').innerHTML='';
+  if(slot>=0){
+    at('question').textContent=letters[slot]+' 的角落還能放什麼？';
+    at('detail').textContent='已知三格合計 '+(t.known+36)+' 分，再加角落、減 36。劃掉會讓小窗得正分的選項。'+(cover?'':' 翻開後，這扇窗實得 '+signed(values[slot])+' 分。');
+    at('alts').innerHTML=t.possible.map((v,i)=>'<span class="'+(v>0?'no':'ok')+'">'+['12','8','至多 0'][i]+' → '+(i===2?'≤ ':'')+signed(v)+'</span>').join('');
+  }else{
+    at('question').textContent=t.gone?'為什麼最多 36 分？':'想試試缺一個角嗎？';
+    at('detail').textContent=t.gone?'剩下每扇最多 12 分，一條邊最多再加 12 分。兩扇窗加一條邊剛好 36 分。':'試選「剛好排除」，再點左下角的問號。可以比較揭開前的估分與實際分數。';
+  }
+}
+render();
+let total=0;
+for(let i=0;i<19683;i++){
+  const t=count(i.toString(3).padStart(9,'0'));
+  if(t.upper<t.exact)throw Error('低估了第 '+i+' 張圖');
+  total+=Number(t.exact>36);
+}
+at('audit').textContent='已逐張核對 19,683 張小圖，實際超標 '+total+' 張。';
+
+</script>
+</body>
+</html>

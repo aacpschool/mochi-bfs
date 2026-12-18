@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>從多 4 顆開始，557 次刷新紀錄｜糰子大家族</title>
+<style>
+:root{--ink:#113f3a;--bg:#f8f6ee;--green:#197664;--citrus:#fbce62;--rust:#b53d19;--muted:#506964;--line:#cdd9cd}
+*{box-sizing:border-box}body{background:var(--bg);margin:0;color:var(--ink);font:16px/1.65 system-ui,sans-serif}
+main{width:min(100% - 40px,1010px);margin:28px auto 50px}
+header,.plain,.controls,.legend,.metrics{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header{justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:10px;font-size:.84rem;font-weight:700}
+a{color:var(--green);text-underline-offset:4px}h1,h2,p{margin:0}
+h1{font:800 clamp(1.85rem,4.8vw,3.1rem)/1.28 system-ui;text-wrap:balance;letter-spacing:-.04em;margin:24px 0 10px}
+h2{font-size:1.17rem}p{color:var(--muted)}b,strong,output,button,.number{font-variant-numeric:tabular-nums}em{font-style:normal;color:var(--rust)}
+.intro{max-width:50em}.intro b{color:var(--ink)}
+section{border:1px solid var(--line);background:#fffefa;border-radius:15px;margin-top:20px;padding:20px 24px}
+.legend{font-size:.83rem;gap:12px;color:var(--muted);justify-content:space-between}
+.legend b{color:var(--rust)}.legend i{color:var(--green);font-style:normal;font-weight:700}
+button{background:#fffefa;border:1px solid #b4c9be;border-radius:8px;padding:6px 11px;cursor:pointer;font:inherit;color:var(--ink);font-size:.93rem}
+button:hover,button[aria-pressed=true]{background:var(--ink);color:white}
+button:disabled{opacity:.4;cursor:default}button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--rust);outline-offset:2px}
+#chart{margin:5px 0 10px;display:grid;grid-template-columns:repeat(128,minmax(0,1fr));row-gap:4px}
+.stack{position:relative;display:flex;flex-direction:column-reverse;height:64px;justify-content:flex-start;gap:2px;padding:1px 1px 21px;border:0;border-radius:2px;background:transparent}
+.stack:hover,.stack.now{background:#fdebbf}.stack:hover{color:var(--ink)}
+.dot{display:block;width:100%;height:8px;min-height:8px;background:#409781;border-radius:4px}
+.now .dot{background:#9abfac}.dot.active{background:var(--rust)}
+.stack span{font-size:.68rem;position:absolute;bottom:0;left:1px;pointer-events:none;color:var(--muted)}
+input{accent-color:var(--green);margin:0;height:30px}#choose{width:100%}
+.controls{justify-content:space-between;gap:6px}.controls output{font-weight:700}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);margin-top:18px;padding-top:14px;gap:10px}
+.metrics div{font-size:.88rem;color:var(--muted)}.metrics strong{display:block;font-size:1.55rem;line-height:1.4;color:var(--ink)}
+.metrics strong#gain{color:var(--rust)}
+#explain{font-size:.9rem;margin-top:9px}
+.simulator{margin:12px 0 20px;background:#f4f4e9;border-radius:12px;padding:12px 16px;display:grid;grid-template-columns:auto minmax(100px,240px) 1fr;align-items:center;gap:18px}
+#status{color:var(--green);font-weight:650}#status.loss{color:var(--rust)}#lose{width:100%}
+.digits{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.board{background:#eaf1e9;border-radius:11px;padding:15px}
+.board+.board{background:#fcf0d8}
+.number,dd{font:500 1rem/1.6 ui-monospace,Menlo,monospace;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.number{display:flex;flex-wrap:wrap;column-gap:.42em;color:#63756b;margin-top:6px}
+.number span{white-space:nowrap}.number b{color:var(--ink)}mark{background:var(--citrus);color:var(--ink);font-weight:800;border-radius:3px}
+small{display:block;color:var(--muted);margin-top:10px}
+summary{font-size:1rem;color:var(--ink);font-weight:bold;cursor:pointer}
+dl{display:grid;grid-template-columns:11em 1fr;gap:12px 16px;margin-bottom:0}
+dd,dt{margin:0}dt{color:var(--muted)}
+footer{font-size:.9rem;color:var(--muted);margin-top:20px}
+@media(max-width:760px){#chart{grid-template-columns:repeat(64,minmax(0,1fr))}.simulator{grid-template-columns:1fr 1.5fr;gap:6px}#status{grid-column:1/-1}.digits{grid-template-columns:1fr}
+section{padding:15px}main{width:calc(100% - 24px);margin-top:14px}dl{grid-template-columns:1fr;gap:4px}dd{margin-bottom:8px}.metrics strong{font-size:1.2rem}.metrics div{font-size:.8rem}.number,dd{font-size:.91rem}}
+@media(max-width:500px){.stack{padding:0 .5px 17px;height:51px}.dot{height:6px;min-height:6px}.controls output{order:-1;width:100%;text-align:center}.metrics{grid-template-columns:1fr 1fr}.metrics div:nth-child(3){grid-column:1/-1;display:flex;gap:10px;align-items:center}.legend{gap:3px}.plain{gap:4px}.controls{gap:4px}.controls button{font-size:.82rem;padding:8px 6px}@media(max-width:358px){.plain{justify-content:space-between;width:100%}.controls button{width:49%}}h1{font-size:1.7rem}}
+</style>
+<main>
+<header><span>糰子大家族　／　091</span><a href="README.md">證明與驗證程式 ↗</a></header>
+<h1>從多 <em>4 顆</em>開始，557 次刷新紀錄</h1>
+<p class="intro">把八張圖的面積尺度加倍，維持原來的密度需要兩倍的糰子。第 97 層多出了 <b>4 顆</b>。放寬面積尺度後，下一次又能多拿幾顆？</p>
+<section>
+<div class="legend"><h2>每一層刷新了幾次？</h2><span><i>●</i> 一筆紀錄　<b>●</b> 目前選取　點直欄可換層</span></div>
+<div id="chart" aria-hidden="true"></div>
+<input id="choose" aria-label="選擇紀錄" type="range" min="1" max="557" value="1">
+<div class="controls">
+  <div class="plain"><button id="first">第一筆</button><button id="prev">← 上一筆</button></div>
+  <output id="pos" for="choose"></output>
+  <div class="plain"><button id="next">下一筆 →</button><button id="last">最後一筆</button></div>
+</div>
+<div class="metrics">
+  <div>八圖的高度<strong id="level"></strong></div>
+  <div>這一層的紀錄<strong id="rank"></strong></div>
+  <div>比前次密度換算後<strong id="gain"></strong></div>
+</div>
+<p id="explain"></p>
+</section>
+<section>
+<h2>少拿一顆，還能破紀錄嗎？</h2>
+<div class="simulator"><label for="lose">試著少拿 <b id="lost"></b> 顆</label><input type="range" id="lose" min="0" value="0"><output for="lose choose" aria-live="polite" id="status"></output></div>
+<div class="digits">
+  <div class="board"><strong id="before"></strong><div class="number" id="old"></div></div>
+  <div class="board"><strong id="after"></strong><div class="number" id="now"></div></div>
+</div>
+<small id="precision"></small>
+</section>
+<section>
+<details>
+<summary>查看這組八張圖的整數資料</summary>
+<p>三個位元 a、b、c 各取 0 或 1。斜框為 (W₀ − 2a, B₀ − 2b, B₀ − 2c)。八張末層總數除以 8W₀B₀，得到能無限延伸的密度。</p>
+<dl>
+<dt>W₀</dt><dd id="width"></dd>
+<dt>B₀</dt><dd id="side"></dd>
+<dt>面積尺度 W₀B₀</dt><dd id="area"></dd>
+<dt>前次密度換算後取整</dt><dd id="base"></dd>
+<dt>實際末層總數</dt><dd id="score"></dd>
+<dt>分母 8W₀B₀</dt><dd id="den"></dd>
+</dl>
+</details>
+</section>
+<footer>圖中限用 4,371 張基本圖與指定分岔接法，面積尺度到第 352 層的最後一筆為止。表中的高度來自實際構造，證明上界時允許子樹不同高。每個值都用整數重算。<a href="tree.txt">八圖證書</a> · <a href="checks.txt">驗算紀錄</a></footer>
+</main>
+<script id="changes" type="application/json">[[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,-2,0,2],[0,2,0,3],[1,0,0,4],[0,2,0,4],[1,0,0,4],[0,2,4,2],[1,-8,-2,6],[0,2,0,4],[1,0,0,4],[1,-2,0,1],[0,2,0,4],[0,2,2,3],[0,2,0,2],[1,-2,-4,3],[0,0,2,1],[0,2,2,1],[1,-8,-2,2],[0,2,0,5],[0,2,0,1],[0,2,2,4],[1,-2,-2,3],[0,0,2,3],[1,-4,0,3],[0,2,0,3],[1,0,0,4],[0,2,2,3],[1,-6,-2,1],[0,2,0,2],[0,4,2,2],[1,-4,-4,1],[0,2,0,1],[0,0,2,4],[1,-4,0,1],[0,2,0,8],[1,-2,0,2],[0,2,0,3],[1,0,0,4],[0,2,0,4],[1,0,0,4],[0,2,4,1],[1,-10,-2,1],[0,2,0,7],[0,2,0,3],[1,0,0,4],[1,-2,0,3],[0,2,0,2],[0,2,2,3],[1,-2,-2,6],[1,0,0,4],[0,2,0,2],[0,4,2,3],[1,-2,-2,5],[1,-2,0,8],[0,2,0,1],[1,-2,-2,2],[0,2,0,2],[0,0,2,1],[1,-4,0,3],[0,2,0,5],[0,2,0,1],[1,0,-2,3],[0,0,2,2],[0,2,2,2],[1,-8,-2,1],[0,2,0,6],[1,0,0,4],[0,2,2,1],[1,-4,-2,3],[0,2,2,1],[0,2,0,5],[0,2,0,1],[1,0,-2,3],[0,0,2,2],[1,-6,-2,3],[0,2,2,2],[0,2,0,2],[1,-2,-4,2],[0,0,2,2],[0,2,2,2],[1,-6,-2,5],[0,2,0,2],[0,2,2,3],[1,-2,-2,2],[0,0,2,5],[1,-2,0,4],[0,2,0,1],[1,0,-2,3],[0,0,2,2],[0,2,0,3],[1,-2,-2,2],[0,2,2,3],[1,-2,-2,2],[0,0,2,6],[1,-2,0,3],[0,2,0,2],[1,0,-2,2],[0,0,2,3],[0,2,0,3],[1,-2,-2,2],[0,2,2,3],[0,2,0,1],[1,-2,-4,2],[0,0,2,7],[1,-2,0,2],[0,2,0,3],[1,0,0,4],[0,2,0,1],[1,-2,-2,3],[0,2,0,2],[0,0,2,1],[0,2,0,3],[1,-2,-2,7],[1,0,0,4],[0,6,2,1],[1,-4,-6,3],[0,2,2,3],[0,0,2,1],[1,-6,-2,2],[0,2,2,5],[0,2,0,5],[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,-2,0,1],[0,2,0,4],[1,0,0,4],[0,2,0,4],[1,0,0,4],[1,-2,0,2],[0,2,0,7],[0,2,0,3],[1,0,0,4],[0,2,0,1],[1,-2,-2,3],[0,2,0,1],[0,0,2,2],[0,2,0,2],[1,-2,-2,7],[1,0,0,4],[1,0,0,4],[0,2,2,1],[1,-4,-2,3],[0,2,2,1],[0,2,0,6],[0,2,0,2],[1,0,-2,2],[0,0,2,3],[1,-6,-2,2],[0,2,2,2],[0,2,0,3],[1,-2,-2,3],[0,2,2,2],[1,-6,-2,1],[0,2,0,4],[0,2,2,3],[0,2,0,2],[1,-2,-2,8],[1,0,0,4],[1,0,0,4],[0,2,2,1],[1,-4,-2,4],[0,2,2,2],[0,2,0,4],[1,-2,-2,2],[0,2,2,3],[1,-4,-2,4],[0,2,0,2],[0,0,2,1],[0,2,0,3],[1,-2,-2,7],[1,0,0,4],[0,6,2,1],[1,-4,-6,3],[0,2,2,2],[0,0,2,1],[1,-6,-2,2],[0,2,2,5],[0,2,0,5],[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,0,0,4],[0,2,0,2],[1,-2,-2,1],[0,2,0,1],[0,0,2,3],[1,-2,0,6],[0,2,0,3],[1,0,0,4],[0,2,2,4],[1,-4,-2,2],[0,4,2,3],[1,-2,-2,5],[1,-2,0,7],[0,2,0,2],[1,-2,-2,1],[0,2,0,1],[0,0,2,3],[1,-2,0,6],[0,2,0,3],[1,0,0,4],[0,2,2,4],[1,-4,-2,2],[0,4,2,3],[1,-2,-2,5],[1,-2,0,7],[0,2,0,2],[1,-2,-2,1],[0,2,0,1],[0,0,2,3],[1,-2,0,6],[0,2,0,3],[1,0,0,4],[0,2,2,4],[1,-4,-2,2],[0,4,2,3],[1,-2,-2,5],[1,-2,0,7],[0,2,0,2],[1,-2,-2,1],[0,2,0,1],[0,0,2,3],[1,-2,0,6],[0,2,0,3],[1,0,0,4],[0,2,2,3],[1,-6,-2,2],[0,2,0,2],[0,4,2,2],[1,-4,-4,1],[0,2,0,1],[0,0,2,4],[1,-4,0,1],[0,2,0,8],[1,-2,0,2],[0,2,0,3],[1,0,0,4],[0,2,0,4],[1,0,0,4],[1,-2,0,2],[0,2,0,7],[0,2,0,3],[1,0,0,4],[0,2,0,1],[1,-2,-2,3],[0,2,0,1],[0,0,2,1],[0,2,0,3],[1,-2,-2,7],[1,0,0,4],[0,6,2,1],[1,-4,-6,4],[0,2,2,2],[0,0,2,1],[1,-8,-2,1],[0,2,0,3],[0,2,2,5],[0,2,0,5],[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,0,0,4],[0,2,0,2],[1,-2,-2,1],[0,2,0,1],[0,0,2,3],[1,-2,0,6],[0,2,0,3],[1,0,0,4],[0,2,2,4],[1,-6,-2,1],[0,2,0,2],[0,4,2,3],[1,-2,-2,5],[1,-2,0,8],[0,2,0,1],[1,-2,-2,2],[0,2,0,2],[0,0,2,2],[1,-4,0,2],[0,2,0,6],[0,2,0,2],[1,0,-2,2],[0,0,2,3],[0,2,2,3],[1,-6,-2,5],[1,0,0,4],[0,2,2,2],[1,-4,-2,2],[0,2,0,2],[0,2,2,6],[0,2,0,3],[1,0,0,4],[1,-2,0,3],[0,2,0,2],[1,0,-2,1],[0,0,2,4],[1,-6,-2,1],[0,2,2,2],[0,2,0,4],[1,-2,-2,2],[0,2,2,3],[1,-4,-2,4],[0,2,0,1],[0,0,2,2],[0,2,0,3],[1,-2,-2,7],[1,0,0,4],[1,0,0,4],[0,2,2,2],[1,-4,-2,1],[0,2,0,2],[0,2,2,6],[0,2,0,4],[1,0,0,4],[1,-2,0,2],[0,2,0,3],[1,0,0,4],[1,-2,0,3],[0,2,0,2],[1,0,-2,2],[0,0,2,3],[1,-6,-2,2],[0,2,2,2],[0,2,0,3],[1,-2,-2,3],[0,2,2,2],[1,-6,-2,1],[0,2,0,4],[0,2,2,3],[0,2,0,2],[1,-2,-2,8],[1,0,0,4],[1,0,0,4],[0,2,2,1],[1,-4,-2,4],[0,2,2,2],[0,2,0,4],[1,-2,-2,2],[0,2,2,3],[1,-4,-2,4],[0,2,0,2],[0,2,2,3],[1,-2,-2,6],[1,0,0,4],[0,2,0,1],[0,4,2,2],[1,-4,-4,1],[0,2,0,2],[0,0,2,3],[1,-4,0,3],[0,2,0,7],[1,0,0,4],[1,0,0,4],[0,2,0,2],[1,-2,-2,1],[0,2,0,1],[0,0,2,3],[1,-2,0,6],[0,2,0,3],[1,0,0,4],[0,2,2,4],[1,-4,-2,2],[0,4,2,3],[1,-2,-2,5],[1,-2,0,8],[0,2,0,1],[1,-2,-2,1],[0,2,0,2],[0,0,2,2],[1,-4,0,1],[0,2,0,6],[0,2,0,2],[1,0,-2,1],[0,0,2,4],[0,2,2,3],[1,-6,-2,3],[0,6,2,2],[1,-4,-6,2],[0,2,2,3],[0,0,2,2],[1,-6,-2,1],[0,2,2,5],[0,2,0,6],[1,0,0,4],[1,0,0,4],[1,0,0,4],[1,0,0,4],[0,2,0,2],[1,-2,-2,1],[0,2,0,1],[0,0,2,3],[1,-2,0,6],[0,2,0,3],[1,0,0,4],[0,2,2,4],[1,-6,-2,1],[0,2,0,2],[0,4,2,3],[1,-2,-2,5],[1,-2,0,8],[0,2,0,1],[1,-2,-2,2],[0,2,0,2],[0,0,2,2],[1,-4,0,2],[0,2,0,6],[0,2,0,2],[1,0,-2,2],[0,0,2,3],[0,2,2,3],[1,-6,-2,5],[1,0,0,4],[0,2,2,2],[1,-4,-2,1],[0,2,0,2],[0,2,2,6],[0,2,0,4],[1,0,0,4],[1,-2,0,2],[0,2,0,3],[1,0,0,4],[1,-2,0,3],[0,2,0,2],[1,0,-2,2],[0,0,2,3],[1,-6,-2,2],[0,2,2,2],[0,2,0,3],[1,-2,-2,3],[0,2,2,2],[1,-6,-2,2],[0,2,0,4],[0,2,2,3],[0,2,0,1],[1,-2,-2,8],[1,-2,0,1],[0,2,0,4],[1,0,0,4],[1,-2,0,1],[0,2,0,4],[0,2,2,3],[0,2,0,1],[1,-2,-4,4],[0,0,2,1],[0,2,2,1],[1,-8,-2,3],[0,2,0,5],[0,2,0,1],[0,2,2,4],[1,-2,-2,3],[0,0,2,3],[1,-4,0,4],[0,2,0,3],[1,0,0,4],[0,2,2,3],[1,-6,-2,3],[0,2,0,1],[0,4,2,2],[1,-4,-6,2],[0,0,2,1],[0,2,0,2],[0,0,2,2],[1,-6,-2,1],[0,2,0,1],[0,0,2,4],[0,2,0,6],[1,0,0,4],[1,0,0,4],[1,-2,0,2],[0,2,0,3],[1,0,0,4],[0,2,0,4],[1,0,0,4],[1,-2,0,2],[0,2,0,7],[0,2,0,3],[1,0,0,4],[1,-2,0,3],[0,2,0,2],[0,2,2,3],[1,-2,-2,6],[1,0,0,4],[0,2,0,1],[0,4,2,2],[1,-4,-4,1],[0,2,0,1],[0,0,2,4],[1,-4,0,2],[0,2,0,8],[1,-2,0,1],[0,2,0,4],[1,0,0,4],[0,2,0,3],[1,0,0,4],[1,-2,0,3],[0,2,0,6],[0,2,0,2],[1,0,-2,1],[0,0,2,4],[0,2,0,2],[1,-2,-2,2],[0,2,2,3],[0,2,0,2],[1,-2,-2,8],[1,0,0,4],[1,0,0,4],[0,2,2,1],[1,-4,-2,4],[0,2,2,2],[0,2,0,3],[1,-2,-2,3],[0,2,2,2],[1,-6,-2,1],[0,2,0,4],[0,2,2,3],[0,2,0,2],[1,-2,-2,7],[1,0,0,4],[1,0,0,4],[0,2,2,1],[1,-4,-2,3],[0,2,2,1],[0,2,0,5],[0,2,0,1],[1,-2,-4,1],[0,2,2,3],[0,0,2,1],[1,-8,-2,1],[0,2,0,4],[0,2,2,3],[0,2,0,1],[1,-2,-4,3],[0,0,2,1],[0,2,2,1],[1,-8,-2,2],[0,2,0,5],[0,2,0,1],[0,2,2,4],[1,-2,-2,3],[0,0,2,3],[1,-4,0,4],[0,2,0,3],[1,0,0,4],[0,2,2,3]]</script>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const put=(id,value)=>{el(id).textContent=String(value)};
+const records=[{h:96,w:5762706512018780n,b:4012315492742174n,n:37510809799061979885872868445260n}];
+const groups=new Map();
+for(const [jump,x,y,g] of JSON.parse(el("changes").textContent)){
+  const last=records[records.length-1];
+  const h=last.h+jump;
+  const w=(jump?2n*last.b:last.w)+BigInt(x);
+  const b=(jump?last.w:last.b)+BigInt(y);
+  const n=last.n*w*b/(last.w*last.b)+BigInt(g);
+  if(!groups.has(h))groups.set(h,[]);
+  groups.get(h).push(records.length);
+  records.push({h,w,b,n,x,y,g,jump});
+}
+const stacks=new Map(),spots=[];
+for(const [h,ids] of groups){
+  const col=document.createElement("button");
+  col.className="stack";
+  col.tabIndex=-1;
+  col.title=`第 ${h} 層，${ids.length} 筆紀錄`;
+  for(const id of ids){
+    const ball=document.createElement("i");
+    ball.className="dot";ball.dataset.id=String(id);
+    spots[id]=ball;col.append(ball);
+  }
+  if((h-97)%16===0){
+    const label=document.createElement("span");label.textContent=h;col.append(label);
+  }
+  col.onclick=e=>select(Number(e.target.dataset.id)||ids[0]);
+  stacks.set(h,col);el("chart").append(col);
+}
+const sign=n=>n>0?"+"+n:String(n).replace("-","−");
+let choice=0;
+function select(id){
+  if(id<=0||id>=records.length)return;
+  if(choice){
+    stacks.get(records[choice].h).classList.remove("now");
+    spots[choice].classList.remove("active");
+  }
+  choice=id;
+  const {h,w,b,n,x,y,g,jump}=records[id],ids=groups.get(h);
+  spots[id].classList.add("active");stacks.get(h).classList.add("now");
+  el("choose").value=id;
+  el("first").disabled=el("prev").disabled=id===1;
+  el("last").disabled=el("next").disabled=id===records.length-1;
+  put("pos",`第 ${id} ／ ${records.length-1} 筆`);
+  put("level",`第 ${h} 層`);
+  put("rank",`第 ${ids.indexOf(id)+1} ／ ${ids.length} 筆`);
+  put("gain",`多 ${g} 顆`);
+  const transition=jump?"先將 (W₀, B₀) 變成 (2B₀, W₀)":"維持前一筆的高度";
+  const adjust=x||y?`，再將兩個尺寸分別調整 ${sign(x)} 和 ${sign(y)}。`:"，不再調整尺寸。";
+  put("explain",transition+adjust+"把前一次的密度換算成這個尺度的顆數，無條件捨去小數後再比較。");
+  for(const [key,v] of Object.entries({width:w,side:b,area:w*b,base:n-BigInt(g),score:n,den:8n*w*b}))put(key,v);
+  el("lose").max=g+1;el("lose").value=0;
+  compare();
+}
+function digits(id,text,difference){
+  const box=el(id);box.replaceChildren();
+  for(let i=0;i<text.length;){
+    const group=document.createElement("span");
+    const stop=Math.min(text.length,i===0?3:i+10);
+    while(i<stop){
+      const part=document.createElement(i===difference?"mark":i<difference?"span":"b");
+      part.textContent=text[i++];group.append(part);
+    }
+    box.append(group);
+  }
+}
+function percent(n,area){
+  const v=(100n*n*10n**110n/(8n*area)).toString();
+  return v.slice(0,-110)+"."+v.slice(-110);
+}
+function compare(){
+  const d=Number(el("lose").value),prev=records[choice-1],{w,b,n}=records[choice];
+  const score=n-BigInt(d);
+  put("lost",d);
+  const l=percent(prev.n,prev.w*prev.b),r=percent(score,w*b);
+  let j=0;while(j<l.length&&l[j]===r[j])j++;
+  digits("old",l,j);digits("now",r,j);
+  put("before",choice===1?"076 舊紀錄（%）":"前一筆紀錄（%）");
+  put("after",d?"試算密度（%）":"本筆紀錄（%）");
+  const diff=score*prev.w*prev.b-prev.n*w*b;
+  put("status",diff>0n?"仍然超過前一筆":diff===0n?"剛好追平前一筆":"低於前一筆");
+  el("status").classList.toggle("loss",diff<=0n);
+  const msg=diff===0n?"兩個分數相等。":j===l.length?"前 110 位小數一樣。":`黃色是第一個不同的數字，在小數點後第 ${j-2} 位。`;
+  put("precision",msg+"畫面截取 110 位小數，勝負用整數交叉相乘。少拿幾顆只試算分數。");
+}
+el("choose").oninput=e=>select(Number(e.target.value));
+el("lose").oninput=compare;
+el("first").onclick=()=>select(1);
+el("last").onclick=()=>select(records.length-1);
+el("prev").onclick=()=>select(choice-1);
+el("next").onclick=()=>select(choice+1);
+select(1);
+</script>
+</html>
