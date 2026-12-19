@@ -41,16 +41,16 @@ $$
 截至 2026-12-20，已證明的範圍為
 
 ```math
-\boxed{20.278922534816666\%\ \le R_*\le\ 22.96907487890625\%}.
+\boxed{20.381233743807243\%\ \le R_*\le\ 22.96907487890625\%}.
 ```
 
-下界的小數向下截取。最近一次[下界改善](studies/crest/README.md)約 $2.27\times10^{-30}$ 個百分點，在此顯示精度下看不出來。兩界相差約 **2.69015234 個百分點**，$`R_*`$ 的精確數值仍未知。
+下界向下截取，精確值為 $152101483873019/746282024851584$。兩界相差約 **2.58784114 個百分點**，$`R_*`$ 的精確數值仍未知。
 
 | 想知道什麼 | 結論與證明 |
 |---|---|
 | 為什麼有一個共同的極限？ | [正方形與角落起點](studies/limit/README.md)都收斂到同一個值。極窄的長方形另見[短邊條件](studies/crossings/README.md)。 |
 | 如何超過五分之一？ | [斜向分岔](studies/diamond/README.md)給出漸近構造。[原賽可輸出的盤面](studies/flex/README.md)在 $5645\times5645$ 格裡，第 13,896 回合拿到 6,376,492 顆。 |
-| 最新下界怎麼來的？ | [重排分岔](studies/crest/README.md)，第 97 層多 4 顆。一路到第 352 層，這套拼法有 [557 次刷新紀錄](studies/crest/crest.html)，都能[獨立驗算](studies/crest/verify.py)。 |
+| 最新下界怎麼來的？ | [讓接縫與分岔錯開](studies/assembly/README.md)，同一批 281 顆可以晚兩步抵達。[挑一顆看路線](studies/assembly/acorn/acorn.html) · [八圖驗證](studies/assembly/acorn/verify.py) |
 | 如何限制任何盤面的得分？ | [最後三步與七格窗](studies/panes/README.md)排除無法同時接上的最短路。[試選四個入口](studies/panes/sieve.html) · [整數報告](studies/panes/upper-report.txt) · [歷史比較](studies/overnight/README.md) |
 | Thue–Morse 序列為何出現？ | [五種符號與精確級數](studies/signal/README.md)用它辨別時間差。這個證明沒有要求最佳盤面本身呈現這個序列。 |
 | 固定斜框的第 38 回合能吃幾顆？ | [放開第 21 回合仍最多 131 顆](studies/lantern/README.md)，恰有 96 種滿分末層。換到[最多 69 個新位置](studies/ford/README.md)時，必經一段能反著走的路。 |
@@ -79,7 +79,7 @@ python3 tools/check.py
 
 ## 一起研究
 
-[待解問題](OPEN_PROBLEMS.md)列出六個方向。喜歡小盤搜尋，可以從[69 個新位置](studies/ford/ford.html)挑戰多留一個舊位置，或從[第 21 回合的 575 種走法](studies/lantern/lantern.html)再往前放開兩回合，挑戰 132 顆。想直接縮小漸近密度的範圍，可以挑戰 20.28% 的下界，或改進現有的全域上界。想接著研究同步路網，Q5 問的是再等兩步能省幾格，Q6 則試著只挪動最擁擠的幾個入口。
+[待解問題](OPEN_PROBLEMS.md)列出六個方向。喜歡小盤搜尋，可以從[69 個新位置](studies/ford/ford.html)挑戰多留一個舊位置，或從[第 21 回合的 575 種走法](studies/lantern/lantern.html)再往前放開兩回合，挑戰 132 顆。想直接縮小漸近密度的範圍，可以挑戰 20.4% 的下界，或改進現有的全域上界。想接著研究同步路網，Q5 問的是再等兩步能省幾格，Q6 則試著只挪動最擁擠的幾個入口。
 
 第一次參加，可以先驗[這張有九個新位置的盤面](studies/harbor/nine.txt)。改幾格再跑一次，看看總顆數和新位置數是否一起增加。
 

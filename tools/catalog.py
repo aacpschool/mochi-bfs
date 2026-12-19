@@ -28,7 +28,7 @@ TOPICS = {
 }
 BADGES = {
     "diamond/explore.html": "突破五分之一", "flex/explore.html": "原賽大盤",
-    "crest/crest.html": "目前下界", "panes/sieve.html": "目前上界",
+    "assembly/acorn/acorn.html": "目前下界", "panes/sieve.html": "目前上界",
     "latch/choices.html": "第 131 顆", "plume/plume.html": "三問找中線",
 }
 

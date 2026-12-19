@@ -2,13 +2,13 @@
 
 [研究首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [參與研究](CONTRIBUTING.md) · [現有討論](https://github.com/aacpschool/mochi-bfs/issues)
 
-截至 2026-12-20，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a，[092](studies/wharf/README.md) 解答 Q1b，[093](studies/lantern/README.md) 解答 Q2a，[094](studies/ford/README.md) 解答 Q1c。[095](studies/entropy/README.md) 至 [097](studies/river/README.md) 從分岔與指定目標研究同步，衍生出 Q5、Q6。[098](studies/panes/README.md) 解答 Q4b。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
+截至 2026-12-20，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a，[092](studies/wharf/README.md) 解答 Q1b，[093](studies/lantern/README.md) 解答 Q2a，[094](studies/ford/README.md) 解答 Q1c。[095](studies/entropy/README.md) 至 [097](studies/river/README.md) 從分岔與指定目標研究同步，衍生出 Q5、Q6。[098](studies/panes/README.md) 解答 Q4b，[099](studies/assembly/README.md) 解答 Q3。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
 
 | 問題 | 適合的方向 | 可以先做的一步 |
 |---|---|---|
 | Q1d 留住 69 個新位置，能吃到 95 顆嗎？ | 小盤搜尋、前緣 DP | 左右各加一個角，試著留下 26 個舊位置。 |
 | Q2b 再放開第 19 回合，能拿 132 顆嗎？ | 前緣 DP、排除證明 | 保留兩個原位，在第 19 回合多加一格。 |
-| Q3 漸近下界能到 20.28% 嗎？ | 構造、同步與拼接 | 找同分卻能提早接回上一層的模組。 |
+| Q3a 漸近下界能到 20.4% 嗎？ | 構造、同步與拼接 | 用寬框吃到 282 顆，或窄框吃到 273 顆。 |
 | Q4c 全域上界能低於 22.96% 嗎？ | 組合證明、整數驗證 | 選七格窗裡仍拿高分的一種，找出接不上去的原因。 |
 | Q5 同步走到 64 點，等到第 108 步能再省格嗎？ | 平面分區、子集合 DP | 找一張 1,304 格以內的盤面，或排除所有這樣的盤面。 |
 | Q6 同步接上 64 份模組，能只挪擁擠的入口嗎？ | 構造、局部改線 | 用第 222 款維持 5,056 顆，挑戰面積小於 709²。 |
@@ -37,11 +37,13 @@ python3 -B tools/frame.py --free-l18 studies/lantern/early.txt
 
 這張[130 顆實盤](studies/lantern/early.txt)的第 19 回合多吃了 $(12,4)$。只要從 093 左側原位、右側上移的範例多開一格即可。其他格子的最短距離完全不變。
 
-## Q3　漸近下界能到 20.28% 嗎？
+## Q3a　漸近下界能到 20.4% 嗎？
 
-**任意大盤面。** [091 crest](studies/crest/README.md) 將 [076](studies/summit/README.md) 的下界再提高約 $2.27\times10^{-30}$ 個百分點，離目標仍差約 0.00107747 個百分點。用 [041 的 4,371 張基本圖](studies/pivot/library.txt) 和現有的分岔、八圖規則，即使左右子樹任意不同高也無法到 20.28%。可以找新圖、改接線，或換一種放大的方式。
+**Q3 已解。** [099](studies/assembly/README.md) 用錯開兩格的接縫超過 20.28%，再讓同一批糰子在兩種時間抵達，得到 $152101483873019/746282024851584$，超過 20.38123%。
 
-請給出可無限延伸的構造、起點、同步方式、接線面積和完整分母。比較時用精確分數 $507/2500$。一張高分有限圖可以作為搜尋線索。[038 flex](studies/flex/README.md)另處理原賽尺寸。
+單張圖的比值 $281/(43\times32)$ 已超過 20.42%。怎樣讓八張成品的平均達到 $51/250$？[六組留空的拼法](studies/assembly/proofs.md#acorn)任一組補齊就夠了。
+
+其他接法也歡迎。請給出可無限延伸的構造、起點、同步方式、接線面積和完整分母。[038 flex](studies/flex/README.md) 另處理原賽尺寸。
 
 ## Q4c　全域上界能低於 22.96% 嗎？
 
@@ -71,7 +73,7 @@ python3 -B tools/frame.py --free-l18 studies/lantern/early.txt
 python3 -B tools/verify_routes.py --examples --out .work/q6
 ```
 
-請附新舊外框、64 個入口的座標與距離、每份模組的方向，以及實際盤面的 BFS 結果。這是測試接線方法的小問題。要改善 Q3 還要給出能延伸到任意大盤面的構造。
+請附新舊外框、64 個入口的座標與距離、每份模組的方向，以及實際盤面的 BFS 結果。這是測試接線方法的小問題。要改善 Q3a 還要給出能延伸到任意大盤面的構造。
 
 ## 有些舊文的問題已有後續
 

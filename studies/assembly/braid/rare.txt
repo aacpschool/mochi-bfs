@@ -1,0 +1,54 @@
+18 10 12 05e0bbdff5bfdf27e575dfd732355d4bfdf6fffff7fff
+20 12 12 02f02effff5bf6fe9faef95ebbef8ff7117bd769ffdf37ffffeffff
+0 1 0 -2 +
+20 12 16 00bf82fdfff759ffef6afeeaf897a7beee3f5f105ffd76afefff367ffffefffff
+20 12 18 05fe0bbfefff58ff73faafd56e88bfdae3fc7d3fd02f6fdfd5fcfff1b3ffffddfffff
+3 4 -2 -2 +
+2 5 0 -4 +
+40 26 30 00017ffe0017effffefffff7acd9fffdffbe6f5eafef7b7ebb4ab417e977f2e2710ee3ffed3ff72aa65e9bdd5df2f5eafebfbef7b5ebd67fbf7dfee8102fdefdfdfc0fff801e8417f9d00177fef7eff9ae7ac7fbffdcfd5af55f5afd56f49d445f52ff6b87d87f8ffffd3fd086817aebdbf7eaafabfbffcfff36d8d9ffffffffefbbbffffffff
+6 7 0 -2 +
+18 12 12 05f05ffffebff5fd2f65d38fff397a7769ffdf36ffffeeffe
+20 12 14 01780b9fbff59fdffabf5ae92fbfe761b17e0bdfdf57fffeecfffef7efff
+9 10 -2 -2 +
+30 20 20 0017fc0177ffefffbacfffdf7f35cbd7b774eb73f77eeed0afdfd3e43d3f845fef86fff75e08743d7fbfaecbfbfcfe4d53eff7fbe87badebf45517b7edfdef7ffffffbdeffffff
+11 12 0 -2 +
+42 28 30 0000bfff0005f77fff5ffffef2db1fffeff9f375757ffff6fb7eaeb817afbb717d0747f0f1ddd7b8fe2a45ef1eedaf8957abf7ef7eefd5ebd67fdfbf7fbaf40bffefff7fbd03fc03efe05fc07e02fffc0fefffa07d67fdfff77cd7beadeefffbffabdd46eb6fbd7f44ae3cfbd7dfde1fc0e2fd1df8f7d03b448dbef5fffd5debaf3ffffff1b6cd8ffffffffddf7eeffffffff
+13 14 0 -4 +
+8 15 -2 -4 +
+18 12 12 05e05df7feb7f5fd3f65d3bfff391a5f4b7bdfd9ffffbffff
+20 12 14 017c0bdffff5dfbffabf7ae92fcee3f1dffd0bd75fabffff367ffffb9ffc
+17 18 -2 -2 +
+20 12 18 05fe0aabfff548fff3daadd56d88bddefbf87777102f7eddaaddf9d223ffffaaaffff
+20 16 16 00bf80abffffad27ffee92bbaeeeda5eb3b8c30efb7db17abf6ccbbafdecc9ffffaaad7fff
+20 21 -2 -2 +
+19 22 0 -4 +
+20 10 16 02fe17ff7feb3ffbe57f2efd2f6efbe1dbf10bdf5dabf7ff367ffffb9ffc
+20 12 16 00bf82ffefff59fdefeafeaee997a7f8ee3f97d05efd7eafffdf367ffffefffff
+24 25 -2 -2 +
+22 14 18 00bfc0bb9f7f9d63fef79abbfdbfd42f7d5f8fbef778e10f1d7d1b7af57eb9fbf5f359fffffe77feff
+20 27 0 -2 +
+26 28 0 -4 +
+23 29 0 -2 +
+8 30 0 -2 +
+16 31 0 0 +
+17 10 -2 -2 +
+33 5 -2 -4 +
+40 28 30 0005fff8002fdffffeffffbbd66cffff7fef8debd5fff7b7ebea55a0bdbddfcbe8421dc7dfed3fc7d5532fd9f757744ebd5ffdfbef7daf5eb3fffdf7ffd0205ffefdfdfc07ffc03fa105fffa002effeffeffcd7bd63ef7ff73fabdeabeeafd56f4caa22ffcbfdae3b80ff1d3ffd3fd05b40bd7ef6fdfabdf57f7ffcfff366c6cfffffffffbf777ffffffff
+34 35 0 -2 +
+18 10 16 017f0bff7ff49fbdf3378d75f1b9730bff5dabffff377ffffbdffe
+37 25 0 -2 +
+38 22 0 -4 +
+20 14 16 02fe05fbeff7acff7bdd5ffbaf88bddefbf877ff102fdfddaafffff363fffffbbffff
+22 16 16 005fc05fff7ffeb3feffcd5bdef7ea2357df4bbff9f8613fddfd1bbbf77eb97bf5f359fffffe77feff
+40 41 -2 -2 +
+12 42 -2 -4 +
+39 43 0 -2 +
+36 44 -2 -4 +
+20 10 16 02fe17feffeb3fffe57faaef2f4fe3e1fdfd0bd6df2ff79ed8fffeeeefff
+46 25 -2 -2 +
+47 28 0 -4 +
+23 48 -2 -4 +
+29 43 -2 -2 +
+49 50 0 -4 +
+45 51 -2 -4 +
+32 52 -2 -2 +

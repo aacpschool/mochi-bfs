@@ -197,6 +197,57 @@ def seven_windows(slug):
     return hi
 
 
+def assembly(lo):
+    folder = DATA / "assembly"
+    shift = (folder / "shift/checks.txt").read_text()
+    twenty = (folder / "twenty/checks.txt").read_text()
+    maple = (folder / "maple/checks.txt").read_text()
+    acorn = (folder / "acorn" / "checks.txt").read_text()
+    require("height 36 tiles 32 copies 549755813888\n" in acorn and
+            "joins 1061 largest tail 14\n" in acorn, "acorn assembly")
+    cases = acorn.split("conditional C D W B time fixed slots need area numerator surplus\n")[1]
+    seen = set()
+    for row in cases.splitlines():
+        c, d, w, b, t, base, slots, f, area, n, extra = map(int, row.split())
+        require(area == 8*w*b and slots > 0 and n == base+slots*f and
+                250*n-51*area == extra > 0 and 250*(n-slots) < 51*area and t > d,
+                "acorn conditional arithmetic")
+        seen.add((c, d, f))
+    require(seen == {(c, c+e, f) for c, f in [(30, 273), (32, 282)] for e in (21, 23, 25)},
+            "acorn slots")
+    for line in ("masks 281 [(53, 64), (55, 22)]", "masks 272 [(55, 9)]",
+                 "from 94 cost 6 best 749 998 1466", "leaves 21 copies 524288 selected 134471 143712 103685"):
+        require(line + "\n" in maple, "maple gates and copies")
+    for k, answer in [(7, "280 kept 280 edits 0 ways 1"), (8, "281 kept 275 edits 20 ways 2"),
+                      (9, "281 kept 275 edits 20 ways 2")]:
+        require(f"last {k} best {answer}\n" in twenty, f"node 25 last {k} steps")
+    for path, report, marker, expected in [
+        ("shift/small", shift, "small height ", Fraction(37563, 185152)),
+        ("shift/large", shift, "large height ", Fraction(5997961, 29501440)),
+        ("shift/large", twenty, "replace copies 42848\n", Fraction(18015307, 88504320)),
+        ("twenty/pack", twenty, "repack copies 44774\n", Fraction(18215557, 89409760)),
+        ("maple/pack", maple, "maple replay\n", Fraction(10433367, 51199072)),
+        ("acorn/pack", acorn, "acorn replay\n", Fraction(152101483873019, 746282024851584)),
+    ]:
+        part = report.split(marker)[1].split("lower ")[0]
+        header = (folder / (path + ".txt")).read_text().splitlines()[0]
+        w, b, count = map(int, header.split())
+        scores = re.findall(r"^([0-7]) w (\d+) b (\d+) c (\d+) cells \d+ D (\d+) F (\d+)$", part, re.M)
+        require(len(scores) == 8 and len({s[4] for s in scores}) == 1, f"{path} common depth")
+        for i, row in enumerate(scores):
+            require(tuple(map(int, row[:4])) == (i, w-2*(i & 1), b-(i & 2), b-2*(i >> 2)),
+                    f"{path} root sizes")
+        total = sum(int(s[5]) for s in scores)
+        require(f"W {w} B {b} nodes {count}\n" in part and
+                part.endswith(f"total {total} area {8*w*b}\n") and
+                Fraction(total, 8*w*b) == expected and f"lower {expected}\n" in report,
+                f"{path} lower certificate")
+        goal = Fraction(507, 2500) if report == shift else Fraction(407, 2000)
+        require(expected > lo and expected > goal, f"{path} improves lower bound")
+        lo = expected
+    return lo
+
+
 def interval():
     log = (DATA / "summit/checks.txt").read_text()
     lo = Fraction(1875540489953098994293643422263, 9248718647319666452716314411088)
@@ -214,6 +265,7 @@ def interval():
     require(f"lower {lo}\n" in crest and f"family upper {cap}\n" in crest
             and int(lo * 10**107) == int(cap * 10**107) and cap < Fraction(507, 2500),
             "restricted family interval")
+    lo = assembly(lo)
     report = (DATA / "stone/upper-report.txt").read_text()
     vals = [int(re.search(word + r" bound (\d+)", report)[1])
             for word in ("missing", "skipped", "listed")]

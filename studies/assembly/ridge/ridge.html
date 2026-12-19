@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族｜寬 20 的八組滿分條件</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f3ea;color:#252f38;font:16px/1.62 system-ui,"PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+h1,h2,p{margin:0}a{color:#20585b;text-underline-offset:.2em}
+main{max-width:1090px;margin:0 auto;padding:24px 26px 56px}
+nav,.top,.legend,.step{display:flex;align-items:center;justify-content:space-between;gap:12px}
+nav{font-size:.9rem}
+h1{font:700 clamp(1.76rem,4.6vw,2.65rem)/1.35 Georgia,"Songti TC",serif;letter-spacing:.028em;margin:.58em 0 .28em}
+h2{font-size:1.14rem}
+.layout{display:grid;grid-template-columns:1.1fr 1fr;gap:18px;align-items:start}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #e47235;outline-offset:3px}
+nav span{letter-spacing:.04em}#groups{display:flex;gap:8px;margin:1.35em 0 1em}
+#groups button{background:#fffef9;border:1px solid #c7cac3;border-radius:14px;min-width:0;padding:10px 22px;line-height:1.45}
+#groups strong{display:block;font-size:1.18rem;font-weight:700}
+#groups button[aria-pressed=true],td button[aria-pressed=true]{color:white;background:#23575c;border-color:#23575c}
+.panel{border:1px solid #dadbd0;border-radius:20px;background:#fffefa;min-width:0;padding:20px 22px}
+.hint,.foot,details{font-size:.92rem;color:#586569}.hint{margin:.34rem 0 .82rem}
+table{border-collapse:separate;border-spacing:5px;width:100%;table-layout:fixed;text-align:center;font-size:.92rem}
+th{font-weight:560}td,th{padding:0}
+th:first-child{width:21%}
+td{background:#f1f2ed;color:#697475;border-radius:9px;height:42px;font-weight:550}
+td button{color:#854015;background:#fbd7b5;border:1px solid #eda25e;border-radius:9px;width:100%;height:100%;font-weight:750}
+td button:hover{box-shadow:inset 0 0 0 2px #b8612d}
+.note{border-left:4px solid #d58040;background:#fff4e4;border-radius:10px;margin-top:14px;padding:10px 14px;font-size:.94rem}
+#total{color:#174e53;font-weight:800;white-space:nowrap}
+#board{display:block;width:100%;max-width:440px;margin:0 auto}
+.legend{justify-content:center;gap:18px;font-size:.86rem;flex-wrap:wrap;padding-top:8px}
+.legend span:before{display:inline-block;width:.85em;height:.85em;background:var(--paint);margin-right:.4em;border-radius:3px;content:""}
+.step{font-size:.93rem;padding:14px 0 8px}
+input{min-width:40px;flex:1;accent-color:#23575c}output{font-weight:680}
+#end{background:transparent;border:1px solid #b6c9c3;border-radius:9px;font-size:.88rem;padding:.4em .8em;width:100%}
+.foot{margin-top:1.4em}
+details{margin-top:.8em}summary{cursor:pointer;font-weight:650}
+pre{overflow:auto;line-height:1.2;font-size:.9rem;user-select:all}
+@media(max-width:800px){.layout{grid-template-columns:1fr;gap:12px}.panel{padding:16px 12px}main{padding:14px 12px 35px}#groups button{flex:1;font-size:.9rem;padding:9px 4px}#groups strong{font-size:1rem}table{border-spacing:3px;font-size:.86rem}td{height:35px}h2{font-size:1.02rem}.legend{gap:10px}nav{font-size:.8rem}.top{flex-wrap:wrap;gap:.3rem}.step{font-size:.9rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>糰子大家族　·　斜框與末層</span><a href="../proofs.md#ridge">閱讀證明 ↗</a></nav>
+<h1>寬 20 的八組滿分條件</h1>
+<p>改變入口兩側的長度和最遠步數，一共 120 組。只有八組能拿到各自的最高分。先選總長，再點表裡的深綠格或橘格試走。</p>
+<div id="groups" aria-label="選擇入口兩側總長"></div>
+<div class="layout">
+<section class="panel">
+<div class="top"><h2 id="heading">選擇一組條件</h2><strong id="number"></strong></div>
+<p class="hint">每排是入口兩側長度 B、C，每欄是最遠步數 D。</p>
+<table aria-label="各組條件的最高分或已知上限">
+<thead><tr><th scope="col">B / C</th><th scope="col">19</th><th scope="col">21</th><th scope="col">23</th><th scope="col">25</th><th scope="col">27</th></tr></thead>
+<tbody id="cells"></tbody>
+</table>
+<p class="note" id="story"></p>
+<p class="hint">灰色數字是已證明的上限。該組實際能拿到的最高分還可能更低。</p>
+</section>
+<section class="panel">
+<div class="top"><h2 id="name"></h2><span id="total"></span></div>
+<p class="hint" id="dims"></p>
+<svg id="board" xmlns="http://www.w3.org/2000/svg" role="img"></svg>
+<div class="legend"><span style="--paint:#27323b">起點</span><span style="--paint:#84b3af">已走過</span><span style="--paint:#d96227">這一步</span><span style="--paint:#d6e5df">還沒到</span></div>
+<div class="step"><label for="depth">步數</label><input id="depth" type="range" min="0" step="1"><output id="state" for="depth"></output></div>
+<button id="end" type="button">回到最遠一步</button>
+<details><summary>查看普通方格文字盤</summary><p>S 是起點，# 可走，. 不可走。座標從零起算。</p><pre id="raw"></pre></details>
+</section>
+</div>
+<p class="foot">斜框寬度固定，B、C 都是至少 8 的偶數。每個亮格只展示一張取等盤面。圖上把斜框轉回普通方格，從 S 沿上下左右重算 BFS。</p>
+</main>
+<script type="application/json" id="data">[[12,16,21,64,[".......................","..............#........",".............###.......","............#####......","...........#######.....",".......S#.#####.#.#....","........#..##.#..###...","......#.##..#.#.#####..",".....###.##...##..####.","....#####.##.##########","...######.####.###.###.","..###.#.#.#.#.#.#.###..",".###..##.##..#######...","##########..#.#####....",".####..###.###.###.....","..#####..#..###.#......","...###.#.#######.......","....#.##.#..###........",".....#####.###.........","......#######..........",".......#####...........","........###............",".........#............."]],[12,16,23,64,[".......................","..............#........",".............###.......","............#####......","...........#######.....",".......S#.#####.#.#....","........##.##.##.###...","......#..##.#..#.####..",".....###..##.####.####.","....#####..#.##.#######","...#######.###.#.#.###.","..###.#.#.##..#######..",".###..#..##..#.#####...","##########..###.###....",".####....#...###.#.....","..#####..########......","...###.#.##..###.......","....#.##.#..###........",".....#####.#.#.........","......#######..........",".......#####...........","........###............",".........#............."]],[12,18,21,68,["........................","...............#........","..............###.......",".............#.#.#......","............#######.....","........S#.#########....",".........##.##.#.##.#...",".......#.##..#.#.#.###..","......###.#...##....#.#.",".....#.#..#.############","....#####.###...#...#.#.","...#.##.#.#..#.##..###..","..###.#.#.#.#####.#.#...",".#.#....#.#..#.#####....","###########.#.###.#.....",".####....#.###.###......","..#.###..##.#.#.#.......","...###.#.#######........","....#.##.#..###.........",".....#####.#.#..........","......#.#####...........",".......###.#............","........###.............",".........#.............."]],[12,18,23,68,["........................","...............#........","..............###.......",".............#####......","............#######.....","........S#.#####.#.#....",".........##.##.##.###...",".......#..##.#.#.#####..","......###..#..###..####.",".....#####.#.###########","....######.#.#..##..###.","...#.#.#.#.###..#..###..","..###..#..##..#.#.#.#...",".###...#..#..#######....","###########.#.#####.....",".####...##.###.###......","..#####.###.###.#.......","...###.#.#######........","....#.##.##.###.........",".....#####.###..........","......#######...........",".......#####............","........###.............",".........#.............."]],[14,16,23,68,["........................","...............#........","..............###.......",".............#####......","............#######.....","...........###.#####....",".......S#.######.##.#...","........#..###.#.#.###..","......#.##..#.##..#.###.",".....###.##..###########","....#####.##.#..##..###.","...#######.###..#..###..","..###.#.#.##..#.#.#.#...",".###..#..##..#######....","###########.#.#####.....",".####...##.###.###......","..#####..#..###.#.......","...###.#.#######........","....#.##.##.###.........",".....#####.###..........","......#######...........",".......#####............","........###.............",".........#.............."]],[16,16,21,72,[".........................","................#........","...............###.......","..............#.#.#......",".............#######.....","............#.#.#####....","...........###..#.##.#...",".......S#.#######.#.###..","........##.#....#....#.#.","......#.###.#############",".....###.#####.##....#.#.","....#.#.#.#...#.#.#.###..","...######.#..##.#.##.#...","..#.#.#.#.#.#########....",".###..##.##..#.###.#.....","###########.#.#####......",".####....#.###.###.......","..#.###..##.#.#.#........","...###.#.#######.........","....#.##.#..#.#..........",".....#####.###...........","......#.#####............",".......###.#.............","........###..............",".........#..............."]],[16,16,23,72,[".........................","................#........","...............###.......","..............#####......",".............#######.....","............###.#####....","...........###..#.##.#...",".......S#.#######.#.###..","........##.####.#....###.","......#..##.#..##########",".....###..#..###.#...###.","....#####.#####..#..###..","...#######.#...#.#.#.#...","..###.#.#.###.#######....",".###.##...#..#.#####.....","###########.###.###......",".####..###.#.###.#.......","..#####.#########........","...###.#.###.###.........","....#.##.#..###..........",".....#####.#.#...........","......#######............",".......#####.............","........###..............",".........#..............."]],[16,16,25,72,[".........................","................#........","...............###.......","..............#.#.#......",".............#######.....","............#.#.#####....","...........###..#.##.#...",".......S#.#######.#.###..","........##.#.#.##....#.#.","......#.###.###.#########",".....###.###.#.###.###.#.","....#.#.#.###.##.#..###..","...#######..###.##.###...","..#.#.#.#.###...#.#.#....",".###..##.###.#######.....","###########.#.#.#.#......",".####....#.###.###.......","..#.###..##.#.#.#........","...###.#.#######.........","....#.##.#..#.#..........",".....#####.###...........","......#.#####............",".......###.#.............","........###..............",".........#..............."]]]</script>
+<script>
+const $=s=>document.getElementById(s),picture=JSON.parse($("data").textContent),groups=[28,30,32];
+const note=["入口固定在 12 / 16，最遠步數可以是 21 或 23。","只要走到第 23 步，入口可以從 12 / 18 移到 14 / 16，仍能拿到 68 顆。","入口必須在正中間。最遠步數可以是 21、23 或 25，三張盤面都拿到 72 顆。"];
+let opt=0,walk=[],pos=0,source=0;
+function bfs(rows){
+ const w=rows[0].length,a=rows.join("");source=a.indexOf("S");
+ const q=[source],d=Array(a.length).fill(-1);d[source]=0;
+ for(let t=0;t<q.length;t++){
+  const p=q[t];
+  for(const u of [p-w,p+w,p-1,p+1]){
+   if(u<0||u>=a.length||d[u]!==-1||a[u]==="."||Math.abs(u%w-p%w)>1)continue;
+   d[u]=d[p]+1;q.push(u);
+  }
+ }
+ return d;
+}
+function show(){
+ const rows=picture[pos][4],w=rows[0].length,k=+$("depth").value;
+ let view="",score=0;
+ walk.forEach((m,i)=>{
+  const x=i%w*16+1,y=Math.floor(i/w)*16+1;
+  const active=m===k,clr=i===source?"#27323b":active?"#d96227":m<0?"#f3f2ec":m<k?"#84b3af":"#d6e5df";
+  if(active)score++;
+  view+='<rect x="'+x+'" y="'+y+'" width="14.6" height="14.6" rx="3" fill="'+clr+'"/>';
+  if(i===source)view+='<text fill="#fff" x="'+(x+7.3)+'" y="'+(y+11)+'" font-family="system-ui" font-size="11" font-weight="700" text-anchor="middle">S</text>';
+  else if(active)view+='<circle fill="#fff" cx="'+(x+7.3)+'" cy="'+(y+7.3)+'" r="2.5"/>';
+ });
+ $("board").setAttribute("viewBox","0 0 "+(16*w+1)+" "+(16*rows.length+1));
+ $("state").textContent=k+" 步 · "+score+" 顆";
+ $("board").setAttribute("aria-label","從起點走 "+k+" 步有 "+score+" 顆");
+ $("board").innerHTML=view;
+}
+function choose(i){
+ pos=i;
+ const [b,c,d,f,rows]=picture[i],s=b+c;
+ walk=bfs(rows);
+ if(Math.max(...walk)!==d||walk.filter(m=>m===d).length!==f)throw Error("BFS");
+ $("name").textContent="B = "+b+"　C = "+c;
+ $("total").textContent="第 "+d+" 步 · "+f+" 顆";
+ $("raw").textContent=rows.join("\n");
+ $("dims").textContent=rows.length+" × "+rows[0].length+"，起點 ("+Math.floor(source/rows[0].length)+","+source%rows[0].length+")";
+ $("depth").max=d;$("depth").value=d;
+ $("heading").textContent="總長 "+s+" 的 "+(5*(s/2-7))+" 組條件";
+ $("number").textContent=picture.filter(r=>r[0]+r[1]===s).length+" 組取等";
+ $("story").textContent=note[groups.indexOf(s)];
+ [...$("groups").children].forEach((t,j)=>t.setAttribute("aria-pressed",String(s===groups[j])));
+ $("cells").replaceChildren();
+ for(let x=8;x<=s-8;x+=2){
+  const tr=document.createElement("tr");let row=document.createElement("th");
+  row.scope="row";row.textContent=x+" / "+(s-x);tr.append(row);
+  for(let y=19;y<=27;y+=2){
+   const td=document.createElement("td");
+   const z=picture.findIndex(r=>r[0]===x&&r[1]===s-x&&r[2]===y);
+   if(z===-1)td.textContent="≤"+(f-1);
+   else{
+    const btn=document.createElement("button");btn.type="button";btn.textContent=f;
+    btn.setAttribute("aria-pressed",String(i===z));btn.dataset.id=z;
+    btn.setAttribute("aria-label","B "+x+"、C "+(s-x)+"，第 "+y+" 步有 "+f+" 顆");
+    btn.onclick=()=>{choose(z);document.querySelector('[data-id="'+z+'"]').focus({preventScroll:true});};td.append(btn);
+   }
+   tr.append(td);
+  }
+  $("cells").append(tr);
+ }
+ show();
+}
+groups.forEach((s,i)=>{
+ const b=document.createElement("button");b.type="button";
+ b.innerHTML="B + C = "+s+"<strong>"+(64+4*i)+" 顆</strong>";
+ b.onclick=()=>choose(picture.findIndex(r=>r[0]+r[1]===s));$("groups").append(b);
+});
+$("depth").oninput=show;
+$("end").onclick=()=>{$("depth").value=picture[pos][2];show();};
+choose(2);
+</script>
+</body>
+</html>

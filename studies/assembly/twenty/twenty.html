@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 20 格要開在哪裡？｜糰子大家族 099</title>
+<style>
+:root{color-scheme:light;--paper:#f8f6ef;--ink:#173e38;--green:#086557;--muted:#496963;--amber:#ffd060;--line:#ccdad0;--card:#fffefa}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums;color:var(--ink);background:var(--paper)}
+main{max-width:1216px;margin:auto;padding:clamp(14px,4vw,52px)}
+header,.row,nav,.legend,.buttons,.stats{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+header,.row{justify-content:space-between}
+header{font-size:.87rem;padding:0 0 14px;border-bottom:1px solid var(--line);font-weight:700}
+a{color:var(--green);text-underline-offset:4px}
+h1{font-size:clamp(1.85rem,4.3vw,3.2rem);line-height:1.16;margin:26px 0 10px;letter-spacing:-.035em}
+p{color:var(--muted);margin:0 0 16px}
+h2{margin:0;font-size:1.14rem;line-height:1.45}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;align-items:start;gap:18px;margin-top:22px}
+section,aside{border-radius:16px;border:1px solid var(--line);padding:clamp(12px,2.2vw,24px);background:var(--card)}
+section{padding-bottom:14px}
+button{color:var(--ink);font:inherit;font-size:.94rem;font-weight:640;min-height:42px;padding:7px 12px;border-radius:9px;border:1px solid #b8cbc3;background:white;cursor:pointer;touch-action:manipulation}
+button:hover{background:#eff7f0;border-color:var(--green)}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #aa5325;outline-offset:3px}
+#board{width:100%;display:block;margin:10px auto 8px;user-select:none;overflow:visible}
+#board text{pointer-events:none}
+.legend{color:var(--muted);font-size:.84rem;gap:6px 15px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+i{display:inline-block;width:12px;height:12px;border-radius:2px;transform:rotate(45deg)}
+.fig{font-size:.86rem;margin:11px 0 0}
+.stats{align-items:baseline;gap:8px;padding:12px 0 3px}
+#score{font-size:3.2rem;font-weight:780;line-height:1.08;letter-spacing:-.06em}
+#net{font-weight:700;color:var(--green)}
+#edits{font-size:.95rem;font-weight:620;margin-bottom:14px}
+aside p{font-size:.93rem}
+.buttons{gap:7px;margin-bottom:12px}
+.buttons button{flex:1}
+.routes{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0 12px}
+hr{border:0;border-top:1px solid var(--line);margin:17px 0}
+#clue{margin:0;min-height:4.6em}
+.slider{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;color:var(--muted);font-size:.92rem}
+input{width:100%;accent-color:var(--green);margin:0}
+output{font-weight:700;color:var(--green);min-width:3em}
+summary{font-weight:700;cursor:pointer}
+details{margin-top:22px}
+details p{margin:9px 0 0;max-width:62em}
+@media(max-width:900px){.layout{grid-template-columns:1fr;gap:12px}aside{display:grid;grid-template-columns:1fr 1fr;gap:18px}aside hr{display:none}#clue{min-height:0}main{padding-top:19px}#board{max-width:660px}}
+@media(max-width:540px){aside{display:block}aside hr{display:block;margin:12px 0}.row button{min-height:36px;font-size:.83rem;padding:5px 8px}.layout{margin-top:14px}.fig,.legend{font-size:.8rem}#score{font-size:2.45rem}.stats{padding-top:4px}h1{margin:19px 0 8px}.intro{font-size:.92rem}.legend{gap:6px 10px}h2{font-size:1rem}#board{margin:5px 0;width:calc(100% + 12px);margin-left:-6px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>糰子大家族　099</span><nav><a href="../proofs.md#twenty">證明</a><a href="../shift/shift.html">上一題</a><a href="../../../index.html">圖集</a></nav></header>
+<h1>第 20 格要開在哪裡？</h1>
+<p class="intro">從起點走 53 步，原圖可以同時吃到 280 顆糰子。先改 19 格，剛好多出一顆、又孤立一顆。試著接回它，讓同一回合吃到 281 顆。</p>
+<div class="layout">
+<section aria-label="接縫局部圖">
+<div class="row"><h2 id="caption">接縫局部</h2><button id="compare" aria-pressed="false">看原圖</button></div>
+<svg id="board" viewBox="-11.55 29.85 22.85 12.6" role="img" aria-label="斜框下方的接縫，數字表示最短距離。可用選項切換路線。"></svg>
+<div class="legend"><span><i style="background:#ffd060"></i>本步抵達</span><span><i style="background:#a3e5cf;border:2px solid #006554"></i>新開</span><span><i style="background:#ffe2d4;border:1px solid #b84625"></i>關閉</span><span><i style="border:2px dashed #7151a0"></i>候選格</span></div>
+<p class="fig">橫向是 j，向下是 i。每步走向共邊的菱形。數字是從全圖唯一的起點走來的距離。空白處無路，「？」表示走不到。</p>
+</section>
+<aside aria-label="控制台">
+<div>
+<h2 id="round">距離 53　全圖</h2>
+<div aria-live="polite"><div class="stats"><span id="score"></span><span>顆</span><span id="net"></span></div><p id="edits"></p></div>
+<div class="buttons"><button id="base">原圖</button><button id="core">先改 19 格</button></div>
+<div class="routes"><button id="upper" aria-pressed="false">開左上<br>(36, −2)</button><button id="lower" aria-pressed="false">開左下<br>(38, −2)</button></div>
+<p id="clue"></p>
+</div>
+<hr>
+<div>
+<h2>逐步比較</h2>
+<div class="slider"><span>45</span><input aria-label="距離" id="step" type="range" min="45" max="53" value="53"><output id="at" for="step">53</output></div>
+<div class="buttons"><button id="first">看分岔</button><button id="last">看末層</button></div>
+<p id="position"></p>
+</div>
+</aside>
+</div>
+<details><summary>為什麼有兩個答案？</summary>
+<p>原來通往 (37, −1) 的兩格都關掉了。打開左上或左下，就有一條長 52 步的路連到它旁邊。兩條都接不會再多一顆。「看原圖」可以在同一步來回比對。每次操作都會重新從起點搜尋，統計包含放大區以外的全部格子。</p>
+<p>這四種接法只能說明這個小機關。要知道在整個斜框裡，固定到距離 45 後為什麼最少要改 20 格，還需要<a href="../proofs.md#twenty">枚舉證明</a>。</p>
+</details>
+</main>
+<script type="application/json" id="data">["00017fff0002fddffffbffffefd66c7fffdffff366ad57ffdef7f7ead4205ebff77ffd042dfc3ebfb77b8eed7117de5dfbaf48eaeafd5defdefead4f59f7febeffcd7302ffffebebffe827e01fef80bfc07e0177fe83fdfffa07eb1ffbffef7cd7b3577fdfef6ffabdea17bebebd5f44ad1f7ff1fbdde1fc07087d77d1d7d83b436f7fbdbd5fd5df5cfefff3f5f1bac6b3ffffffffdde773bfffdfeff",[[33,5],[34,-2],[34,4],[34,8],[35,-7],[35,3],[37,5],[38,-2],[38,4],[40,-2],[41,-3]],[[34,-6],[34,0],[34,6],[35,-5],[35,5],[36,0],[38,-8],[38,0],[40,0]]]</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const [hex,add,remove]=JSON.parse($("data").textContent);
+const key=(i,j)=>i*100+j, up=key(36,-2), down=key(38,-2), orphan=key(37,-1);
+const raw=BigInt("0x"+hex).toString(2).padStart(1251,"0");
+const orig=new Set([0]);
+let n=0;
+for(let i=1;i<42;i++)for(let j=-29;j<32;j++)if((i+j)%2===0&&raw[n++]==="1")orig.add(key(i,j));
+if(n!==raw.length||orig.size!==876)throw Error("board length");
+function run(mask){
+  const open=new Set(orig);
+  if(mask>=0){
+    for(const p of remove)open.delete(key(...p));
+    for(const p of add)open.add(key(...p));
+    open.delete(down);
+    if(mask&1)open.add(up);
+    if(mask&2)open.add(down);
+  }
+  const dist=new Map([[0,0]]),q=[0],counts=Array(54).fill(0);
+  for(const p of q){
+    const t=dist.get(p);
+    counts[t]++;
+    for(const a of [-101,-99,99,101]){
+      const v=p+a;
+      if(open.has(v)&&!dist.has(v)){dist.set(v,t+1);q.push(v)}
+    }
+  }
+  return {open,dist,counts};
+}
+const before=run(-1);
+let state=0, compare=false;
+function pressed(id,on){$(id).setAttribute("aria-pressed",String(on))}
+function diamond(x,y,r=.955){return "M"+x+" "+(y-r)+"l"+r+" "+r+"-"+r+" "+r+"-"+r+"-"+r+"Z"}
+function draw(){
+  const mode=compare?-1:state, active=run(mode),t=Number($("step").value);
+  const total=active.counts[t],delta=total-before.counts[t];
+  const plus=[...active.open].filter(p=>!orig.has(p)).length;
+  const minus=[...orig].filter(p=>!active.open.has(p)).length;
+  $("round").textContent="距離 "+t+"　全圖";
+  $("score").textContent=total;
+  $("net").textContent=delta===0?"同原圖":"比原圖 "+(delta>0?"+":"−")+Math.abs(delta);
+  $("at").textContent=t;
+  $("edits").textContent="改 "+(plus+minus)+" 格　開 "+plus+" 格、關 "+minus+" 格";
+  $("caption").textContent=mode<0?"原圖局部":"接縫局部";
+  $("compare").disabled=state===-1;
+  $("compare").textContent=compare?"回到改圖":"看原圖";
+  pressed("compare",compare);
+  pressed("base",mode<0);pressed("core",mode===0);
+  pressed("upper",mode>=0&&!!(mode&1));pressed("lower",mode>=0&&!!(mode&2));
+  $("clue").textContent=mode<0?"原圖靠右邊的兩格走到 (37, −1)。選「先改 19 格」看看哪裡斷了。":
+    mode===0?"(37, −1) 成了孤島。點一個紫框，試著在第 53 步接回它。":
+    mode===3?"兩條路都到了。現在多用了一格，關掉其中一條試試看。":
+    "接回來了！第 53 步又能走到 (37, −1)。兩種最省的改法，末層位置完全相同。";
+  const oldSet=[...before.dist].filter(([p,d])=>d===t).map(([p])=>p);
+  let same=oldSet.filter(p=>active.dist.get(p)===t).length;
+  $("position").textContent="兩圖共有 "+same+" 顆。原圖獨有 "+(oldSet.length-same)+" 顆，目前這張獨有 "+(total-same)+" 顆。";
+  let svg="";
+  const label=(x,y,s,fill="#4a6862",size=.55,weight=560)=>'<text x="'+x+'" y="'+y+'" text-anchor="middle" dominant-baseline="central" font-size="'+size+'" font-weight="'+weight+'" fill="'+fill+'">'+s+'</text>';
+  for(let j=-10;j<=10;j+=2)svg+=label(j,30.28,j);
+  for(let i=31;i<=41;i++){
+    if(i%2)svg+=label(-10.95,i,i);
+    for(let j=-10;j<=10;j++){
+      if((i+j)%2)continue;
+      const p=key(i,j),o=orig.has(p),a=active.open.has(p),r=active.dist.get(p),special=p===up||p===down;
+      let fill=!a?(o?"#ffe2d4":"#f3f2eb"):r===t?"#ffd060":r===undefined?"#ffd1bb":!o?"#a3e5cf":r<t?"#d8e8e0":"#edf2ee";
+      const stroke=special?"#7151a0":o!==a?(a?"#006554":"#b84625"):r===t?"#b37600":"#fffefa";
+      const text=a?r===undefined?"?":r:o?"×":special?"+":"";
+      svg+=(special?'<g data-arm="'+(p===up?'upper':'lower')+'" style="cursor:pointer">':'<g>')+'<title>('+i+', '+j+')　'+(a?r===undefined?"走不到":"距離 "+r:"無路")+'</title><path d="'+diamond(j,i)+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+(special?.125:o!==a?.093:.045)+'" '+(special?'stroke-dasharray=".22 .095"':'')+'/>';
+      svg+=label(j,i,text,!a?"#943e22":r===t?"#573900":r>t?"#70827d":"#173e38",r===undefined?.85:.60,r===t||p===orphan?820:580);
+      if(p===orphan)svg+='<circle cx="-1" cy="37" r=".605" stroke="#953e1b" stroke-width=".068" fill="none"/>';
+      svg+="</g>";
+    }
+  }
+  $("board").innerHTML=svg;
+}
+function select(mask){state=mask;compare=false;draw()}
+$("base").onclick=()=>select(-1);
+$("core").onclick=()=>select(0);
+$("upper").onclick=()=>select((compare||state<0?0:state)^1);
+$("lower").onclick=()=>select((compare||state<0?0:state)^2);
+$("compare").onclick=()=>{compare=!compare;draw()};
+$("board").onclick=e=>{
+  const arm=e.target.closest("[data-arm]");
+  if(arm)$(arm.dataset.arm).click();
+};
+$("step").oninput=draw;
+$("first").onclick=()=>{$("step").value=46;draw()};
+$("last").onclick=()=>{$("step").value=53;draw()};
+draw();
+</script>
+</body>
+</html>

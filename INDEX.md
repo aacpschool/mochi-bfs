@@ -2,7 +2,7 @@
 
 [首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [待解問題](OPEN_PROBLEMS.md) · [重現方式](REPRODUCE.md) · [離線互動圖集](index.html)
 
-共 96 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
+共 97 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
 
 ## 01 極限、長寬與指定回合
 
@@ -43,6 +43,7 @@
 | [041](studies/00-timeline/README.md#s041) | [第 54 顆在哪裡？](studies/pivot/README.md) | [pivot](studies/pivot/) | — |
 | [076](studies/00-timeline/README.md#s076) | [同樣 79 顆，快兩回合有什麼用？](studies/summit/README.md) | [summit](studies/summit/) | [互動圖](studies/summit/compare.html) |
 | [091](studies/00-timeline/README.md#s091) | [從多 4 顆開始，557 次刷新紀錄](studies/crest/README.md) | [crest](studies/crest/) | [互動圖](studies/crest/crest.html) |
+| [099](studies/00-timeline/README.md#s099) | [接縫錯開兩格，從第 281 顆到第 152 兆顆](studies/assembly/README.md) | [assembly](studies/assembly/) | [6 張互動圖](index.html#assembly) |
 
 ## 03 上界的局部限制與分支
 

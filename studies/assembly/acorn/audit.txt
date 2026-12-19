@@ -1,0 +1,7 @@
+nodes 119 positions 411092 terminals 129918
+skeletons 8 C 30 D 51 reserved 73
+skeletons 8 C 30 D 53 reserved 61
+skeletons 8 C 30 D 55 reserved 103
+skeletons 8 C 32 D 53 reserved 34
+skeletons 8 C 32 D 55 reserved 35
+skeletons 8 C 32 D 57 reserved 68

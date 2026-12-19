@@ -23,6 +23,7 @@ python3 tools/check.py
 | 主題 | 指令 | 核對範圍 |
 |---|---|---|
 | [098 七格窗的全域上界](studies/panes/README.md) | `python3 -B studies/panes/verify.py --quick` | 核對實盤和報告。省略 `--quick` 重建全部視窗，建議預留 6 GiB 記憶體。 |
+| [099 八圖合併的漸近下界](studies/assembly/README.md) · [推導](studies/assembly/proofs.md) | `python3 -B studies/assembly/acorn/verify.py` | 1,093 個節點，六組充分條件。另跑 [audit.py](studies/assembly/acorn/audit.py) 檢查小圖與合併骨架。 |
 
 ## 095 至 097　分岔、64 點與最小外框
 
@@ -81,6 +82,8 @@ python3 -B tools/frame.py --free-l18 studies/lantern/early.txt
 | [歷史上界的變化](studies/overnight/README.md) | `(cd studies/overnight && python3 -B interval.py)` | 讀入 14 份整數報告。這張歷史表使用當時的 pivot 下界。 |
 
 ### 下界怎麼驗？
+
+[099](studies/assembly/acorn/verify.py) 從 32 張基本圖開始，按證書重做每次合併。[八張成品](studies/assembly/acorn/checks.txt)在同一距離合計 152,101,483,873,019 顆，除以 $8W_0B_0=746282024851584$。最後六行是條件式計算，未計入下界。
 
 [091 的驗證器](studies/crest/verify.py) 對 4,371 張基本圖跑 BFS，再沿著共用的 11,107 個節點重算 557 組八圖。第 352 層的 [完整分數](studies/crest/checks.txt) 由最後一組的 `total` 除以 $8W_0B_0$ 得到。接著 [upper.py](studies/crest/upper.py) 檢查任意樹形，證明這套拼法的極限與第 352 層的下界相差至多 $10^{-106}$ 個百分點。這一步的上界只適用於該家族。整套重跑約 10 至 15 秒，另跑 `(cd studies/crest && python3 -B find.py)` 可重建證書。
 
