@@ -3,7 +3,7 @@
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
 <!-- study-nav -->
-**101 · rewire**　[← 100 frontiers](../frontiers/README.md) · [研究年表](../00-timeline/README.md#s101)
+**101 · rewire**　[← 100 frontiers](../frontiers/README.md) · [研究年表](../00-timeline/README.md#s101) · [102 exits →](../exits/README.md)
 
 建議先讀 [100 frontiers](../frontiers/README.md)
 <!-- /study-nav -->

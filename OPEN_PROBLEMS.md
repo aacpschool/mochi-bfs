@@ -37,7 +37,7 @@ python3 -B tools/frame.py --free-l18 studies/lantern/early.txt
 
 **Q3 已解。** [099](studies/assembly/README.md) 用錯開兩格的接縫超過 20.28%，再讓同一批糰子在兩種時間抵達，得到 $152101483873019/746282024851584$，超過 20.38123%。
 
-單張圖的比值 $281/(43\times32)$ 已超過 20.42%。怎樣讓八張成品的平均達到 $51/250$？[六組留空的拼法](studies/assembly/proofs.md#acorn)任一組補齊就夠了。
+單張圖的比值 $281/(43\times32)$ 已超過 20.42%。怎樣讓八張成品的平均達到 $51/250$？[六組留空的拼法](studies/assembly/proofs.md#acorn)任一組補齊就夠了。從 [102 的 296 種末層](studies/exits/README.md) 出發，在同一物理框內若每步都保住分數，則至少有一步要[換掉六個原有得分位置](studies/exits/proofs.md#closure)才能多吃一顆。
 
 其他接法也歡迎。請給出可無限延伸的構造、起點、同步方式、接線面積和完整分母。[038 flex](studies/flex/README.md) 另處理原賽尺寸。
 

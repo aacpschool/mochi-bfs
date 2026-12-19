@@ -1,0 +1,10 @@
+base records 14 edits 4 max 4 readers [[(18, 0), (19, -1)], [(19, -1), (19, 3)]]
+bend records 38 edits 10 max 8 readers [[(18, 0), (19, -1)]]
+base 53 53 1920
+base 55 55 660
+bend 53 53 3720
+bend 53 56 120
+bend 55 55 750
+locked 55 55 540
+small 55 55 378
+total 8088 shortest edits 1560

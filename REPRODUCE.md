@@ -26,6 +26,7 @@ python3 tools/check.py
 | [099 八圖合併的漸近下界](studies/assembly/README.md) · [推導](studies/assembly/proofs.md) | `python3 -B studies/assembly/acorn/verify.py` | 1,093 個節點，六組充分條件。另跑 [audit.py](studies/assembly/acorn/audit.py) 檢查小圖與合併骨架。 |
 | [100 第 38 回合的得分表](studies/frontiers/README.md) · [推導](studies/frontiers/proofs.md) | `python3 -B studies/frontiers/mist/verify.py --all` | 核對 6,259 組非零配對。`--full` 另重建五張表與三個上界。 |
 | [101 滿分盤的跨群距離](studies/rewire/README.md) · [推導](studies/rewire/proofs.md) | `python3 -B studies/rewire/marsh/verify.py` | 重組 109,966 種候選，核對 4,908 對實例。`--full` 重算分群，排除證明見[推導 E](studies/rewire/proofs.md#marsh)。 |
+| [102 四出口的分區表](studies/exits/README.md) · [推導](studies/exits/proofs.md) | `python3 -B studies/exits/quilt/verify.py` | 重建 416 組和 42 行分區表。`--scan` 另做兩次完整排除，預留 12 GiB。另見[提前兩步](studies/exits/proofs.md#earlier)、[五顆交換的排除證明](studies/exits/proofs.md#closure)和[換圖距離公式](studies/exits/proofs.md#distance)。 |
 
 ## 095 至 097　分岔、64 點與最小外框
 

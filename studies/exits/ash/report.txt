@@ -1,0 +1,11 @@
+patches 18 boards 222
+281 core 270 layers 60 times [(53, 30), (55, 60)]
+step 1 edges 89 components 12 12 16 20 max finite distance 7
+step 2 edges 265 components 60 max finite distance 6
+from base [(0, 1), (1, 9), (2, 22), (3, 20), (4, 8)]
+step 3 edges 540 components 60 max finite distance 4
+272 core 265 layers 21 times [(55, 21)]
+step 1 edges 23 components 3 6 6 6 max finite distance 3
+step 2 edges 60 components 21 max finite distance 4
+from base [(0, 1), (1, 4), (2, 11), (3, 5)]
+step 3 edges 108 components 21 max finite distance 3
