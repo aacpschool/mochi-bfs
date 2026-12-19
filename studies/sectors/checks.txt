@@ -1,0 +1,19 @@
+north table: 4194304 masks
+east table: 1048576 masks
+single-half assignments: 486
+moved 0: minimum 1152 (1 ways), next 1159
+moved 1: minimum 1140 (4 ways), next 1145
+moved 2: minimum 1122 (2 ways), next 1128
+moved 3: minimum 1110 (4 ways), next 1115
+moved 4: minimum 1092 (1 ways), next 1101
+all pairs: 236196
+moved 0: N=308 E=198
+mixed groups excluded per north/south sector: 261121
+east direct groups: all 4095 nonempty subsets checked, five possible
+moved 4: N=328 E=148
+mixed groups excluded per north/south sector: 1046529
+D=98: lower bound 1349
+D=100: lower bound 1351
+D=102: lower bound 1353
+D=104: lower bound 1355
+D=106: lower bound 1305

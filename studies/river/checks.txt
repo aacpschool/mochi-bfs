@@ -1,0 +1,18 @@
+line 1: scale 3 only u=46
+line 222: 79 x 64 = 5056, scale 10 -> 4, size 1717 x 1717 -> 709 x 709
+line 722: scale 4 only u=44
+library rows 4371, excluded smaller scales 12128, actual joined BFS runs 12645, improved over (52,62) 4371
+best exact density 2112/127449, rows 2614 2630 2828
+scale 2: 198
+scale 3: 1819
+scale 4: 1520
+scale 5: 547
+scale 6: 219
+scale 7: 30
+scale 8: 35
+scale 9: 3
+optimal mask (64=u44,128=u46) 64: 48
+optimal mask (64=u44,128=u46) 128: 420
+optimal mask (64=u44,128=u46) 192: 3903
+u=44 b=60: 3951
+u=46 b=60: 420

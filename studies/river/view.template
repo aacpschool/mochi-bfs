@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 ｜ 兩種接線，4,371 款模組</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ee;color:#1b3738;font:16px/1.6 system-ui,"Noto Sans TC",sans-serif}main{max-width:1210px;margin:auto;padding:26px 34px}header{display:flex;align-items:end;gap:20px;justify-content:space-between}small{letter-spacing:.09em;font-weight:700;color:#16766d}h1{font-size:clamp(24px,3.1vw,36px);line-height:1.3;letter-spacing:.01em;margin:.2em 0}p{margin:.35em 0 .9em}button,input{font:inherit;color:inherit}button{padding:6px 12px;border:1px solid #cdd7d1;background:#fffefa;border-radius:8px;cursor:pointer}button[aria-pressed=true]{background:#154f4c;color:white;border-color:#154f4c}button:hover{border-color:#008368}button:focus-visible,input:focus-visible{outline:3px solid #e39f48}input[type=number]{width:91px;padding:4px 6px;border:1px solid #95afa8;border-radius:6px;background:#fffefa}nav,.controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center}nav{margin:8px 0 16px}nav label{padding-right:8px;font-weight:600}section{display:grid;grid-template-columns:minmax(0,1fr) 334px;gap:18px}figure,aside{background:#fffefa;border:1px solid #d0dbd7;border-radius:14px;margin:0;overflow:hidden}figure{display:flex;flex-direction:column}aside{padding:17px 20px}h2{font-size:21px;margin:.2em 0 .6em}hr{border:0;border-top:1px solid #d0dbd7;margin:14px 0}.controls{padding:12px 12px 4px;font-size:15px}.controls label{margin-left:auto;cursor:pointer;padding-right:4px}input[type=checkbox]{accent-color:#087963}canvas{width:100%;display:block;margin:auto}figcaption{text-align:center;font-size:14px;line-height:1.8;padding:8px 8px 12px}#note,footer{font-size:14px;color:#446366}footer{margin:14px 0 0}#stats{display:grid;grid-template-columns:1fr 1fr;text-align:center;color:#496461;font-size:13px}b{display:block;line-height:1.3;font-size:26px;color:#134340;font-variant-numeric:tabular-nums}.bar{background:#e5eae5;border-radius:3px;height:7px;margin:3px 0 10px;overflow:hidden}.bar span{display:block;height:100%;background:#718883}#newbar{background:#058675}#delta{color:#087166;font-weight:bold;margin:8px 0}#status{line-height:1.55;margin:6px 0 0;font-weight:600}#status.bad{color:#ad2e48}#detail{font-size:15px;margin-bottom:0} em{font-weight:bold;font-style:normal}.wrap{display:flex;justify-content:space-between;font-size:15px}#change{font-size:14px;color:#526764}#preset{display:contents}
+@media(max-width:850px){section{grid-template-columns:1fr}main{padding:15px}header{display:block}nav,.controls{font-size:14px}button{padding:5px 8px}.controls label{margin-left:2px}.controls{padding:9px}figcaption{font-size:12px}#change{margin-top:6px}aside{padding:14px 18px}nav{margin-top:0}#preset{display:flex;gap:6px;flex-wrap:wrap}input[type=number]{width:75px}}
+</style>
+<main>
+<header><div><small>糰子大家族　／　64 個入口</small><h1>兩種接線，4,371 款模組</h1></div><div id="change">四鄰 BFS　·　離線研究圖</div></header>
+<p>固定起點和 64 個入口，主幹都是 98 步、1,349 格。移動分岔點，看看糰子模組還需要多少空間。</p>
+<nav><label>圖庫行號 <input id="row" type="number" min="1" max="4371" value="222" step="1"></label><div id="preset">
+<button data-id="222">79 顆範例</button><button data-id="1">只容許 46</button><button data-id="722">只容許 44</button><button data-id="2614">最高密度</button>
+</div></nav>
+<section>
+<figure>
+<div class="controls">
+<button data-mode="new">最佳倍率</button><button data-mode="clash">原接線縮小</button><button data-mode="old">原接線</button>
+<label><input id="zoom" type="checkbox" checked> 放大分岔</label>
+</div>
+<canvas id="map" width="1680" height="1100" aria-label="斜座標下的 64 個入口、路線和模組"></canvas>
+<figcaption><span style="color:#225954">━ 主幹</span>　<span style="color:#cb5b15">━ 調整的支線</span>　<span style="color:#007960">● 末層糰子</span>　<span style="color:#b8284e">⊗ 八種方向都卡住</span>
+<div id="status" aria-live="polite"></div></figcaption>
+</figure>
+<aside>
+<small id="number"></small>
+<h2 id="title"></h2>
+<div id="stats"><div><b id="factor"></b>最小整數倍率</div><div><b id="count"></b>同步顆數</div></div>
+<hr>
+<div class="wrap"><span>原接線</span><em id="oldsize"></em></div><div class="bar"><span style="width:100%"></span></div>
+<div class="wrap"><span>新接線</span><em id="newsize"></em></div><div class="bar"><span id="newbar"></span></div>
+<div id="delta"></div><div id="note"></div><hr>
+<small>為什麼要準備兩種？</small>
+<p id="detail"></p>
+</aside></section>
+<footer>主圖使用斜座標 i = x + y、j = x − y，縱軸向上。每一步兩座標各改變正負一。兩個長條按普通格子外框的面積比較。倍率指每條主幹邊拉長幾倍，模組保留原尺寸。數值只適用於本實驗的固定入口、最快且最省格的路網與單一接點規則。</footer>
+</main>
+<script>
+const lib=@@LIBRARY@@,rows=@@RESULTS@@,paths=@@PATHS@@;
+const $=s=>document.getElementById(s),ctx=$('map').getContext('2d'),dirs=[[1,1],[1,-1],[-1,1],[-1,-1]],gates=[];
+for(let i=-98;i<=98;i+=28)for(let j=-70;j<=70;j+=20)gates.push([i,j]);
+const key=(x,y)=>x*20000+y;
+function moduleAt(id){
+ let [w,b,c,hex]=lib[id-1].split(' '),n=BigInt('0x'+hex),dots=new Set(),q=[[0,0,0]];
+ for(let i=+w-1;i>0;i--)for(let j=+c-1;j> -b;j--)if((i+j)%2===0){if(n&1n)dots.add(key(i,j));n>>=1n}
+ for(let t=0;t<q.length;t++){let [i,j,d]=q[t];for(let [a,b] of dirs)if(dots.delete(key(i+a,j+b)))q.push([i+a,j+b,d+1])}
+ return q.slice(1)
+}
+function move(i,j,m){if(m&1)i=-i;if(m&2)j=-j;return m&4?[j,i]:[i,j]}
+let id=222,mode='new';
+function show(){
+ let [record,D,F,h,u,b,W,H,old,OW,OH,ord,prev,mask]=rows[id-1],fresh=mode==='new',clash=mode==='clash',k=mode==='old'?old:h,v=fresh?u:52,zoom=$('zoom').checked;
+ document.querySelectorAll('[data-mode]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.mode===mode));
+ document.querySelectorAll('[data-id]').forEach(el=>el.setAttribute('aria-pressed',+el.dataset.id===id));
+ $('number').textContent='第 '+record+' 行　·　每份 '+F+' 顆';
+ $('title').textContent='分岔點移到 ('+u+', 0)';
+ $('factor').textContent=h+' 倍';$('count').textContent=(64*F).toLocaleString('en-US');
+ $('oldsize').textContent=OW+' × '+OH;$('newsize').textContent=W+' × '+H;
+ let ratio=W*H/(OW*OH);
+ $('newbar').style.width=100*ratio+'%';$('delta').textContent='這組盤面省下 '+(100-100*ratio).toFixed(2)+'% 面積';
+ $('note').textContent='原接線要放大 '+old+' 倍。新接線放大 '+h+' 倍，第 '+(98*h+D+1)+' 回合達到峰值，佔整張盤面 '+(6400*F/(W*H)).toFixed(3)+'%。';
+ $('detail').textContent=(mask===64||mask===128?'這一款要求 u = '+u+'。':(mask&192)===192?'這一款在 u = 44、46 都能達到最小倍率。':'這一款在兩種接線中需要 u = '+u+'。')+'圖庫第 1 行只能用 46，第 722 行只能用 44。兩種接線合起來，全部 4,371 款都能達到各自的最小倍率。';
+ const mod=moduleAt(id),points=paths[v],grid=new Set(points.map(([a,b])=>key(a,b))),sites=new Set();
+ const sc=zoom?20:7.07,x0=zoom?48:0,y0=zoom?11:0,X=i=>840+(i-x0)*sc,Y=j=>550-(j-y0)*sc;
+ function line(x,y,a,b,c,width){ctx.beginPath();ctx.moveTo(X(x),Y(y));ctx.lineTo(X(a),Y(b));ctx.strokeStyle=c;ctx.lineWidth=width;ctx.stroke()}
+ function dot(i,j,r,c){ctx.fillStyle=c;ctx.beginPath();ctx.arc(X(i),Y(j),r,0,Math.PI*2);ctx.fill()}
+ function text(i,j,s,c='#324942',align='left'){ctx.textAlign=align;ctx.lineWidth=10;ctx.strokeStyle='#fffefa';ctx.strokeText(s,X(i),Y(j));ctx.fillStyle=c;ctx.fillText(s,X(i),Y(j))}
+ ctx.fillStyle='#fffefa';ctx.fillRect(0,0,1680,1100);ctx.lineCap='round';ctx.font='bold 32px system-ui';
+ for(let i=-112;i<=112;i+=14)line(i,-90,i,90,'#e6ebe3',2);
+ for(let j=-90;j<=90;j+=10)line(-125,j,125,j,'#e6ebe3',2);
+ for(let [i,j] of points){
+  sites.add(key(i*k,j*k));
+  for(let s of [-1,1])if(grid.has(key(i+1,j+s))){
+   let hot=Math.abs(i)>=32&&Math.abs(i)<=64&&j>=-10&&j<=30&&Math.abs(i)-Math.abs(j)>=31;
+   line(i,j,i+1,j+s,hot?'#d7641c':'#265957',zoom?7:4);
+   for(let t=1;t<k;t++)sites.add(key(i*k+t,j*k+s*t))
+  }
+ }
+ let bad=0;
+ gates.forEach(([i,j],idx)=>{
+  function fits(m){
+   for(let [x,y] of mod){
+    let [a,b]=move(x,y,m);a+=i*k;b+=j*k;
+    if(sites.has(key(a,b)))return false;
+    for(let [s,t] of dirs)if((a+s!==i*k||b+t!==j*k)&&sites.has(key(a+s,b+t)))return false
+   }
+   return true
+  }
+  let m=+(fresh?ord:prev)[idx],blocked=false;
+  if(clash){m=[0,1,2,3,4,5,6,7].find(fits);if(m===undefined){bad++;blocked=true;m=+prev[idx]}}
+  if(X(i)<-180||X(i)>1860||Y(j)<-180||Y(j)>1280)return;
+  let radius=zoom?Math.max(2.8,Math.min(9,sc/k*.64)):Math.max(1.6,sc/k*.68);
+  for(let [x,y,t] of mod){let [a,b]=move(x,y,m);dot(i+a/k,j+b/k,radius,blocked?t===D?'#b41d47':'#efb1b7':t===D?'#008363':'#acd2be')}
+  dot(i,j,zoom?10:5,'#133c3b');
+  if(blocked){ctx.lineWidth=5;ctx.strokeStyle='#b41d47';ctx.beginPath();ctx.arc(X(i),Y(j),zoom?35:19,0,2*Math.PI);ctx.stroke();let r=zoom?1.2:1.9;for(let s of [-1,1])line(i-r,j-s*r,i+r,j+s*r,'#b41d47',6)}
+ });
+ if(zoom){
+  dot(v,0,13,'#d7641c');text(v+1.6,-1.7,'u = '+v,'#ab4d17');
+  text(30,11,'(42, 10)','#30574e','right');line(30.6,10.5,41.1,10,'#607c72',2);
+  text(57,34.5,'(70, 30)','#30574e','right');line(57.5,34,69.3,30.5,'#607c72',2);
+ }else{dot(0,0,10,'#162d2d');text(0,-6,'S','#143331','center')}
+ $('status').className=clash?'bad':'';
+ $('status').textContent=clash?'縮到 '+k+' 倍時，有 '+bad+' 個入口在八種方向下都會碰到主幹。':'u = '+v+'　·　放大 '+k+' 倍　·　64 個入口全部接通';
+}
+$('row').onchange=()=>{id=Math.max(1,Math.min(4371,Math.round(+$('row').value)||222));$('row').value=id;show()};
+$('zoom').onchange=show;
+document.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>{mode=el.dataset.mode;show()});
+document.querySelectorAll('[data-id]').forEach(el=>el.onclick=()=>{id=+el.dataset.id;$('row').value=id;show()});
+show()
+</script></html>

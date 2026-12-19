@@ -3,7 +3,7 @@
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
 <!-- study-nav -->
-**094 · ford**　[← 093 lantern](../lantern/README.md) · [研究年表](../00-timeline/README.md#s094)
+**094 · ford**　[← 093 lantern](../lantern/README.md) · [研究年表](../00-timeline/README.md#s094) · [095 entropy →](../entropy/README.md)
 
 建議先讀 [092 wharf](../wharf/README.md)、[093 lantern](../lantern/README.md)
 <!-- /study-nav -->

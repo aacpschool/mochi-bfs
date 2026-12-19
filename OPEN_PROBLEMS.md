@@ -2,7 +2,7 @@
 
 [研究首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [參與研究](CONTRIBUTING.md) · [現有討論](https://github.com/aacpschool/mochi-bfs/issues)
 
-截至 2026-12-18，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a，[092](studies/wharf/README.md) 解答 Q1b，[093](studies/lantern/README.md) 解答 Q2a，[094](studies/ford/README.md) 解答 Q1c。下面列出後續問題。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
+截至 2026-12-19，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a，[092](studies/wharf/README.md) 解答 Q1b，[093](studies/lantern/README.md) 解答 Q2a，[094](studies/ford/README.md) 解答 Q1c。[095](studies/entropy/README.md) 至 [097](studies/river/README.md) 從分岔與指定目標研究同步，衍生出 Q5、Q6。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
 
 | 問題 | 適合的方向 | 可以先做的一步 |
 |---|---|---|
@@ -10,6 +10,8 @@
 | Q2b 再放開第 19 回合，能拿 132 顆嗎？ | 前緣 DP、排除證明 | 保留兩個原位，在第 19 回合多加一格。 |
 | Q3 漸近下界能到 20.28% 嗎？ | 構造、同步與拼接 | 找同分卻能提早接回上一層的模組。 |
 | Q4b 全域上界能低於 22.97% 嗎？ | 組合證明、整數驗證 | 找出邊長 6 的高分窗裡，哪些無法向外延伸。 |
+| Q5 同步走到 64 點，等到第 108 步能再省格嗎？ | 平面分區、子集合 DP | 找一張 1,304 格以內的盤面，或排除所有這樣的盤面。 |
+| Q6 同步接上 64 份模組，能只挪擁擠的入口嗎？ | 構造、局部改線 | 用第 222 款維持 5,056 顆，挑戰面積小於 709²。 |
 
 ## Q1d　留住 69 個新位置，能吃到 95 顆嗎？
 
@@ -48,6 +50,28 @@ python3 -B tools/frame.py --free-l18 studies/lantern/early.txt
 在[整數報告](studies/nook/upper-report.txt)裡，邊長 6 有 1,061,946 類高分窗，最高估分來自帶缺角的一類。能否排除無法出現在實盤上的類別？要跨過 22.97%，在目前分母下最後的分子必須嚴格小於 29,401,600,000。只靠收緊最後一層的缺角估計，仍要面對四角齊全的高分窗。
 
 一個可試的方向是從 [056 switches](studies/switches/README.md) 和 [058 tricolor](studies/tricolor/README.md) 的三點衝突出發，找出能加入 [045 routes](studies/routes/README.md) 的必要條件。請證明條件對所有合法盤面都成立，並交付可重跑的整數檢查或完整推導。局部反例本身還不能推出全域改善。
+
+### 能用分岔代價收緊 Q4b 嗎？
+
+[095](studies/entropy/README.md) 給出距離層祖先數的加權下界。單靠這個下界還不能推出更小的峰值比例。可以先找兩組祖先數相同、目標分配不同的例子，用 [096](studies/sectors/README.md) 的平面路徑相交條件排除一組，再研究能否將排除條件加入局部視窗。
+
+## Q5　固定 64 個目標，多等兩步能再省格嗎？
+
+固定 [096 的起點和目標](studies/sectors/README.md)，外框不限。計入起點和所有可走格，讓 64 個目標從起點出發的最短距離**全都等於 108**。是否能少於 [106 步的 1,305 格](studies/sectors/boards/106.txt)？若不指定時間，能否在某個更晚的共同距離再省一格？如果能，最早是哪一步？
+
+可以先檢查 [096 的分區枚舉](studies/sectors/sectors.cpp) 哪些限制依賴於最多繞八步。放寬成十步後，同一欄能回頭的範圍和四個目標換區時的取等條件都要重推。請附盤面、起點、目標座標及四鄰 BFS 距離，或提供對任意路網成立的下界。只比較峰值無法確認是哪 64 顆。
+
+## Q6　只調整局部間距，能縮小第 222 款的外框嗎？
+
+[097 的第 222 款](studies/river/README.md) 在整數等比例放大模型下最少要 709 × 709 格。保留同一款 64 份、八種方向、入口以外不可接觸的規則，改成允許移動入口和重畫接線。要求 64 個入口仍在相同距離，檢查最遠層仍有 5,056 顆。能讓包含空地的矩形面積嚴格小於 502,681 格嗎？
+
+第一個實驗可以從下列指令產生的 `222-new.txt` 出發。先固定四角入口，保留原先八行八列的次序，試著把部分相鄰的斜座標間隔縮短兩格。找到仍能同步的改線後，再將外側入口一起往內移。固定四角只用來測試局部接線，最後比較面積時可以移動四角。
+
+```bash
+python3 -B tools/verify_routes.py --examples --out .work/q6
+```
+
+請附新舊外框、64 個入口的座標與距離、每份模組的方向，以及實際盤面的 BFS 結果。這是測試接線方法的小問題。要改善 Q3 還要給出能延伸到任意大盤面的構造。
 
 ## 有些舊文的問題已有後續
 
