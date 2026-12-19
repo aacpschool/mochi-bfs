@@ -102,3 +102,4 @@ id	date	slug	topic	prior	summary
 101	2026-12-20	rewire	07	frontiers	保住 67 新，途中可少留零、一、兩個舊位置，所需步長分別是 67、62、52。列出最短改法與可核對的距離下界。
 102	2026-12-20	exits	02	assembly,frontiers	兩種框合計 296 種滿分末層，實盤可分區剪貼。每步保分換四顆就能走遍同框清單，換五顆也走不出去。求出任意步長下的換圖距離。
 103	2026-12-20	branching	01	squaretree,nested,entropy,panes	把方形分岔樹的覆蓋係數降到 8/7，給出最佳樹長的有限逼近算法，並求直線上同步抵達的費用曲線。
+104	2026-12-20	passage	01	branching,assembly,width,crossings	共用等待路讓兩側同時得分。從冪次目標反求最少高度，統一高度趨於無限且小於對數階的長廊。

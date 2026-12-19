@@ -3,7 +3,7 @@
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
 <!-- study-nav -->
-**103 · branching**　[← 102 exits](../exits/README.md) · [研究年表](../00-timeline/README.md#s103)
+**103 · branching**　[← 102 exits](../exits/README.md) · [研究年表](../00-timeline/README.md#s103) · [104 passage →](../passage/README.md)
 
 建議先讀 [018 squaretree](../squaretree/README.md)、[028 nested](../nested/README.md)、[095 entropy](../entropy/README.md)、[098 panes](../panes/README.md)
 <!-- /study-nav -->

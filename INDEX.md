@@ -2,7 +2,7 @@
 
 [首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [待解問題](OPEN_PROBLEMS.md) · [重現方式](REPRODUCE.md) · [離線互動圖集](index.html)
 
-共 101 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
+共 102 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
 
 ## 01 極限、長寬與指定回合
 
@@ -23,6 +23,7 @@
 | [031](studies/00-timeline/README.md#s031) | [等到面積的一半那麼多步，還能同時吃到多少顆？](studies/late/README.md) | [late](studies/late/) | [互動圖](studies/late/explore.html) |
 | [032](studies/00-timeline/README.md#s032) | [可以指定最長的每一條路嗎？](studies/branches/README.md) | [branches](studies/branches/) | [互動圖](studies/branches/explore.html) |
 | [103](studies/00-timeline/README.md#s103) | [同時抵達一批目標，分岔要花多少路？](studies/branching/README.md) | [branching](studies/branching/) | [4 張互動圖](index.html#branching) |
+| [104](studies/00-timeline/README.md#s104) | [兩個出口共用一條路，極窄長廊還能吃多少？](studies/passage/README.md) | [passage](studies/passage/) | [3 張互動圖](index.html#passage) |
 
 ## 02 構造與下界
 

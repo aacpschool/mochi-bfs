@@ -28,6 +28,7 @@ python3 tools/check.py
 | [101 滿分盤的跨群距離](studies/rewire/README.md) · [推導](studies/rewire/proofs.md) | `python3 -B studies/rewire/marsh/verify.py` | 重組 109,966 種候選，核對 4,908 對實例。`--full` 重算分群，排除證明見[推導 E](studies/rewire/proofs.md#marsh)。 |
 | [102 四出口的分區表](studies/exits/README.md) · [推導](studies/exits/proofs.md) | `python3 -B studies/exits/quilt/verify.py` | 重建 416 組和 42 行分區表。`--scan` 另做兩次完整排除，預留 12 GiB。另見[提前兩步](studies/exits/proofs.md#earlier)、[五顆交換的排除證明](studies/exits/proofs.md#closure)和[換圖距離公式](studies/exits/proofs.md#distance)。 |
 | [103 分岔的路長](studies/branching/README.md) · [推導](studies/branching/proofs.md) | `python3 -B studies/branching/axis/verify.py` | 核對一維接線。方塊交疊、樹長與整數驗證另見推導 A 至 D。 |
+| [104 兩個出口共用等待路](studies/passage/README.md) · [推導](studies/passage/proofs.md) | `python3 -B studies/passage/twins/verify.py` | 重畫雙出口，核對構造的保留比例。 |
 
 ## 095 至 097　分岔、64 點與最小外框
 

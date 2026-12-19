@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>長廊裡能放多少糰子？｜糰子大家族 104</title>
+<style>
+:root{--ink:#153d34;--muted:#476c62;--rule:#c6d8cd;--lo:#006c5b;--hi:#a83b19;--paper:#f7f6ef}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1120px;padding:clamp(12px,4vw,48px)}
+header,nav,.quick,.bar,.choices{display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap}
+header,.bar{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding-bottom:14px;font-weight:660;font-size:.9rem}
+a{color:var(--lo);text-underline-offset:4px}
+h1{font-size:clamp(1.8rem,4.5vw,3.1rem);line-height:1.2;letter-spacing:-.035em;margin:26px 0 10px}
+p{margin:0 0 18px;color:var(--muted)}
+section,aside{background:#fffefa;padding:clamp(12px,2.6vw,26px);border:1px solid var(--rule);border-radius:16px;margin-bottom:16px}
+label{font-size:1.12rem;font-weight:670}
+label output{font-size:1.6rem;color:var(--lo)}
+button{font:inherit;font-size:.93rem;font-weight:620;min-height:40px;background:white;color:var(--ink);border:1px solid #aabfb5;cursor:pointer;border-radius:9px;padding:5px 12px}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+input{margin:10px 0;width:100%;height:24px;accent-color:var(--lo);cursor:pointer}
+.choices,.quick{gap:6px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0 4px}
+.stats div{border-top:1px solid var(--rule);padding-top:12px;font-weight:620}
+.stats strong{display:block;font-size:clamp(1.13rem,4.3vw,2.25rem);line-height:1.18;margin-top:3px}
+.lo{color:var(--lo)}.hi{color:var(--hi)}
+svg{width:100%;display:block;cursor:crosshair;touch-action:pan-y}
+svg text{fill:var(--muted);font:13px system-ui,sans-serif}
+#note{color:var(--ink);font-weight:630;margin:12px 0}
+.small{font-size:.9rem;margin-bottom:0}
+h2{margin:0 0 6px;font-size:1.13rem}
+aside{border-left:5px solid var(--lo)}
+aside p{margin:0}
+@media(max-width:430px){.stats{gap:8px}.stats div{font-size:.85rem}button{padding:5px 9px}nav{gap:8px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>糰子大家族　104</span><nav><a href="../../../index.html">互動圖集</a><a href="../proofs.md#horizon">讀證明</a><a href="report.txt">數值表</a></nav></header>
+<h1>長廊裡能放多少糰子？</h1>
+<p>把寬度 W 放到很大，高度約為 c ln W。試著加高長廊，看看同一回合能吃到的糰子占全盤多少，或能保留正方形極限的幾成。</p>
+<section>
+<div class="bar">
+<label for="height">高度係數　c = <output id="c" for="height"></output></label>
+<div class="choices" role="group" aria-label="縱軸">
+<button id="absolute" aria-pressed="true">全盤密度</button><button id="relative" aria-pressed="false">保留比例</button>
+</div></div>
+<input type="range" min="0" max="122" id="height" step="1" aria-label="高度係數 c">
+<div class="quick" role="group" aria-label="常用高度"></div>
+<div class="stats" aria-live="polite">
+<div class="lo">折返構造下限<strong id="low"></strong></div>
+<div class="hi">任意起點上限<strong id="high"></strong></div>
+</div>
+<svg id="plot" role="img" aria-labelledby="description"></svg>
+<p id="description" class="small"></p>
+<p id="note"></p>
+<p class="small">橫軸採對數刻度，點圖或移動滑桿可選 123 個已驗證的 c 值。連線僅供辨識趨勢。上下限分別向下、向上取到小數第六位，適用於漸近最佳值。</p>
+</section>
+<aside>
+<h2>若只給主幹最省的格數</h2>
+<p id="fixed"></p>
+</aside>
+<p class="small"><a href="../../branching/turn/turn.html">走一次折返接線</a>　·　<a href="../../branching/proofs.md#axis">等待能換多少橫移？</a>　·　<a href="../../width/README.md">更窄的長廊也有正下界</a></p>
+</main>
+<script type="text/plain" id="data">
+0.5 0.000000 1.189105 0.000000 0.272834
+0.6 0.000000 2.703883 0.000000 0.619545
+0.7 0.000000 4.898095 0.000000 1.120093
+0.8 0.000000 7.666636 0.000000 1.748848
+0.9 0.000000 10.864092 0.000000 2.471139
+1 0.000000 14.346043 0.000000 3.253012
+1.1 0.000000 17.988721 0.000000 4.065798
+1.2 0.000000 21.694711 0.000000 4.887329
+1.3 0.000000 25.391657 0.000000 5.701500
+1.4 0.000000 29.028247 0.000000 6.497210
+1.5 3.820330 32.569698 0.778320 7.267224
+1.6 9.831559 35.993694 2.002995 8.007164
+1.7 15.135585 39.287047 3.083590 8.714703
+1.8 19.850275 42.443116 4.044120 9.387894
+1.9 24.068682 45.420223 4.903541 10.004550
+2 27.865247 48.141164 5.677020 10.562325
+2.1 31.300236 50.631972 6.376834 11.068736
+2.2 34.422952 52.918690 7.013029 11.530112
+2.3 37.274128 55.023710 7.593902 11.955482
+2.4 39.887706 56.979336 8.126370 12.356292
+2.5 42.292198 58.830753 8.616239 12.734660
+2.6 44.511729 60.586661 9.068427 13.092244
+2.7 46.566850 62.253576 9.487119 13.430572
+2.8 48.475177 63.837541 9.875905 13.751045
+2.9 50.251895 65.344149 10.237878 14.054951
+3 51.910165 66.778564 10.575719 14.343468
+3.1 53.461450 68.145551 10.891765 14.617675
+3.2 54.915779 69.449505 11.188057 14.878561
+3.241 55.486114 69.966858 11.304252 14.981887
+3.3 56.281968 70.694479 11.466392 15.127033
+3.4 57.567792 71.884212 11.728355 15.363921
+3.5 58.780141 73.022154 11.975348 15.589987
+3.6 59.925137 74.111491 12.208619 15.805933
+3.7 61.008242 75.155167 12.429281 16.012401
+3.8 62.034341 76.155904 12.638330 16.209986
+3.9 63.007819 77.116222 12.836658 16.399233
+4 63.932623 78.038454 13.025069 16.580645
+4.1 64.812316 78.924765 13.204290 16.754689
+4.2 65.650118 79.766100 13.374976 16.921795
+4.3 66.448952 80.547533 13.537724 17.082360
+4.4 67.211476 81.274903 13.693074 17.236755
+4.5 67.940110 81.953605 13.841519 17.385322
+4.6 68.637064 82.588327 13.983510 17.528379
+4.7 69.304360 83.183166 14.119460 17.666223
+4.8 69.943853 83.741720 14.249744 17.799128
+4.9 70.557244 84.267164 14.374711 17.927352
+5 71.146099 84.762309 14.494679 18.051135
+5.1 71.711861 85.229658 14.609943 18.170699
+5.2 72.255864 85.671442 14.720773 18.286256
+5.3 72.779338 86.089661 14.827421 18.397999
+5.4 73.283425 86.486112 14.930119 18.506114
+5.5 73.769181 86.862414 15.029083 18.610772
+5.6 74.237588 87.220028 15.124512 18.712134
+5.7 74.689560 87.560280 15.216593 18.810353
+5.8 75.125947 87.884373 15.305498 18.905570
+5.9 75.547541 88.193402 15.391390 18.997920
+6 75.955082 88.488366 15.474419 19.087530
+6.1 76.349261 88.770179 15.554726 19.174519
+6.2 76.730725 89.039676 15.632442 19.258999
+6.3 77.100078 89.297626 15.707690 19.341076
+6.4 77.457889 89.544734 15.780588 19.420851
+6.5 77.804691 89.781650 15.851242 19.498418
+6.6 78.140984 90.008973 15.919755 19.573868
+6.7 78.467238 90.227259 15.986223 19.647284
+6.8 78.783896 90.437018 16.050737 19.718749
+6.9 79.091376 90.638727 16.113380 19.788337
+7 79.390070 90.832826 16.174233 19.856122
+7.1 79.680351 91.019724 16.233373 19.922173
+7.2 79.962568 91.199803 16.290869 19.986554
+7.2212 80.021394 91.237137 16.302854 19.999994
+7.3 80.237054 91.373417 16.346790 20.049328
+7.4 80.504121 91.540898 16.401200 20.110554
+7.5 80.764066 91.702555 16.454159 20.170288
+7.6 81.017170 91.858677 16.505724 20.228585
+7.7 81.263700 92.009535 16.555950 20.285142
+7.8 81.503909 92.155381 16.604888 20.339675
+7.86 81.645101 92.240583 16.633653 20.371466
+7.9 81.738037 92.296454 16.652587 20.392286
+8 81.966311 92.432976 16.699094 20.443070
+8.1 82.188950 92.565157 16.744452 20.492115
+8.2 82.406158 92.693194 16.788704 20.539506
+8.3 82.618132 92.817274 16.831890 20.585319
+8.4 82.825059 92.937569 16.874048 20.629629
+8.5 83.027117 93.054246 16.915213 20.672505
+8.6 83.224476 93.167460 16.955421 20.714011
+8.7 83.417298 93.277358 16.994705 20.754211
+8.8 83.605738 93.384078 17.033096 20.793160
+8.9 83.789943 93.487752 17.070625 20.830914
+9 83.970055 93.588504 17.107319 20.867524
+9.1 84.146208 93.686452 17.143207 20.903039
+9.2 84.318532 93.781708 17.178315 20.937505
+9.3 84.487150 93.874376 17.212667 20.970965
+9.4 84.652180 93.964559 17.246289 21.003462
+9.5 84.813736 94.052350 17.279203 21.035033
+9.6 84.971926 94.137842 17.311431 21.065715
+9.7 85.126855 94.221119 17.342995 21.095545
+9.8 85.278622 94.302265 17.373915 21.124556
+9.9 85.427322 94.381356 17.404210 21.152778
+10 85.573049 94.458468 17.433899 21.180243
+10.1 85.715890 94.533672 17.463000 21.206978
+10.2 85.855930 94.607035 17.491531 21.233012
+10.3 85.993252 94.678621 17.519507 21.258370
+10.4 86.127932 94.748493 17.546946 21.283077
+10.5 86.260047 94.816709 17.573862 21.307156
+10.6 86.389669 94.883325 17.600270 21.330630
+10.7 86.516868 94.948395 17.626184 21.353521
+10.8 86.641712 95.011970 17.651619 21.375848
+10.9 86.764265 95.074100 17.676587 21.397632
+11 86.884590 95.134831 17.701101 21.418892
+11.1 87.002747 95.194209 17.725173 21.439644
+11.2 87.118794 95.252277 17.748815 21.459906
+11.3 87.232787 95.309077 17.772039 21.479694
+11.4 87.344780 95.364648 17.794856 21.499025
+11.5 87.454825 95.419027 17.817275 21.517913
+11.6 87.562973 95.472253 17.839309 21.536372
+11.7 87.669273 95.524360 17.860965 21.554416
+11.8 87.773770 95.575381 17.882254 21.572058
+11.9 87.876512 95.625350 17.903186 21.589312
+12 87.977541 95.674297 17.923769 21.606188
+15 90.382033 96.783815 18.413639 21.981972
+20 92.786524 97.785397 18.903509 22.308699
+50 97.114609 99.292151 19.785275 22.771241
+100 98.557304 99.691335 20.079197 22.885482
+</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const rows=$("data").textContent.trim().split("\n").map(line=>line.split(" "));
+const range=$("height"), plot=$("plot");
+const choose=c=>{range.value=rows.findIndex(row=>row[0]===String(c));paint()};
+let relative=false;
+for(const c of [1,2,3,7.2212,7.86,10,100]){
+  const btn=document.createElement("button");btn.textContent=c;btn.onclick=()=>choose(c);
+  document.querySelector(".quick").appendChild(btn);
+}
+function paint(){
+  const [key,lo,hi,low,high]=rows[+range.value],c=+key,base=relative?1:3;
+  $("c").textContent=key;
+  range.setAttribute("aria-valuetext",key);
+  for(const btn of document.querySelectorAll(".quick button"))btn.setAttribute("aria-pressed",btn.textContent===key);
+  $("relative").setAttribute("aria-pressed",relative);$("absolute").setAttribute("aria-pressed",!relative);
+  $("low").textContent=(relative?lo:low)+"%";$("high").textContent=(relative?hi:high)+"%";
+  $("description").textContent=relative?"綠線與紅線夾住最佳保留比例。100% 表示跟正方形一樣密。":"綠線與紅線夾住最佳密度。虛線標出全盤的五分之一。";
+  $("note").textContent=c<=7.2212?"即使任選起點，也無法在同一回合吃到全盤的五分之一。":
+    c<=7.86?"長廊的上限仍比已知的正方形構造低。":
+    +low>=20?"從角落出發的折返構造已經能超過五分之一。":"這兩個估計還無法判定能否達到五分之一。";
+  if(!+lo)$("note").textContent+=" 這裡的零只表示折返公式失效。第 010 篇另有正下界。";
+  const cap="若倒數至少 ⌈(ln W)⁴⌉ 的路格至多占 (½ + o(1)) W log₂ W 格，";
+  $("fixed").textContent=c*Math.LN2>=2?cap+`最佳保留比例恰為 1 − 1/(c ln 2)，此處約為 ${(100*(1-1/(c*Math.LN2))).toFixed(4)}%。要比綠線更好就得多花路格。`:
+    c*Math.LN2>1?cap+"且幾乎每個寬 ⌈√(ln W)⌉ 的直條都含有目標，最佳保留比例就是 1 − 1/(c ln 2)。":"這個高度不足以容納 103E 的完整折返構造。";
+  const w=plot.clientWidth||800,h=w<520?255:310,left=46,right=w-18,top=24,bottom=h-38;
+  const max=relative?100:25,x=t=>left+(right-left)*Math.log(2*t)/Math.log(200),y=t=>bottom-(bottom-top)*t/max;
+  const ticks=w<520?[.5,1,3,10,30,100]:[.5,1,2,3,5,10,20,50,100];
+  let svg="";
+  for(const t of ticks){
+    svg+=`<path stroke="#e2e9e2" d="M${x(t)} ${top}V${bottom}"/><text x="${x(t)}" y="${bottom+21}" text-anchor="middle">${t}</text>`;
+  }
+  for(let t=0;t<=max;t+=max/5){
+    svg+=`<path stroke="#d7e4db" d="M${left} ${y(t)}H${right}"/><text x="${left-7}" y="${y(t)+4}" text-anchor="end">${t}%</text>`;
+  }
+  const coords=i=>rows.map(r=>`${x(r[0])},${y(r[i])}`), lower=coords(base),upper=coords(base+1);
+  svg+=`<polygon points="${lower.join(" ")} ${[...upper].reverse().join(" ")}" fill="#f7dd92" opacity=".55"/>`;
+  if(!relative)svg+=`<path d="M${left} ${y(20)}H${right}" stroke="#7d610a" stroke-dasharray="6 5"/>`;
+  svg+=`<path d="M${x(c)} ${top-3}V${bottom}" stroke="#24493f" stroke-dasharray="3 3"/>`;
+  for(const [points,i,color] of [[lower,base,"var(--lo)"],[upper,base+1,"var(--hi)"]]){
+    svg+=`<polyline points="${points.join(" ")}" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${x(c)}" cy="${y(rows[+range.value][i])}" r="5" fill="${color}" stroke="white" stroke-width="1.5"/>`;
+  }
+  plot.setAttribute("viewBox",`0 0 ${w} ${h}`);
+  plot.innerHTML=svg;
+  plot.onclick=e=>{
+    const px=e.clientX-plot.getBoundingClientRect().left;
+    const distance=r=>Math.abs(x(r[0])-px);
+    choose(rows.reduce((a,b)=>distance(a)<distance(b)?a:b)[0]);
+  };
+}
+$("absolute").onclick=()=>{relative=false;paint()};
+$("relative").onclick=()=>{relative=true;paint()};
+range.oninput=paint;
+window.addEventListener("resize",paint);
+choose(7.2212);
+</script>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>分開前一起等｜糰子大家族 104</title>
+<style>
+:root{--green:#006756;--ink:#143e36;--muted:#48685e;--rule:#c9dacf;--paper:#f7f6ef;--coral:#d6552c;--gold:#ffca51}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1130px;margin:auto;padding:clamp(12px,4vw,46px)}
+header,nav,.controls,.row,.legend,.player{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center}
+header,.row{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);padding-bottom:12px;font-size:.91rem;font-weight:640}
+a{color:var(--green);text-underline-offset:4px}
+h1{font-size:clamp(2rem,4vw,3rem);line-height:1.15;letter-spacing:-.04em;margin:26px 0 12px}
+h2{font-size:1.15rem;line-height:1.48;margin:0}
+p{margin:0 0 16px;color:var(--muted)}
+article{padding:clamp(11px,2.3vw,24px);background:#fffefa;border:1px solid var(--rule);border-radius:17px;margin-bottom:20px}
+label{font-weight:650}
+.controls label{flex:1 1 224px}
+output{color:var(--green);float:right;font-weight:730}
+input{display:block;width:100%;accent-color:var(--green);margin:7px 0;height:20px;cursor:pointer}
+button{font:inherit;font-size:.92rem;font-weight:620;min-height:40px;cursor:pointer;color:var(--ink);background:#fff;border:1px solid #adc6ba;border-radius:9px;padding:6px 12px}
+button:hover{background:#eaf1ec}
+#play{background:var(--green);border-color:var(--green);color:white;min-width:92px}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(4,1fr);margin:16px 0 8px}
+.stats div{border-top:1px solid var(--rule);padding:9px 0 5px;color:var(--muted);font-size:.9rem}
+.stats strong{color:var(--ink);font-size:clamp(1.25rem,2.9vw,1.8rem);display:block;line-height:1.3}
+canvas{display:block;width:100%;border-radius:8px;cursor:crosshair;touch-action:pan-y}
+#readout,.small{font-size:.9rem;color:var(--muted)}
+#readout{margin-top:8px;min-height:1.6em}
+.player{margin:14px 0;gap:8px}
+.player label{flex:1 1 218px}
+.legend{font-size:.87rem;margin-top:11px;gap:6px 16px}
+.legend span:before{content:"";border-radius:3px;width:13px;height:13px;display:inline-block;background:var(--k);vertical-align:-2px;margin-right:6px;border:1px solid #153d3429}
+#formula{background:#eff4ea;padding:14px 16px;color:var(--ink);border-radius:11px;margin:0}
+#status{font-size:.95rem;font-weight:660;color:var(--green)}
+@media(max-width:550px){.stats{grid-template-columns:1fr 1fr}.player label{order:-1;flex-basis:100%}.controls{gap:4px}nav{gap:10px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>糰子大家族　104</span><nav><a href="../../../index.html">互動圖集</a><a href="../proofs.md#twins">讀證明</a><a href="bounds.txt">密度表</a></nav></header>
+<h1>分開前一起等</h1>
+<p>從頂排的黃點出發，走過中央的斜線，再從底部分到兩邊。試著調整右方還剩的欄數，看看左右兩個出口如何同時抵達。</p>
+<article>
+<div class="controls">
+<label>可用高度 h <output id="h" for="height"></output><input type="range" min="15" max="39" step="6" value="15" id="height"></label>
+<label>右方剩餘欄數 r <output id="r" for="tail"></output><input type="range" min="56" max="198" step="2" value="68" id="tail"></label>
+<button id="reset">回到範例</button>
+</div>
+<div class="stats">
+<div>縫的跨度 G<strong id="gap"></strong></div>
+<div>每側多繞<strong id="extra"></strong></div>
+<div>左出口距離<strong id="left"></strong></div>
+<div>右出口距離<strong id="right"></strong></div>
+</div>
+<div class="row"><h2 id="phase"></h2><span id="status"></span></div>
+<div class="player">
+<button id="play">從頭走</button><button id="split">到分岔處</button><button id="end">走到出口</button>
+<label>走了幾步 <output id="distance" for="step"></output><input id="step" type="range" min="0" step="1"></label>
+</div>
+<canvas id="board" role="img" aria-label="以四鄰最短路顯示每一步抵達的位置"></canvas>
+<div class="legend">
+<span style="--k:#ffca51">起點與出口</span><span style="--k:#78d8bc">共用路線</span><span style="--k:#fcad79">兩邊回程</span><span style="--k:#f8fcf6">這一步</span><span style="--k:#48635e">還沒到</span>
+</div>
+<div id="readout">點選格子查看欄、排與最短距離。左上角為 (0, 0)。</div>
+<p id="formula"></p>
+</article>
+<h2>為何有時會突然少繞幾步？</h2>
+<p>中央斜線每次增加六欄。寬度還不夠多加一組時，就把剩下的偶數步分配到兩側的小彎。只要中央多放一組，兩側又可以拉直。</p>
+<p class="small">圖中保留經過頂排的主幹。所有顏色和距離均由四鄰 BFS 現算。 <a href="pair.py">看 Python 實作</a> · <a href="../../branching/turn/turn.html">看下半段折返樹</a></p>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), board=$("board"), pen=board.getContext("2d");
+let H,G,R,E,U,D,branch,cost,grid,distances,timer;
+function build(){
+  stop();
+  H=+$("height").value;
+  const d=H-12, stride=4*d+12;
+  $("tail").min=7*d+35;
+  $("tail").max=7*d+35+6*stride-2;
+  R=+$("tail").value;
+  U=6*Math.floor((R-3*d-23)/stride);
+  E=(R-3*d-23-U/6*stride)/2;
+  G=U+40;
+  $("h").textContent=H+" 排"; $("r").textContent=R+" 欄";
+  $("gap").textContent=G+" 欄"; $("extra").textContent=2*E+" 步";
+  grid=Array.from({length:H},()=>Array(G+1).fill(0));
+  function line(...pts){
+    let [x,y]=pts[0]; grid[y][x]=1;
+    for(const [u,v] of pts.slice(1)){
+      while(x!==u||y!==v){x+=Math.sign(u-x);y+=Math.sign(v-y);grid[y][x]=1}
+    }
+  }
+  const core=(...pts)=>line(...pts.map(([x,y])=>[x+20,y+2]));
+  line([0,0],[G,0]);line([20,0],[20,2]);
+  for(let y=0;y<d;y++)for(let x=0;x<U;x++)if((x+y)%3!==2)grid[y+4][x+22]=1;
+  for(let s=0;s<U+d-3;s+=3){
+    if(s%6===0){
+      if(s<U){const x=s+3;core([x,2],[x,0],[x+3,0],[x+3,2])}
+      else{const y=s-U+3;core([U+1,y],[U+3,y],[U+3,y+3],[U+1,y+3])}
+    }else if(s<d){const y=s+3;core([2,y],[0,y],[0,y+3],[2,y+3])}
+    else{const x=s-d+3;core([x,d+1],[x,d+3],[x+3,d+3],[x+3,d+1])}
+  }
+  core([0,0],[0,3],[2,3]);core([U+1,d],[U+3,d],[U+3,d+5]);
+  line([U+23,d+7],[U+23,d+9],[G/2,d+9],[G/2,H-1]);
+  line([4,H-1],[G-4,H-1]);
+  for(const reflect of [x=>x,x=>G-x]){
+    const rail=(...pts)=>line(...pts.map(([x,y])=>[reflect(x),y]));
+    rail([0,2],[4,2]);
+    let y=2;
+    for(let e=E;e>0;e-=10){
+      const a=4+Math.min(10,e);
+      rail([4,y],[a,y],[a,y+2],[4,y+2],[4,y+4]);y+=4;
+    }
+    rail([4,y],[4,H-1]);
+  }
+  distances=grid.map(row=>row.map(()=>-1));
+  const queue=[[20,0]];
+  distances[0][20]=0;
+  let edges=0;
+  for(const [x,y] of queue){
+    for(const [u,v] of [[x-1,y],[x+1,y],[x,y-1],[x,y+1]]){
+      if(!grid[v]?.[u])continue;
+      edges++;
+      if(distances[v][u]<0){distances[v][u]=distances[y][x]+1;queue.push([u,v])}
+    }
+  }
+  branch=distances[H-1][G/2];cost=R+G-20;
+  const a=distances[2][0],b=distances[2][G];
+  $("left").textContent=a+" 步";$("right").textContent=b+" 步";
+  if(a!==b||a!==cost||edges!==2*(queue.length-1)||queue.length!==grid.flat().filter(Boolean).length)throw Error("接線不合");
+  $("status").textContent="BFS 已確認兩側等長";
+  $("formula").textContent=`從第 20 欄分出去，這一段要走 ${R} + ${G} − 20 = ${cost} 步。中央核心寬 ${U}、高 ${d}，兩邊各多走 ${2*E} 步。`;
+  $("step").max=cost;$("step").value=cost;
+  board.width=(G+1)*32;board.height=H*32;
+  $("readout").textContent="點選格子查看欄、排與最短距離。左上角為 (0, 0)。";
+  paint();
+}
+function paint(){
+  D=+$("step").value;
+  $("phase").textContent=D===cost?"兩側同時抵達":D===branch?"走到底部的分岔":D<branch?"共用一條路":"向兩個出口前進";
+  $("distance").textContent=D+" / "+cost;
+  if(!timer)$("play").textContent=D===cost?"從頭走":D?"繼續走":"開始走";
+  pen.fillStyle="#183934";pen.fillRect(0,0,board.width,board.height);
+  for(let y=0;y<H;y++)for(let x=0;x<=G;x++){
+    if(!grid[y][x])continue;
+    const d=distances[y][x],now=d===D,port=(y===2&&(x===0||x===G))||(y===0&&x===20);
+    pen.fillStyle=now?"#f8fcf6":d>D?"#48635e":d<=branch?"#78d8bc":"#fcad79";
+    pen.fillRect(x*32+1,y*32+1,30,30);
+    if(port||now){
+      pen.beginPath();pen.arc(x*32+16,y*32+16,port?12:7,0,2*Math.PI);
+      pen.fillStyle=port?"#ffca51":"#d6552c";pen.fill();
+      if(port){pen.strokeStyle="#604712";pen.lineWidth=2;pen.stroke()}
+    }
+  }
+}
+function stop(){
+  clearInterval(timer);timer=null;
+}
+function go(d){stop();$("step").value=d;paint()}
+$("height").oninput=$("tail").oninput=build;
+$("reset").onclick=()=>{$("height").value=15;build();$("tail").value=68;build()};
+$("step").oninput=()=>go(+$("step").value);
+$("split").onclick=()=>go(branch);$("end").onclick=()=>go(cost);
+$("play").onclick=()=>{
+  if(timer){stop();paint();return}
+  if(D===cost)go(0);
+  $("play").textContent="暫停";
+  timer=setInterval(()=>{
+    $("step").value=D+1;if(D+1>=cost)stop();paint();
+  },Math.max(12,Math.min(80,6000/cost)));
+};
+board.onclick=e=>{
+  const r=board.getBoundingClientRect();
+  const x=Math.min(G,Math.floor((e.clientX-r.left)/r.width*(G+1))),y=Math.min(H-1,Math.floor((e.clientY-r.top)/r.height*H));
+  const t=distances[y][x];
+  $("readout").textContent=`第 ${x} 欄、第 ${y} 排　`+(t<0?"這裡是牆。":`最短距離 ${t} 步。`);
+  if(t>=0)go(t);
+};
+build();
+</script>
+</body>
+</html>
