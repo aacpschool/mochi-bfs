@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 103｜從葉子接回樹根</title>
+<style>
+:root{--paper:#f6f6ee;--ink:#172f3a;--line:#d2ddd8;--sub:#4f6470;--blue:#1746a1;--orange:#ac4118;--teal:#006459;--light:#e4f2e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:26px clamp(12px,4vw,42px) 54px}
+header,nav,.choose,.bar,.legend,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+header,.line{justify-content:space-between}
+header,small,p.note,.legend{font-size:.91rem;color:var(--sub)}
+header{font-weight:650}header strong,output,a{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.8rem,4vw,2.55rem);line-height:1.2;margin:25px 0 10px;letter-spacing:.015em}
+h2{font-size:1.16rem;margin:0 0 6px}p{margin:.5em 0 1em}p:last-child{margin-bottom:0}
+article{background:white;border-radius:16px;border:1px solid var(--line);padding:clamp(12px,2.25vw,24px);margin:18px 0}
+button{font:inherit;font-size:.96rem;background:white;color:var(--ink);font-weight:650;cursor:pointer;border:1px solid #adc3c3;border-radius:9px;padding:6px 13px}
+button[aria-pressed=true],button:hover{background:var(--teal);border-color:var(--teal);color:white}
+
+nav{gap:9px}
+.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tools .choose{display:grid;grid-template-columns:7em 1fr;gap:6px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.opts button{padding:4px 0}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,44px);margin-top:24px}
+svg{width:100%;display:block;overflow:visible}
+.legend{font-size:.89rem;justify-content:center;gap:5px 10px;margin:8px 0;color:var(--sub)}
+.legend i{background:var(--mark);width:13px;height:13px;border-radius:4px;display:inline-block;vertical-align:-1px;border:1px solid #0002}
+.legend span{white-space:nowrap}
+.dot{cursor:pointer;outline:none}
+.dot .ring{fill:#fff;stroke:#52756d;stroke-width:1.5}
+.dot.on .ring{fill:var(--teal);stroke:#fff;stroke-width:2}
+.dot:hover .ring,.dot:focus-visible .ring{stroke:var(--blue);stroke-width:3}
+#board{aspect-ratio:1;touch-action:manipulation}
+.bar{gap:6px;justify-content:center}
+.bar button{padding:6px 10px}
+#count{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+#count div{display:grid;justify-items:center;padding:4px 0;border-radius:10px;background:#eff3f0;color:var(--sub);font-size:.92rem}
+#count b{color:var(--ink);font-size:1.48rem;line-height:1.45}
+#score{padding:14px 16px;background:#e6f4ee;color:#07594e;border-radius:12px;margin:15px 0}
+#score b{font-size:1.35rem}
+#score p{margin:5px 0}
+#score small{color:#17574d}
+#path{display:grid;gap:6px;text-align:center;margin:14px 0}
+#path button{padding:5px 1px;font-size:.88rem}
+#path button b{font-size:1.15rem;display:block}
+#frames{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:15px}
+#frames div{display:grid;gap:9px;justify-items:center;flex:1 1 0;min-width:0}
+#frames small{font-size:.91rem}
+#frames b{color:var(--teal);font-size:1.15rem;letter-spacing:.01em}
+footer{color:var(--sub);font-size:.9rem}
+@media(max-width:800px){
+ .tools .choose{grid-template-columns:1fr}
+ .tools{gap:16px}
+ .split{grid-template-columns:.92fr 1.08fr;gap:20px}
+ #score{padding:10px 13px}
+ .bar button{font-size:.9rem;padding:5px 7px}
+}
+@media(max-width:650px){
+ main{padding:16px 12px 32px}
+ .split{grid-template-columns:1fr;gap:16px;margin-top:15px}
+ .tools{gap:12px}
+ button{font-size:.9rem}#count b{font-size:1.32rem}
+ #frames{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+ #frames svg{width:84%}
+ nav{gap:6px}
+}
+</style>
+<main>
+<header><strong>糰子大家族　·　103</strong><nav><a href="../proofs.md#fir">證明</a><a href="report.txt">枚舉紀錄</a><a href="../../../index.html">互動圖集</a></nav></header>
+<h1>從葉子接回樹根</h1>
+<p>點圓點放一片正方形的葉子。往上走一步，方框就長大一格。兩片葉子只要能塞進同一個父框，之後就能共用一條路。</p>
+<article>
+<div class="tools">
+<div class="choose"><b id="ml">葉子邊長 m</b><div class="opts" id="mesh" role="group" aria-labelledby="ml"></div></div>
+<div class="choose"><b id="dl">接幾步到根 d</b><div class="opts" id="depth" role="group" aria-labelledby="dl"></div></div>
+</div>
+<div class="split">
+<div>
+<svg id="board" viewBox="0 0 400 400" aria-label="正方形葉子的中心位置，點擊或按空白鍵可切換"></svg>
+<div class="legend"><span><i style="--mark:#93ccb8"></i> 一片葉子</span><span><i style="--mark:#488d82"></i> 重疊</span><span><i style="--mark:#ac4118"></i> 目前這層的框</span></div>
+<div class="bar"><button id="sample">本組最低比值</button><button id="fill">全選</button><button id="one">只留一片</button></div>
+</div>
+<div>
+<div id="count" aria-live="polite"><div>葉子<b id="leaves"></b></div><div>覆蓋格數<b id="area"></b></div><div>最少步數<b id="steps"></b></div></div>
+<div id="score"><div>路長 ÷ 面積　<b id="ratio"></b></div><p id="gap"></p><small id="calculation"></small></div>
+<h2>怎樣共用路？</h2>
+<p>從葉子往根走。下排數字是每一層需要的方框數，點選後會在圖上畫出來。</p>
+<div id="path"></div>
+<p id="explain"></p>
+</div>
+</div>
+</article>
+<article>
+<h2>四份四份地接，換算成每份要走多遠？</h2>
+<p>在每份圖外面接一層，四份共用一個新根。下面列的是<strong>分攤到每份原圖的額外步數</strong>。圖中只畫覆蓋範圍。</p>
+<div id="frames"></div>
+<p id="sum"></p>
+</article>
+<footer>公式把葉子邊長當作 1，所以每一步的路長是 1/m，每小格面積是 1/m²。這是最短路的幾何模型，實際棋盤還須避開牆和捷徑。<a href="../proofs.md#fir">閱讀一般尺寸的證明</a></footer>
+</main>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id), bits=n=>{let i=0;for(;n;n&=n-1)i++;return i};
+const gcd=(a,b)=>b?gcd(b,a%b):a, frac=(a,b)=>{const g=gcd(a,b);return g===b?String(a/b):`${a/g}/${b/g}`};
+const example=[[1,1,1,1],[0x1b,0xa,0xa,1],[0x376,0x142,0x12,0x12],[0x1bdc6,0x1405,0xa002,0x404]];
+const cost=[null,new Uint8Array(2)],reach=[],parent=[];
+for(let n=1;n<=4;n++){
+ const limit=1<<(n*n),r=reach[n]=new Uint32Array(limit);
+ for(let a=1;a<limit;a++){
+   const i=31-Math.clz32(a&-a);
+   r[a]=r[a&(a-1)]|((3|3<<(n+1))<<(i+Math.floor(i/n)));
+ }
+ if(n===4)break;
+ const cnt=1<<((n+1)**2),c=cost[n+1]=new Uint8Array(cnt),p=parent[n+1]=new Uint16Array(cnt);
+ c.fill(127);
+ for(let a=0;a<limit;a++)if(cost[n][a]<c[r[a]]){
+    c[r[a]]=cost[n][a];p[r[a]]=a;
+ }
+ for(let b=1;b<cnt;b*=2)for(let a=0;a<cnt;a+=2*b)for(let j=a;j<a+b;j++)if(c[j]>c[j+b]){
+    c[j]=c[j+b];p[j]=p[j+b];
+ }
+ for(let a=1;a<cnt;a++)c[a]+=bits(a);
+}
+function solve(m,d,mask){
+ const n=m+d,cells=new Uint8Array(n*n);
+ for(let z=0;z<(d+1)**2;z++)if(mask>>z&1){
+   const x=z%(d+1),y=Math.floor(z/(d+1));
+   for(let i=0;i<m;i++)for(let j=0;j<m;j++)cells[(y+i)*n+x+j]++;
+ }
+ const order=[mask];
+ for(let i=d;i>0;i--){
+    const z=order.at(-1);
+    if(i<4){order.push(parent[i+1][z]);continue}
+    let best=128,p=0;
+    for(let a=1;a<reach[i].length;a++)if(cost[i][a]<best&&(reach[i][a]&z)===z){p=a;best=cost[i][a]}
+    order.push(p);
+ }
+ const area=cells.filter(x=>x>0).length,steps=order.slice(0,-1).reduce((a,b)=>a+bits(b),0);
+ return {order,cells,area,steps};
+}
+let m=2,d=4,mask=0,layer=1;
+const square=(x,y,w,fill,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${w}" fill="${fill}" ${extra}/>`;
+const color=t=>t>1?'#488d82':t?'#93ccb8':'#f5f4eb';
+function show(){
+ const n=m+d,u=390/n,r=Math.min(16,.31*u);
+ const {cells,area,steps,order}=solve(m,d,mask);
+ const opt=solve(m,d,example[d-1][m-1]),lowest=frac(m*opt.steps,opt.area);
+ const ratio=frac(steps*m,area);
+ for(const [id,k] of [['mesh',m],['depth',d]])Array.from($(id).children).forEach((b,i)=>b.setAttribute('aria-pressed',i+1===k));
+ for(const [id,x] of Object.entries({leaves:bits(mask),area,steps,ratio}))$(id).textContent=x;
+ $('gap').textContent=ratio===lowest?'已達到本組尺寸的最低比值。':`本組最低是 ${lowest}。試著讓不同的方框早一點共用路。`;
+ $('calculation').textContent=`${steps} 步 × ${m} ÷ ${area} 格 = ${ratio}。重疊的格子只算一次。`;
+ $('one').disabled=bits(mask)===1&&mask===1;
+ let board='',tile='';
+ cells.forEach((t,i)=>{
+    const x=i%n,y=Math.floor(i/n);
+    board+=square(5+x*u,5+y*u,u,color(t),'stroke="#ffffff" stroke-width="1.4"');
+    tile+=square(x,y,1,color(t));
+ });
+ const k=d+1-layer;
+ for(let i=0;i<k*k;i++)if(order[layer]>>i&1){
+   const x=i%k,y=Math.floor(i/k);
+   board+=square(5+x*u,5+y*u,(m+layer)*u,'none','stroke="#ac4118" stroke-width="2.65" stroke-linejoin="round"');
+ }
+ for(let i=0;i<(d+1)**2;i++){
+   const on=mask>>i&1,x=i%(d+1),y=Math.floor(i/(d+1)),a=5+(x+m/2)*u,b=5+(y+m/2)*u;
+   board+=`<g class="dot${on?' on':''}" data-i="${i}" tabindex="0" role="button" aria-label="左上角 x 為 ${x}，y 為 ${y}" aria-pressed="${!!on}" transform="translate(${a},${b})"><circle r="${Math.min(u*.49,25)}" fill="transparent"/><circle class="ring" r="${r}"/>${on?`<path d="M-6 0l4 4 8 -8" stroke="white" stroke-width="2.5" fill="none"/>`:''}</g>`;
+ }
+ $('board').innerHTML=board;
+ $('path').style.gridTemplateColumns=`repeat(${d+1},1fr)`;
+ $('path').innerHTML=order.map((v,i)=>`<button data-idx="${i}" aria-pressed="${i===layer}">${i===d?'根':i?'上 '+i:'葉'}<b>${bits(v)}</b></button>`).join('');
+ $('explain').textContent=`橘框邊長 ${m+layer}，共 ${bits(order[layer])} 個。${layer<d?`再走一步，能接到 ${bits(order[layer+1])} 個更大的框。`:'已收進同一個根框。'}全程花 ${order.slice(0,-1).map(bits).join(' + ')}${d>1?' = '+steps:''} 步。`;
+ let frames='';
+ for(let i=0;i<=3;i++){
+    const a=2**i,c=n*a;
+    let block='';
+    for(let u=0;u<a;u++)for(let v=0;v<a;v++)block+=`<use href="#piece${i}" x="${u*n}" y="${v*n}"/>`;
+    frames+=`<div><small>${i?a*a+' 份':'原圖'}</small><svg viewBox="0 0 ${c} ${c}" aria-hidden="true"><defs><g id="piece${i}">${tile}${square(0,0,n,'none','stroke="#fafaf2" stroke-width=".075"')}</g></defs>${block}</svg><b>＋${2*n*(1-1/a)} 步</b></div>`;
+ }
+ $('frames').innerHTML=frames;
+ $('sum').textContent=`額外步數越來越接近 ${2*n}，恰是外框邊長 ${n} 的兩倍。持續複製後，平均路長除以面積趨近 ${frac(m*(steps+2*n),area)}。`;
+}
+function reset(){mask=example[d-1][m-1];layer=Math.min(layer,d);show()}
+function change(i,key){
+ if(mask!==1<<i){mask^=1<<i;layer=0;show();if(key)$('board').querySelector(`[data-i="${i}"]`).focus({preventScroll:true})}
+ else $('gap').textContent='至少保留一片葉子。請先點另一個圓點。';
+}
+for(const id of ['mesh','depth'])for(let i=1;i<=4;i++){
+ const b=document.createElement('button');
+ b.textContent=i;b.onclick=()=>{if(id==='mesh')m=i;else d=i;reset()};$(id).append(b);
+}
+$('sample').onclick=reset;
+$('fill').onclick=()=>{mask=(1<<((d+1)**2))-1;layer=1;show()};
+$('one').onclick=()=>{mask=1;layer=0;show()};
+$('board').onclick=e=>{const el=e.target.closest('.dot');if(el)change(+el.dataset.i,false)};
+$('board').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();change(+e.target.dataset.i,true)}};
+$('path').onclick=e=>{const el=e.target.closest('button');if(el){layer=+el.dataset.idx;const focus=el.matches(':focus-visible');show();if(focus)$('path').children[layer].focus({preventScroll:true})}};
+reset();
+</script>
+</html>

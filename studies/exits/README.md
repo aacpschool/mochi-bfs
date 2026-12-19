@@ -3,7 +3,7 @@
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
 <!-- study-nav -->
-**102 · exits**　[← 101 rewire](../rewire/README.md) · [研究年表](../00-timeline/README.md#s102)
+**102 · exits**　[← 101 rewire](../rewire/README.md) · [研究年表](../00-timeline/README.md#s102) · [103 branching →](../branching/README.md)
 
 建議先讀 [099 assembly](../assembly/README.md)、[100 frontiers](../frontiers/README.md)
 <!-- /study-nav -->

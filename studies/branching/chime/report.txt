@@ -1,0 +1,7 @@
+tail shifts 1034 last 99999999516/100000000019
+jump 9 to 12 masks 65535 margin 2497
+jump 12 to 15 masks 65535 margin 454
+side 5 local masks 65536 origins 25 prices 105
+side 9 masks 33554431 orbits 4211743 tests 5725223 margin 852
+first price 3417082 other prices 794661
+gamma1 >= 197002000/100000000 clock >= 98501000/100000000

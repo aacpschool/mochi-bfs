@@ -1,0 +1,2 @@
+witnesses 20 small masks 2108
+translation pairs 10336

@@ -1,0 +1,3 @@
+types 17 prices 15 entries 255
+triangles 145189 leaves 81698 prices tested 1093921 depth 20
+length 7/4 coverage 8/7

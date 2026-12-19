@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>走到底，還是折返？｜糰子大家族 103</title>
+<style>
+:root{--ink:#163f38;--paper:#f7f6ef;--muted:#456b61;--green:#006857;--line:#c7d9d1;--gold:#f9c950}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:clamp(14px,4vw,50px);margin:auto}
+header,.top,.controls,.legend,.nav,.strip{display:flex;gap:10px 24px;flex-wrap:wrap;align-items:center}
+header,.top,.strip{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;font-weight:670;font-size:.9rem}
+a{color:var(--green);text-underline-offset:4px}
+h1{font-size:clamp(1.9rem,4.4vw,3.3rem);line-height:1.18;letter-spacing:-.04em;margin:28px 0 12px}
+h2{font-size:1.14rem;margin:0}
+p{margin:0 0 20px;color:var(--muted)}
+section,aside{padding:clamp(12px,2.4vw,26px);background:#fffefa;border:1px solid var(--line);border-radius:16px}
+section{margin-bottom:16px}
+.controls label{flex:1 1 205px;min-width:0;font-weight:650}
+output{float:right;color:var(--green);font-weight:750}
+input{display:block;width:100%;margin:8px 0;height:22px;accent-color:var(--green);cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px 12px;padding:18px 0 0}
+.stats div{border-top:1px solid var(--line);padding-top:10px;color:var(--muted);font-size:.87rem}
+.stats b{display:block;font-size:clamp(1.25rem,3vw,1.85rem);line-height:1.3;color:var(--ink)}
+.figure{overflow:auto;margin:17px 0 10px;scrollbar-width:thin}
+svg{display:block;min-width:100%}
+svg g{cursor:pointer;outline:none}
+svg g:hover rect,svg g:focus-visible rect{stroke:#912918;stroke-width:.14}
+.nav{gap:7px}
+button{background:white;color:var(--ink);border:1px solid #aabfb5;min-height:42px;border-radius:9px;padding:7px 13px;font:inherit;cursor:pointer;font-weight:600;font-size:.9rem}
+button:hover,button[aria-pressed=true]{border-color:var(--green);background:#ecf6ef}
+button:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#route{background:var(--green);color:white}
+.legend,footer{font-size:.87rem;color:var(--muted)}
+.legend{gap:5px 16px}
+i{display:inline-block;width:13px;height:13px;vertical-align:-1px;border-radius:3px}
+.strip{padding:16px 0 0;border-top:1px solid var(--line);margin-top:17px;gap:10px 15px}
+#steps{font-weight:750;letter-spacing:.1em}
+#info{margin:9px 0 0;color:var(--muted)}
+#bins{display:flex;gap:5px;align-items:stretch;margin-top:14px}
+#bins button{flex:1;padding:6px 2px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px}
+#bins i{width:68%;border-radius:4px 4px 0 0}
+#bins span{font-weight:500;font-size:.8rem}
+footer{padding-top:14px}
+@media(max-width:645px){.stats{grid-template-columns:1fr 1fr}.controls{gap:4px}header{padding-bottom:8px}h1{margin-top:20px}main{padding-bottom:36px}.legend{gap:4px 12px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>糰子大家族　103</span><a href="../../../index.html">所有互動圖 ↗</a></header>
+<h1>走到底，還是折返？</h1>
+<p>同方向就沿著原排走，換方向才下兩排。選一個入口，看看哪幾次分岔用掉了高度。</p>
+<section>
+<div class="controls">
+<label>二分層數 <output id="levels" for="depth"></output><input type="range" id="depth" min="2" max="8" value="4"></label>
+<label>最多折返 <output id="budget" for="limit"></output><input type="range" id="limit" min="0" max="3" value="2"></label>
+<div class="nav"><button id="half">折返上限減半</button><button id="all">保留全部</button></div>
+</div>
+<div class="stats" aria-live="polite">
+<div>保留入口<b id="ports"></b></div><div>保留比例<b id="frac"></b></div>
+<div>接線排數<b id="rows"></b></div><div>同步距離<b id="dist"></b></div>
+</div>
+</section>
+<section>
+<div class="top"><h2>從左上角出發</h2><div class="nav"><button id="prev" aria-label="上一個入口">←</button><button id="route">下一個入口 →</button></div></div>
+<div id="frame" class="figure"><svg id="grid" role="group" aria-label="入口在最下一排，每個位置可選取"></svg></div>
+<div class="legend">
+<span><i style="background:#14584b"></i> 接線</span>
+<span><i style="background:#f9c950"></i> 所選路徑</span>
+<span><i style="background:#c44125"></i> 折返</span>
+<span><i style="background:#d8dfdb"></i> 捨去的位置</span>
+</div>
+<div class="strip"><b id="which"></b><span id="steps"></span><button id="allow">再多兩排</button></div>
+<p id="info" aria-live="polite"></p>
+</section>
+<aside>
+<h2>多兩排能換來多少入口？</h2>
+<p>每根長條代表剛好折返這麼多次的入口數。按長條可以直接設定上限。</p>
+<div id="bins"></div>
+</aside>
+<footer>第 0 排走到中央，再往下兩步開始二分。入口間距固定四欄。最下面一排留給小圖，接線排數不含這一排。大圖可左右捲動。 <a href="../proofs.md#turn">閱讀證明 ↗</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+let chosen=4;
+const word=(i,j)=>i.toString(2).padStart(j,"0");
+const turns=s=>Array.from(s).reduce((n,v,i)=>n+Number(i>0&&s[i-1]!==v),0);
+function paint(scroll=false){
+ const j=+el("depth").value;
+ el("limit").max=j-1;
+ const a=+el("limit").value,q=2**j,p=4,w=p*q,h=2*a+4,mid=2*(q-1),grid=el("grid");
+ chosen=Math.min(q-1,chosen);
+ const labels=Array.from({length:q},(_,i)=>word(i,j));
+ const counts=labels.map(turns),bins=Array(j).fill(0);
+ counts.forEach(v=>bins[v]++);
+ const kept=counts.filter(v=>v<=a).length;
+ for(const [id,value] of Object.entries({levels:j,budget:a+" 次",ports:kept+" / "+q,frac:(100*kept/q).toFixed(2)+"%",rows:h+" 排",dist:w-p+h+" 步"}))el(id).textContent=value;
+ const bits=labels[chosen],need=counts[chosen];
+ el("which").textContent=`位置 ${chosen}　折返 ${need} 次`;
+ el("steps").textContent=Array.from(bits,v=>v==="0"?"左":"右").join(" · ");
+ el("allow").hidden=need<=a;
+ el("allow").textContent=`增加 ${2*(need-a)} 排`;
+ el("allow").onclick=()=>setLimit(need);
+ el("info").textContent=need<=a?
+ `往兩邊走的水平步數合計 ${w-p}，向下 ${h} 步。這條路最後直下 ${h-2-2*need} 步，恰好和其他入口同時抵達。`:
+ `第 ${a+1} 次折返時超過限制。金色路徑停在最後能抵達的分岔，增加 ${2*(need-a)} 排就能接上這個位置。`;
+ const paths=new Set(),gold=new Set(),corners=new Set();
+ function point(x,y,on){const id=y*w+x;paths.add(id);if(on)gold.add(id);}
+ for(let x=0;x<=mid;x++)point(x,0,true);
+ point(mid,1,true);point(mid,2,true);
+ function tree(x,y,size,dir,index){
+    const on=chosen>=index&&chosen<index+size;
+    if(size===1){for(let r=y+1;r<=h;r++)point(x,r,on);return;}
+    for(const sign of [-1,1]){
+       const start=index+(sign<0?0:size/2),picked=chosen>=start&&chosen<start+size/2;
+       const z=y+2*Number(sign===-dir);
+       if(z>h-2)continue;
+       if(z!==y){point(x,y+1,picked);if(picked)corners.add((y+1)*w+x);}
+       for(let l=0;l<=size;l++)point(x+sign*l,z,picked);
+       tree(x+sign*size,z,size/2,sign,start);
+    }
+ }
+ tree(mid,2,q,0,0);
+ grid.setAttribute("viewBox",`-0.35 -0.35 ${w+.7} ${h+2.2}`);
+ grid.style.width=`${Math.max(w*8,Math.min(el("frame").clientWidth,34*w))}px`;
+ grid.style.minWidth=w<=20?"0":"100%";grid.style.margin="auto";
+ let svg="";
+ for(let i of paths){
+   if(i>=h*w)continue;
+   const color=corners.has(i)?"#c44125":gold.has(i)?"#f9c950":"#14584b";
+   svg+=`<rect x="${i%w+.03}" y="${Math.floor(i/w)+.03}" width=".94" height=".94" rx=".14" fill="${color}"/>`;
+ }
+ for(let i=0;i<q;i++){
+   const x=i*p,c=counts[i]<=a?"#14584b":"#d8dfdb";
+   svg+=`<g role="button" tabindex="0" data-i="${i}" aria-label="位置 ${i}，折返 ${counts[i]} 次" aria-pressed="${i===chosen}"><rect x="${x-.15}" y="${h-.05}" width="3.55" height="1.62" rx=".24" fill="${i===chosen?"#f9c950":c}" stroke="${i===chosen?"#a53020":"none"}" stroke-width=".11"/><text x="${x+1.62}" y="${h+1.13}" text-anchor="middle" font-size="1.06" font-weight="680" fill="${i===chosen||counts[i]>a?"#173c36":"white"}">${i}</text></g>`;
+ }
+ grid.innerHTML=svg;
+ if(scroll){
+    const frame=el("frame"),center=(chosen+.5)/q*frame.scrollWidth;
+    frame.scrollLeft=center-frame.clientWidth/2;
+ }
+ el("bins").innerHTML=bins.map((n,i)=>`<button aria-label="最多 ${i} 次" aria-pressed="${i===a}" data-a="${i}">${n}<i style="background:${i<=a?"#087565":"#d2dbd5"};height:${Math.max(3,64*n/Math.max(...bins))}px"></i><span>${i} 次</span></button>`).join("");
+}
+function setLimit(a){el("limit").value=a;paint(true);}
+el("limit").oninput=()=>paint();
+el("depth").oninput=()=>paint(true);
+el("all").onclick=()=>setLimit(+el("depth").value-1);
+el("half").onclick=()=>setLimit(Math.floor((+el("depth").value-1)/2));
+el("route").onclick=()=>{chosen=(chosen+1)%(2**Number(el("depth").value));paint(true);};
+el("prev").onclick=()=>{const q=2**Number(el("depth").value);chosen=(chosen+q-1)%q;paint(true);};
+function select(e){
+ const target=e.target.closest("[data-i],[data-a]");if(!target)return;
+ if(target.hasAttribute("data-i")){chosen=Number(target.dataset.i);paint();if(e.type==="keydown")el("grid").querySelector(`[data-i="${chosen}"]`).focus();}
+ else setLimit(target.dataset.a);
+}
+el("grid").onclick=el("bins").onclick=select;
+el("grid").onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();select(e);}};
+window.addEventListener("resize",()=>paint());
+paint(true);
+</script>
+</body>
+</html>
