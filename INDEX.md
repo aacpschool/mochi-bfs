@@ -2,7 +2,7 @@
 
 [首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [待解問題](OPEN_PROBLEMS.md) · [重現方式](REPRODUCE.md) · [離線互動圖集](index.html)
 
-共 92 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
+共 95 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
 
 ## 01 極限、長寬與指定回合
 
@@ -58,6 +58,7 @@
 | [020](studies/00-timeline/README.md#s020) | [一顆糰子的最後兩步，所有分支都要同意](studies/witness/README.md) | [witness](studies/witness/) | — |
 | [023](studies/00-timeline/README.md#s023) | [同一顆糰子，回頭追七步](studies/seams/README.md) | [seams](studies/seams/) | — |
 | [033](studies/00-timeline/README.md#s033) | [四分之一這條線](studies/tilt/README.md) | [tilt](studies/tilt/) | [互動圖](studies/tilt/explore.html) |
+| [095](studies/00-timeline/README.md#s095) | [分岔的空間與時間，從二元熵到跨尺度不等式](studies/entropy/README.md) | [entropy](studies/entropy/) | — |
 
 ## 04 上界的整數驗證
 
@@ -142,3 +143,10 @@
 |---|---|---|---|
 | [017](studies/00-timeline/README.md#s017) | [補充構造 · passing](studies/passing/README.md) | [passing](studies/passing/) | — |
 | [021](studies/00-timeline/README.md#s021) | [補充構造 · vacant](studies/vacant/README.md) | [vacant](studies/vacant/) | — |
+
+## 10 固定目標的同步路網與模組
+
+| 編號 | 研究內容 | 目錄 | 附件 |
+|---|---|---|---|
+| [096](studies/00-timeline/README.md#s096) | [固定 64 個目標，最省格的路網為什麼必須左右分組？](studies/sectors/README.md) | [sectors](studies/sectors/) | — |
+| [097](studies/00-timeline/README.md#s097) | [4,371 款模組的最小外框，兩種接線足夠嗎？](studies/river/README.md) | [river](studies/river/) | [互動圖](studies/river/explore.html) |

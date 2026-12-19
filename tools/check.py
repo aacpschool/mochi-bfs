@@ -60,6 +60,48 @@ def boards():
     print(f"BFS verified  5/15 and {t}/{h*w} at round {n}")
 
 
+def synchronized_routes():
+    """Read the saved boards without the constructors or their coordinate helpers."""
+    for d in range(98, 107, 2):
+        header, *rows = (DATA / f"sectors/boards/{d}.txt").read_bytes().splitlines()
+        require(header == b"169 169" and len(rows) == len(rows[0]) == 169, "route size")
+        require(simulate(rows) == (d - 8, 64), f"first peak at distance {d}")
+        sites = {(x - 84, y - 84) for y, row in enumerate(rows)
+                 for x, cell in enumerate(row) if cell != ord(".")}
+        require(rows[84][84] == ord("S") and len(sites) == (1305 if d == 106 else 1251 + d),
+                f"route size or start at distance {d}")
+        layer = {(0, 0)}
+        for _ in range(d):
+            sites -= layer
+            layer = {(x + dx, y + dy) for x, y in layer
+                     for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0))} & sites
+        targets = {(i, j) for i in range(-98, 99, 28) for j in range(-70, 71, 20)}
+        require(layer == sites and {(x + y, x - y) for x, y in layer} == targets,
+                f"exact target layer at distance {d}")
+
+    header, *rows = (DATA / "river/boards/best.txt").read_bytes().splitlines()
+    require(header == b"357 357" and len(rows) == len(rows[0]) == 357
+            and simulate(rows) == (212, 2112), "best module assembly")
+    with (DATA / "river/results.csv").open(newline="") as f:
+        results = list(csv.DictReader(f))
+    require(len(results) == 4371, "module count")
+    winners = []
+    for i, row in enumerate(results, 1):
+        h, w = int(row["height"]), int(row["width"])
+        u = int(row["u"])
+        require(int(row["line"]) == i and h == w and 2 <= int(row["h"]) < int(row["old_h"])
+                and u in (44, 46) and int(row["relaxed_mask"]) & (1 << ((u - 32) // 2)),
+                f"module row {i}")
+        ratio = Fraction(64 * int(row["F"]), h * w)
+        require(ratio <= Fraction(2112, 127449), f"module density {i}")
+        if ratio == Fraction(2112, 127449):
+            winners.append(i)
+    require(winners == [2614, 2630, 2828], "best module rows")
+    require([int(results[i]["relaxed_mask"]) for i in (0, 721)] == [128, 64],
+            "incompatible optimal forks")
+    print("Routes verified  5 target layers, 4371 module records, peak 2112/127449")
+
+
 def frames():
     cases = [
         ("plume", "base", (131, 131, 0, 0)),
@@ -218,6 +260,7 @@ def digests():
 
 if __name__ == "__main__":
     boards()
+    synchronized_routes()
     frames()
     interval()
     links()
