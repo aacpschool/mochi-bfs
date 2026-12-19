@@ -2,14 +2,14 @@
 
 [研究首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [參與研究](CONTRIBUTING.md) · [現有討論](https://github.com/aacpschool/mochi-bfs/issues)
 
-截至 2026-12-19，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a，[092](studies/wharf/README.md) 解答 Q1b，[093](studies/lantern/README.md) 解答 Q2a，[094](studies/ford/README.md) 解答 Q1c。[095](studies/entropy/README.md) 至 [097](studies/river/README.md) 從分岔與指定目標研究同步，衍生出 Q5、Q6。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
+截至 2026-12-20，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a，[092](studies/wharf/README.md) 解答 Q1b，[093](studies/lantern/README.md) 解答 Q2a，[094](studies/ford/README.md) 解答 Q1c。[095](studies/entropy/README.md) 至 [097](studies/river/README.md) 從分岔與指定目標研究同步，衍生出 Q5、Q6。[098](studies/panes/README.md) 解答 Q4b。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
 
 | 問題 | 適合的方向 | 可以先做的一步 |
 |---|---|---|
 | Q1d 留住 69 個新位置，能吃到 95 顆嗎？ | 小盤搜尋、前緣 DP | 左右各加一個角，試著留下 26 個舊位置。 |
 | Q2b 再放開第 19 回合，能拿 132 顆嗎？ | 前緣 DP、排除證明 | 保留兩個原位，在第 19 回合多加一格。 |
 | Q3 漸近下界能到 20.28% 嗎？ | 構造、同步與拼接 | 找同分卻能提早接回上一層的模組。 |
-| Q4b 全域上界能低於 22.97% 嗎？ | 組合證明、整數驗證 | 找出邊長 6 的高分窗裡，哪些無法向外延伸。 |
+| Q4c 全域上界能低於 22.96% 嗎？ | 組合證明、整數驗證 | 選七格窗裡仍拿高分的一種，找出接不上去的原因。 |
 | Q5 同步走到 64 點，等到第 108 步能再省格嗎？ | 平面分區、子集合 DP | 找一張 1,304 格以內的盤面，或排除所有這樣的盤面。 |
 | Q6 同步接上 64 份模組，能只挪擁擠的入口嗎？ | 構造、局部改線 | 用第 222 款維持 5,056 顆，挑戰面積小於 709²。 |
 
@@ -23,7 +23,7 @@
 python3 -B tools/frame.py studies/ford/high.txt
 ```
 
-這張圖有 69 新、25 舊，$d=5$。想多保留一個舊位置，必須 $e=101,d=4$，左右各加一個角，新位置分成左 32、右 37。能做到嗎？更一般地，給定新位置數 $M$，舊位置數 $O$ 最大能有多少？[092](studies/wharf/README.md) 的取等清單可以處理其中一部分。
+這張圖有 69 新、25 舊， $d=5$。想多保留一個舊位置，必須 $e=101,d=4$，左右各加一個角，新位置分成左 32、右 37。能做到嗎？更一般地，給定新位置數 $M$，舊位置數 $O$ 最大能有多少？[092](studies/wharf/README.md) 的取等清單可以處理其中一部分。
 
 ## Q2b　再放開第 19 回合，能拿 132 顆嗎？
 
@@ -43,15 +43,15 @@ python3 -B tools/frame.py --free-l18 studies/lantern/early.txt
 
 請給出可無限延伸的構造、起點、同步方式、接線面積和完整分母。比較時用精確分數 $507/2500$。一張高分有限圖可以作為搜尋線索。[038 flex](studies/flex/README.md)另處理原賽尺寸。
 
-## Q4b　全域上界能低於 22.97% 嗎？
+## Q4c　全域上界能低於 22.96% 嗎？
 
 **所有單一起點的四鄰盤面。** 原 Q4 要求低於 [055 stone](studies/stone/README.md) 的 22.998953825%。[088 loft](studies/loft/README.md) 將高分窗重複拼接兩次，得到 22.9848828125%。[090 nook](studies/nook/README.md) 再利用兩邊的重疊資訊估計缺角，得到 $58827/256000$，即 22.979296875%，跨過了 Q4a 的 22.98%。
 
-在[整數報告](studies/nook/upper-report.txt)裡，邊長 6 有 1,061,946 類高分窗，最高估分來自帶缺角的一類。能否排除無法出現在實盤上的類別？要跨過 22.97%，在目前分母下最後的分子必須嚴格小於 29,401,600,000。只靠收緊最後一層的缺角估計，仍要面對四角齊全的高分窗。
+**Q4b 已解。** [098](studies/panes/README.md) 由最短路衝突和面積增量得到 22.96907487890625%。[整數報告](studies/panes/upper-report.txt)中七格窗有 14,952 種超標，全部已排除。若沿用目前分母，下一個門檻要求分子嚴格小於 29,388,800,000。可以檢查剩下的高分窗能否一起出現在同一張盤面，或重選邊費用與保留門檻。
 
 一個可試的方向是從 [056 switches](studies/switches/README.md) 和 [058 tricolor](studies/tricolor/README.md) 的三點衝突出發，找出能加入 [045 routes](studies/routes/README.md) 的必要條件。請證明條件對所有合法盤面都成立，並交付可重跑的整數檢查或完整推導。局部反例本身還不能推出全域改善。
 
-### 能用分岔代價收緊 Q4b 嗎？
+### 能用分岔代價收緊 Q4c 嗎？
 
 [095](studies/entropy/README.md) 給出距離層祖先數的加權下界。單靠這個下界還不能推出更小的峰值比例。可以先找兩組祖先數相同、目標分配不同的例子，用 [096](studies/sectors/README.md) 的平面路徑相交條件排除一組，再研究能否將排除條件加入局部視窗。
 

@@ -172,6 +172,31 @@ def overlap(slug, expected):
     return hi
 
 
+def seven_windows(slug):
+    folder = DATA / slug
+    report = (folder / "upper-report.txt").read_text()
+    k5 = 4 * 405000000 + 195000000
+    cut, cap6 = 81500000, 90376400
+    require(f"width 6 cut {cut} simple 80434331\n" in report, f"{slug} width six cut")
+    peaks = re.findall(r"^six children ([234]) candidates .* peak (\d+)$", report, re.M)
+    require([n for n, _ in peaks] == ["2", "3", "4"] and
+            all(int(v) <= cap6 for _, v in peaks), f"{slug} width six cases")
+    easy = 3 * (cap6 - cut) + 2 * 3700000
+    limit = 34415845
+    require(f"width 7 prices 820239 cap 3700000 simple {easy}\n" in report and easy <= limit,
+            f"{slug} incomplete cases")
+    [counts] = re.findall(r"^seven tested \d+ over (\d+) disagree (\d+) inconsistent (\d+) "
+                          r"lose (\d+) before \d+ peak (\d+)$", report, re.M)
+    total, conflict, impossible, lost, peak = map(int, counts)
+    require(total == conflict + impossible + lost and peak <= limit, f"{slug} exclusions")
+    require(4 * 25 * 400000000 + 36 * 100000000 <= 64 * 10**9, "two deductions")
+    num, den = 4 * (4 * k5 + cut) + limit, 128 * 10**9
+    hi = Fraction(num, den)
+    require(report.endswith(f"upper {num}/{den}\n") and hi == Fraction(5880083169, 25600000000)
+            and (folder / "exact-report.txt").read_text() == f"upper {hi}\n", f"{slug} report")
+    return hi
+
+
 def interval():
     log = (DATA / "summit/checks.txt").read_text()
     lo = Fraction(1875540489953098994293643422263, 9248718647319666452716314411088)
@@ -197,8 +222,9 @@ def interval():
     require(record == f"upper {hi}" and hi == Fraction(919958153, 4000000000), "upper report")
     stone = hi
     previous = overlap("loft", Fraction(588413, 2560000))
-    hi = overlap("nook", Fraction(58827, 256000))
-    require(Fraction(1, 5) < lo < hi < previous < stone < Fraction(23, 100), "interval")
+    nook = overlap("nook", Fraction(58827, 256000))
+    hi = seven_windows("panes")
+    require(Fraction(1, 5) < lo < hi < nook < previous < stone < Fraction(23, 100), "interval")
     with localcontext() as ctx:
         ctx.prec = 36
         for k, x in [("lower", lo), ("upper", hi)]:
@@ -219,9 +245,19 @@ def links():
     index = (ROOT / "INDEX.md").read_text()
     gallery = (ROOT / "index.html").read_text()
     pages = {f"studies/{slug}/README.md" for slug in studies}
-    html = {p.relative_to(ROOT).as_posix() for p in DATA.glob("*/*.html")}
+    html = {p.relative_to(ROOT).as_posix() for p in DATA.rglob("*.html")}
     require(all("]("+p+")" in index for p in pages), "study index")
     require(set(re.findall(r'href="([^"]+)"', gallery)) == html, "gallery")
+    for path in html:
+        page = ROOT / path
+        for url in re.findall(r'href="([^"]+)"', page.read_text()):
+            parts = urlsplit(url)
+            if parts.scheme or not parts.path:
+                continue
+            target = (page.parent / unquote(parts.path)).resolve()
+            require(target.is_relative_to(ROOT) and target.is_file(), f"{path} {url}")
+            if parts.fragment and target.suffix == ".md":
+                require(f'id="{parts.fragment}"' in target.read_text(), f"{path} {url}")
     count = 0
     for path in docs:
         text = path.read_text()
@@ -252,7 +288,7 @@ def digests():
         path = (ROOT / name).resolve()
         require(path.is_relative_to(ROOT), name)
         require(catalog.digest(path) == digest, name)
-    for pattern in ("README.md", "*/README.md", "00-timeline/catalog.tsv", "*/*.html", "*/*.pdf"):
+    for pattern in ("**/*.md", "00-timeline/catalog.tsv", "**/*.html", "*/*.pdf"):
         for path in DATA.glob(pattern):
             require(path.relative_to(ROOT).as_posix() in names, f"missing checksum for {path}")
     print(f"SHA-256 verified  {len(lines)} files")

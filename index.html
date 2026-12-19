@@ -31,15 +31,15 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
 </head>
 <body>
 <header>
-<div><small>MOCHI BFS　 /　42 份離線互動圖</small>
+<div><small>MOCHI BFS　 /　45 份離線互動圖</small>
 <h1>糰子大家族</h1>
 <p>選一張圖，看看從同一個起點出發的路徑，如何讓遠方的糰子同時出現。</p></div>
 <svg viewBox="0 0 100 156" role="img" aria-label="範例盤面有三個距離層，格數依序為一、三、五">
 <circle cx="20" cy="18" r="12" fill="#80b49b"/><circle cx="50" cy="18" r="4" fill="#e4e4da"/><circle cx="80" cy="18" r="4" fill="#e4e4da"/><circle cx="20" cy="48" r="12" fill="#156756"/><circle cx="50" cy="48" r="12" fill="#80b49b"/><circle cx="80" cy="48" r="4" fill="#e4e4da"/><circle cx="20" cy="78" r="12" fill="#b45124"/><circle cx="50" cy="78" r="12" fill="#156756"/><circle cx="80" cy="78" r="12" fill="#80b49b"/><circle cx="20" cy="108" r="12" fill="#156756"/><circle cx="50" cy="108" r="12" fill="#80b49b"/><circle cx="80" cy="108" r="4" fill="#e4e4da"/><circle cx="20" cy="138" r="12" fill="#80b49b"/><circle cx="50" cy="138" r="4" fill="#e4e4da"/><circle cx="80" cy="138" r="4" fill="#e4e4da"/>
 </svg></header>
 <nav aria-label="篩選互動圖"><label for="q">搜尋</label>
-<input id="q" type="search" placeholder="輸入編號、題名、目錄或關鍵字" autocomplete="off">
-<button id="clear">清除</button><output id="count" aria-live="polite">42 / 42</output></nav>
+<input id="q" type="search" placeholder="輸入篇號、段號、目錄或關鍵字" autocomplete="off">
+<button id="clear">清除</button><output id="count" aria-live="polite">45 / 45</output></nav>
 <main>
 <section><h2>極限、長寬與指定回合</h2>
 <div class="grid">
@@ -67,7 +67,10 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
 <section><h2>上界的整數驗證</h2>
 <div class="grid">
 <a class="card" href="studies/cycles/cycles.html"><span class="tag">043 cycles<span> ↗</span></span><strong>第二條路算幾次？</strong></a>
-<a class="card" href="studies/nook/nook.html"><span class="tag">090 nook<span>目前上界 ↗</span></span><strong>缺一角，還能算幾分？</strong></a>
+<a class="card" href="studies/nook/nook.html"><span class="tag">090 nook<span> ↗</span></span><strong>缺一角，還能算幾分？</strong></a>
+<a class="card" id="panes" href="studies/panes/lock.html"><span class="tag">098 panes<span> ↗</span></span><strong>為什麼只吃得到七顆？</strong></a>
+<a class="card" href="studies/panes/ripple.html"><span class="tag">098 panes<span> ↗</span></span><strong>最近的兩個角</strong></a>
+<a class="card" href="studies/panes/sieve.html"><span class="tag">098 panes<span>目前上界 ↗</span></span><strong>六顆糰子，四個入口</strong></a>
 </div></section>
 <section><h2>接縫與倒數幾步</h2>
 <div class="grid">
@@ -119,7 +122,8 @@ function filter(){
     const before=n;
     const heading=group.querySelector('h2').textContent;
     for(const card of group.querySelectorAll('.card')){
-      card.hidden=!(heading+' '+card.textContent).toLowerCase().includes(query);
+      const text = [heading, card.textContent, card.getAttribute('href')].join(' ');
+      card.hidden = !text.toLowerCase().includes(query);
       if(!card.hidden)n++;
     }
     group.hidden=before===n;

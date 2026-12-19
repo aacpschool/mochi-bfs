@@ -38,20 +38,20 @@ $$
 
 ## 研究進度
 
-截至 2026-12-19，已證明的範圍為
+截至 2026-12-20，已證明的範圍為
 
 ```math
-\boxed{20.278922534816666\%\ \le R_*\le\ 22.979296875\%}.
+\boxed{20.278922534816666\%\ \le R_*\le\ 22.96907487890625\%}.
 ```
 
-下界的小數向下截取。最近一次[下界改善](studies/crest/README.md)約 $2.27\times10^{-30}$ 個百分點，在此顯示精度下看不出來。兩界相差約 **2.70037434 個百分點**，$`R_*`$ 的精確數值仍未知。
+下界的小數向下截取。最近一次[下界改善](studies/crest/README.md)約 $2.27\times10^{-30}$ 個百分點，在此顯示精度下看不出來。兩界相差約 **2.69015234 個百分點**，$`R_*`$ 的精確數值仍未知。
 
 | 想知道什麼 | 結論與證明 |
 |---|---|
 | 為什麼有一個共同的極限？ | [正方形與角落起點](studies/limit/README.md)都收斂到同一個值。極窄的長方形另見[短邊條件](studies/crossings/README.md)。 |
 | 如何超過五分之一？ | [斜向分岔](studies/diamond/README.md)給出漸近構造。[原賽可輸出的盤面](studies/flex/README.md)在 $5645\times5645$ 格裡，第 13,896 回合拿到 6,376,492 顆。 |
 | 最新下界怎麼來的？ | [重排分岔](studies/crest/README.md)，第 97 層多 4 顆。一路到第 352 層，這套拼法有 [557 次刷新紀錄](studies/crest/crest.html)，都能[獨立驗算](studies/crest/verify.py)。 |
-| 如何限制任何盤面的得分？ | [全域上界](studies/nook/README.md)把高分視窗從 4×4 逐層拼到 7×7，利用相鄰兩窗重建缺角。[互動小圖](studies/nook/nook.html)可以試算。[歷史比較表](studies/overnight/README.md)整理每一步的改善。 |
+| 如何限制任何盤面的得分？ | [最後三步與七格窗](studies/panes/README.md)排除無法同時接上的最短路。[試選四個入口](studies/panes/sieve.html) · [整數報告](studies/panes/upper-report.txt) · [歷史比較](studies/overnight/README.md) |
 | Thue–Morse 序列為何出現？ | [五種符號與精確級數](studies/signal/README.md)用它辨別時間差。這個證明沒有要求最佳盤面本身呈現這個序列。 |
 | 固定斜框的第 38 回合能吃幾顆？ | [放開第 21 回合仍最多 131 顆](studies/lantern/README.md)，恰有 96 種滿分末層。換到[最多 69 個新位置](studies/ford/README.md)時，必經一段能反著走的路。 |
 
@@ -93,7 +93,7 @@ python3 -B tools/frame.py studies/harbor/nine.txt
 
 - 想看猜想怎麼被推翻，可以從[超過六分之一的那一格](studies/sixth/README.md)讀到[突破五分之一](studies/diamond/README.md)。
 - 想找更好的圖，可以先試[兩個 79 顆的構造](studies/summit/README.md)，再看[第 72 顆](studies/north/README.md)和[131 顆的兩群排法](studies/latch/README.md)。
-- 想研究上界，可以從[相鄰視窗](studies/flow/README.md)讀到[最後兩步的放寬](studies/routes/README.md)，再核對[倒數第 21 步](studies/stone/README.md)、[逐層拼窗](studies/loft/README.md)與[缺角估計](studies/nook/README.md)。
+- 想研究上界，可以從[相鄰視窗](studies/flow/README.md)讀到[最後兩步的放寬](studies/routes/README.md)，再核對[倒數第 21 步](studies/stone/README.md)、[逐層拼窗](studies/loft/README.md)、[缺角估計](studies/nook/README.md)與[七格窗](studies/panes/README.md)。
 
 ## 來源與範圍
 
