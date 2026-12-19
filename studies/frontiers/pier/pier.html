@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>同樣 69 新，為什麼差兩顆？ · 100 pier</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#153e3a;--soft:#4c6864;--teal:#08695b;--light:#e7f6ee;--edge:#d1ddd6;--white:#fffefa;--orange:#a04119;--blue:#2c568e;--shadow:0 3px 8px #25493905}
+body{margin:0;background:#f5f3ea;color:var(--ink);font:16px/1.55 system-ui,"PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:0 auto;padding:28px 28px 36px}
+nav,header,.line,.switch,.tags,.foot,.stats,.total,.turn,.choices,.key{display:flex;align-items:center;gap:10px}
+nav,header,.line,.foot,.stats{justify-content:space-between}
+nav{font-weight:640;font-size:.85rem;color:var(--teal);letter-spacing:.06em}
+a{color:var(--teal);text-underline-offset:.3em}
+h1,h2,p,figure,fieldset{margin:0}
+header{margin:19px 0 22px}
+h1{font:750 clamp(1.66rem,3vw,2.35rem)/1.3 ui-serif,Georgia,"Songti TC","Noto Serif TC",serif;letter-spacing:-.02em}
+header p{margin-top:7px;color:var(--soft)}
+.total{white-space:nowrap;font-size:1.03rem;line-height:1.15;gap:9px;font-weight:600}
+.total b{font:700 1.75rem/1 Georgia,serif;letter-spacing:-.04em}
+.total strong{font:700 3.65rem/.9 Georgia,serif;letter-spacing:-.05em}
+.total span{display:flex;align-items:baseline;gap:5px}
+.fresh{color:var(--blue)}.old{color:var(--orange)}
+.grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(330px,1fr);align-items:start;gap:18px}
+.board,.controls{background:var(--white);border:1px solid var(--edge);border-radius:19px;box-shadow:var(--shadow);min-width:0;padding:20px}
+h2,legend{font-size:1.03rem;font-weight:690}
+button,input,a{font:inherit}button,.dl{background:var(--white);border:1px solid #bdcec6;color:var(--ink);border-radius:10px;cursor:pointer;font-weight:630;font-size:.94rem;min-height:40px;padding:7px 12px;line-height:1.4;touch-action:manipulation}
+button:hover,.dl:hover{background:#eef7f1;border-color:var(--teal)}
+button:disabled{opacity:.5;cursor:default}button[aria-pressed=true]{background:var(--teal);border-color:var(--teal);color:white}
+button:focus-visible,a:focus-visible,input:focus-visible,svg:focus-visible,summary:focus-visible{outline:3px solid #da621f;outline-offset:3px}
+.switch{gap:0}.switch button{border-radius:0;font-size:.86rem;min-height:35px;padding:6px 12px}
+.switch button:first-child{border-radius:10px 0 0 10px}.switch button:last-child{border-radius:0 10px 10px 0;margin-left:-1px}
+#drawing{display:block;width:100%;overflow:visible;user-select:none;touch-action:pan-y;cursor:crosshair}
+.tags,.key{flex-wrap:wrap;gap:7px 16px;color:var(--soft);font-size:.87rem}
+.tags span,.key span{display:flex;align-items:center;gap:6px}
+.tags i{width:11px;height:11px;border-radius:100%;display:inline-block}
+.note,.tip,.stats,.foot,figcaption,.status{font-size:.9rem;color:var(--soft)}
+#cell{margin:10px 0 0;min-height:24px;color:var(--ink)}
+.turn{border-top:1px solid var(--edge);margin-top:14px;padding-top:15px}
+.turn button{min-width:36px;min-height:36px;padding:3px 8px;font-size:1.15rem}
+.turn label{font-size:.9rem;font-weight:620;min-width:78px}
+input[type=range]{min-width:40px;height:32px;accent-color:var(--teal);flex:1;margin:0}
+.controls{display:grid;gap:17px}
+fieldset{min-width:0;border:0;padding:0}
+legend{margin-bottom:8px;padding:0}
+.choices{gap:8px;align-items:stretch}.choices>*{flex:1;min-width:0}
+#split button{font-size:1.06rem}
+table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:center}
+th{font-size:.83rem;font-weight:580;color:var(--soft);padding:3px 0}
+td{padding:2px 0}td button{display:grid;width:100%;align-items:center;grid-template-columns:.72fr repeat(3,1fr);padding:6px 0;min-height:39px;background:#fbfcf8}
+th:first-child{width:19.35%}
+td b{font-size:.8rem;letter-spacing:.06em}td button[aria-pressed=true]{color:var(--teal);background:var(--light);box-shadow:inset 0 0 0 1px var(--teal)}
+td button[aria-pressed=true] b::before{content:"✓ ";font-size:.78rem}
+#branches button{font-size:.9rem;padding:8px 3px}
+.stats{margin-top:10px;background:#f4f5ec;border-radius:9px;padding:8px 12px}
+.stats b{color:var(--ink);font-size:1.04rem}
+.insight{background:#edf5ee;border-left:4px solid #28917c;padding:11px 14px;border-radius:0 11px 11px 0;font-size:.93rem}
+.insight strong{display:block;margin-bottom:4px}
+.tip{margin-top:6px}
+.dl{text-align:center;text-decoration:none;display:block;color:var(--teal)}
+.foot{margin-top:18px;flex-wrap:wrap}
+@media(max-width:920px){main{padding:22px 18px}.board,.controls{padding:16px}.grid{gap:14px;grid-template-columns:minmax(0,1.43fr) minmax(310px,1fr)}header{align-items:start;flex-direction:column}.total strong{font-size:2.55rem}}
+@media(max-width:745px){main{max-width:590px;padding:15px 12px 30px}.grid{grid-template-columns:1fr}.board,.controls{padding:15px}header{margin:15px 0 16px}header p{font-size:.93rem}.controls{grid-template-columns:1fr;gap:15px}.total{font-size:.93rem}.total b{font-size:1.55rem}.total strong{font-size:2.2rem}.turn{gap:6px}.turn label{min-width:69px}.board .line{flex-wrap:wrap}.tags{gap:6px 12px}.foot{font-size:.86rem}.switch button{padding:6px 9px}.status{font-size:.86rem}}
+@media(max-width:370px){h1{font-size:7.2vw;text-wrap:balance}.tags{display:grid;grid-template-columns:1fr 1fr}.turn{flex-wrap:wrap}.turn label{min-width:65px}.turn button{min-width:31px}.total{gap:6px}h2{font-size:.95rem}.board,.controls{padding:12px}}
+</style>
+</head>
+<body>
+<main>
+<nav><span>100　PIER　／　固定斜框</span><a href="../proofs.md#pier">研究全文 ↗</a></nav>
+<header>
+<div><h1>同樣 69 新，為什麼差兩顆？</h1>
+<p>沿著第 38 回合的兩種最優走法，看最短路在哪裡分開。</p></div>
+<div class="total" aria-live="polite"><span class="fresh"><b id="fresh">69</b>新</span> + <span class="old"><b id="old">25</b>舊</span> = <span><strong id="total">94</strong>顆</span></div>
+</header>
+<div class="grid">
+<figure class="board">
+<div class="line"><h2 id="caption">第 30 回合的岔口</h2>
+<div class="switch" id="view"><button aria-pressed="true">看中線</button><button aria-pressed="false">看全盤</button></div></div>
+<svg id="drawing" role="img" tabindex="0" aria-labelledby="caption" aria-describedby="cell" xmlns="http://www.w3.org/2000/svg"></svg>
+<div class="tags"><span><i style="background:#076b5d"></i>必經位置</span><span><i style="background:#315e9b"></i>新位置</span><span><i style="background:#b84b1c"></i>舊位置</span><span><i style="background:#d5e2db"></i>其他通路</span></div>
+<figcaption id="cell" aria-live="polite"></figcaption>
+<div class="turn"><label for="time">第 <output id="turn">38</output> 回合</label><button id="prev" aria-label="前一回合">−</button><input id="time" type="range" min="1" max="38" step="1" value="38"><button id="next" aria-label="下一回合">＋</button><button id="end">末層</button></div>
+<p class="tip">數字是首次抵達的回合。點格子看座標，也可選取圖面後用方向鍵移動。</p>
+</figure>
+<section class="controls" aria-label="選擇實盤">
+<fieldset><legend>左右各有幾個新位置？</legend><div class="choices" id="split"><button aria-pressed="true">32 ＋ 37</button><button aria-pressed="false">33 ＋ 36</button></div></fieldset>
+<fieldset><legend>中線最後三個角</legend>
+<table aria-label="選擇三角的抵達回合"><thead><tr><th>接法</th><th>(24, 0)</th><th>(26, 0)</th><th>(28, 0)</th></tr></thead><tbody id="tails"></tbody></table>
+<p class="tip">「封」代表不能走。每一列都能拿滿這條路的分數。</p></fieldset>
+<fieldset><legend>第 21 回合的左側加枝</legend>
+<div class="choices" id="branches"><button aria-pressed="true">兩枝都留</button><button aria-pressed="false">只留 (14,−6)</button><button aria-pressed="false">只留 (14,−4)</button></div>
+<div class="stats"><span>擋住舊格 <i>d</i>　<b id="cost"></b></span><span>額外讓格 <i>e</i>　<b id="loss"></b></span></div>
+</fieldset>
+<div class="insight"><strong id="headline"></strong><p id="story"></p></div>
+<a class="dl" id="save" download="pier.txt" href="#">下載這張實盤　↓</a>
+</section>
+</div>
+<footer class="foot"><span>橫軸是 i。左側 j 為負，右側 j 為正，圖中 j 向下增加。</span><span id="verified" role="status"></span></footer>
+</main>
+<script id="data" type="application/json">{"boards":["3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a8007f8","3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75e497e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a8007f8","3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75e897e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a8007f8","3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe36b127fffe005a800ff8","3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75e497e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe36b127fffe005a800ff8","3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75e897e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe36b127fffe005a800ff8","3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe36b127fffe006a800ff8","3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75e497e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe36b127fffe006a800ff8","3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75e897e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe36b127fffe006a800ff8","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36d927fffe0002800078","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e4d7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36d927fffe0002800078","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e8d7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36d927fffe0002800078","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a927fffe0002800078","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e4d7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a927fffe0002800078","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e8d7e2bf51dd6dfd7b6e245f5e7b08a387fbae2ae8a7fff61452c7fffe36a927fffe0002800078","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2a68a7fff614b2c7fffe365927effe0002800078","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e4d7e2bf51dd6dfd7b6e245f5e7b08a387fbae2a68a7fff614b2c7fffe365927effe0002800078","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e8d7e2bf51dd6dfd7b6e245f5e7b08a387fbae2a68a7fff614b2c7fffe365927effe0002800078","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75ecd7e2bf51dd6dfd7b6e245f5e7b08a387fbae2a68a7fff614b2c7fffe366927effe0002800078","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e4d7e2bf51dd6dfd7b6e245f5e7b08a387fbae2a68a7fff614b2c7fffe366927effe0002800078","3520017a003ea2c096343fa7c156483fabc012943f6bc15340ff1fe4935a9deff75e8d7e2bf51dd6dfd7b6e245f5e7b08a387fbae2a68a7fff614b2c7fffe366927effe0002800078"],"old":[[1,3],[1,5],[1,7],[1,9],[1,11],[1,13],[1,15],[1,17],[1,19],[3,-19],[3,-17],[3,-15],[3,-13],[3,-11],[3,-9],[3,-7],[3,-5],[3,-3],[3,3],[3,5],[3,9],[3,11],[3,13],[3,19],[5,-19],[5,-13],[5,-11],[5,-9],[5,-5],[5,-3],[5,3],[5,5],[5,11],[5,19],[7,-19],[7,-11],[7,-5],[7,-3],[7,3],[7,17],[7,19],[9,-19],[9,-17],[9,-3],[9,3],[9,17],[9,19],[11,-19],[11,-3],[11,3],[11,5],[11,7],[11,13],[11,19],[13,-19],[13,-13],[13,-7],[13,-5],[13,-3],[13,13],[13,15],[13,17],[13,19],[15,-19],[15,-17],[15,-15],[15,-13],[15,13],[15,15],[15,17],[15,19],[17,-19],[17,-17],[17,-15],[17,-13],[17,1],[17,3],[17,5],[17,7],[17,13],[17,15],[17,17],[17,19],[19,-19],[19,-13],[19,-7],[19,-5],[19,-3],[19,-1],[19,1],[19,7],[19,13],[19,19],[21,-19],[21,-7],[21,-1],[21,1],[21,17],[21,19],[23,-19],[23,-17],[23,-1],[23,1],[23,3],[23,17],[23,19],[25,-19],[25,-11],[25,-3],[25,-1],[25,1],[25,9],[25,11],[25,19],[27,-19],[27,-11],[27,-9],[27,-3],[27,-1],[27,1],[27,9],[27,11],[27,19],[29,-19],[29,-17],[29,-15],[29,-13],[29,-11],[29,-9],[29,-7],[29,-5],[29,-3],[29,-1],[29,1],[29,3],[29,5],[29,7],[29,9],[29,11],[29,13],[29,15],[29,17],[29,19]],"paths":[[[20,-2,28],[21,-1,29],[20,0,30],[19,1,31],[18,0,32],[17,1,33],[16,2,34],[22,0,30],[23,-1,31],[24,0,32]],[[16,2,26],[17,1,27],[18,0,28],[20,0,30],[21,-1,31],[22,0,32]]],"ends":[[3,0,1],[3,2,0],[3,2,1],[0,0,0],[0,1,0],[2,0,0],[2,1,0]]}</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const data = JSON.parse(el("data").textContent);
+const key = (x,y) => x+","+y;
+const old = new Set(data.old.map(([x,y])=>key(x,y)));
+const near = (x,y) => [[x-1,y-1],[x-1,y+1],[x+1,y-1],[x+1,y+1]];
+const coords = (x,y) => "("+x+", "+String(y).replace("-","−")+")";
+let direction=0, tail=0, arm=0, overview=false, point=[21,-1], frame, screen=[], area;
+function calculate(code) {
+  const start="0,0", open=new Set([start]), rows=[];
+  for(let x=1;x<=29;x++){
+    let mask=parseInt(code.slice(5*x-5,5*x),16), line="";
+    for(let y=-18-(x%2);y<=19;y+=2){
+      if(mask&1)open.add(key(x,y));
+      line+=mask&1?"#":".";
+      mask>>=1;
+    }
+    rows.push(line);
+  }
+  const queue=[[0,0]], distance=new Map([[start,0]]), blocked=new Set();
+  let o=0,m=0,last=0;
+  // In these coordinates, a diagonal step is one original grid edge.
+  for(let i=0;i<queue.length;i++){
+    const [x,y]=queue[i], t=distance.get(key(x,y));
+    last=t;
+    if(t===37){if(old.has(key(x,y)))o++;else m++}
+    for(const [a,b] of near(x,y)){
+      const v=key(a,b);
+      if(t===20 && !((x===16 && y===-6)||(x===14 && y===6)) && old.has(v))blocked.add(v);
+      if(open.has(v)&&!distance.has(v)){distance.set(v,t+1);queue.push([a,b])}
+    }
+  }
+  if(last!==37 || distance.size!==open.size || m!==69)throw Error("實盤 BFS 不符");
+  return {distance,o,m,d:blocked.size,e:131-blocked.size-o,text:rows.join("\n")+"\n"};
+}
+function choose(group,n){
+  [...el(group).querySelectorAll("button")].forEach((b,i)=>b.setAttribute("aria-pressed",String(n===i)));
+}
+function tails(){
+  let html="";
+  const start=direction?3:0;
+  data.ends.slice(start,start+3+direction).forEach((v,i)=>{
+    const letter="ABCD"[i];
+    let values=v.map(k=>k?String(39-2*k):"封");
+    html+='<tr><td colspan="4"><button type="button" aria-label="接法 '+letter+'，'+values.join("、")+'"><b>'+letter+'</b>'+values.map(t=>"<span>"+t+"</span>").join("")+'</button></td></tr>';
+  });
+  el("tails").innerHTML=html;
+  bind("tails",i=>{tail=i;point=[26,0];focusBoard();refresh()});
+}
+function bind(id,act){
+  el(id).querySelectorAll("button").forEach((b,i)=>b.onclick=()=>act(i));
+}
+function focusBoard(){
+  if(+el("time").value<27)el("time").value=38;
+}
+function refresh(){
+  const index=(tail+direction*3)*3+arm;
+  frame=calculate(data.boards[index]);
+  choose("split",direction);choose("tails",tail);choose("branches",arm);
+  for(const [id,num] of Object.entries({fresh:frame.m,old:frame.o,total:frame.o+frame.m,cost:frame.d,loss:frame.e}))el(id).textContent=num;
+  el("save").href="data:text/plain;charset=utf-8,"+encodeURIComponent(frame.text);
+  el("save").download="pier-"+(32+direction)+"-"+(37-direction)+"-"+("ABCD"[tail])+"-"+arm+".txt";
+  el("caption").textContent=direction?"反過來走的同一段路":"第 30 回合的岔口";
+  el("headline").textContent=direction?"舊位置少兩個，左右各少一個。":"第 30 回合抵達 (21, −1)。";
+  const story=direction?
+    "經過 (19, ±1) 的至少一格，從 (16, 2) 走向 (20, 0)。左側最多保留 13 個舊位置，右側 10 個。":
+    "下一步同時抵達 (20, 0) 和 (22, 0)。左側最多保留 14 個舊位置，右側 11 個。";
+  el("story").textContent=story+(arm?" 這張圖少了一枝，末層仍完全相同。":" 拿掉一枝，看看 d 和 e 怎麼變。");
+  el("verified").textContent="實盤 "+(index+1)+" / 21　·　四鄰 BFS 已核對";
+  draw();
+}
+function draw(){
+  const end=+el("time").value, svg=el("drawing");
+  el("turn").textContent=end;
+  el("prev").disabled=end===1;
+  el("next").disabled=el("end").disabled=end===38;
+  choose("view",+overview);
+  let [a,b,c,d]=area=overview?[0,29,-19,19]:[14,29,-6,6];
+  const scale=overview?19:32, margin=overview?33:32;
+  const X=x=>(x-a)*scale+margin+14,Y=y=>(y-c)*scale+margin+4;
+  const W=X(b)+margin*.78,H=Y(d)+margin*.8,r=scale*.46;
+  const D=frame.distance;
+  const path=new Set(data.paths[direction].map(([i,j])=>key(i,j)));
+  const route=new Set(path);
+  if(direction)for(let j of [-1,1])if(D.get(key(19,j))===29)route.add(key(19,j));
+  svg.setAttribute("viewBox","0 0 "+W+" "+H);
+  svg.style.maxHeight=overview?"670px":"";
+  svg.setAttribute("height","auto");
+  const inside=(x,y)=>x>=a&&x<=b&&y>=c&&y<=d;
+  if(!inside(...point))point=[21,-1];
+  const narrow=svg.clientWidth<470;
+  const font=narrow?16:overview?14:13;
+  let lines="",dots="",marks="";
+  function label(x,y,t,fill="#58726c",size=font,weight=500){
+    return '<text x="'+x+'" y="'+y+'" font-size="'+size+'" text-anchor="middle" dominant-baseline="central" font-weight="'+weight+'" fill="'+fill+'">'+t+'</text>';
+  }
+  function line(x,y,u,v,color,w,dash=""){
+    return '<line x1="'+X(x)+'" y1="'+Y(y)+'" x2="'+X(u)+'" y2="'+Y(v)+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+dash+'"/>';
+  }
+  lines+='<rect x="'+(X(a)-r)+'" y="'+(Y(0)-r-3)+'" width="'+(X(b)-X(a)+2*r)+'" height="'+(2*r+6)+'" rx="8" fill="#f4ecda"/>';
+  lines+=line(a,0,b,0,"#cfc09a",1.6,"4 5");
+  for(let i=a;i<=b;i+=overview?4:2)marks+=label(X(i),Y(c)-25,i);
+  for(let j=overview?-16:c;j<=d;j+=overview?4:2)marks+=label(16,Y(j),String(j).replace("-","−"));
+  marks+=label(16,Y(c)-25,"j / i","#607770",12,650);
+  screen=[];
+  for(let x=a;x<=b;x++)for(let y=c;y<=d;y++){
+    if((x-y)%2)continue;
+    let z=key(x,y),t=D.get(z),active=t!==undefined&&t<end;
+    screen.push([x,y,X(x),Y(y)]);
+    const focus=point[0]===x&&point[1]===y;
+    if(focus)marks+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+(r+3)+'" stroke="#a8792b" stroke-width="'+(overview?2.4:2)+'" fill="none"/>';
+    if(t===undefined){
+      dots+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+(overview?1.8:2.4)+'" fill="#d0d9ce"/>';
+      continue;
+    }
+    for(let j of [y-1,y+1]){
+      const u=key(x+1,j),s=D.get(u);
+      if(!inside(x+1,j)||s===undefined)continue;
+      const strong=route.has(z)&&route.has(u),reached=active&&s<end;
+      lines+=line(x,y,x+1,j,!reached?"#e7ece6":strong?"#087563":"#bfcec6",strong&&!overview?5:overview?2.3:3.1);
+    }
+    let fill=t===37?(old.has(z)?"#b84b1c":"#315e9b"):path.has(z)?"#076b5d":"#dce7df";
+    if(!active)fill="#f6f6ee";
+    dots+='<circle cx="'+X(x)+'" cy="'+Y(y)+'" r="'+r+'" fill="'+fill+'" stroke="'+(active?"#fffefa":"#d0d9ce")+'" stroke-width="1.25"/>';
+    if(active && (!overview||t===37||path.has(z))){
+      const text=overview?(t===37?"•":""):(t+1);
+      dots+=label(X(x),Y(y),text,path.has(z)||t===37?"white":"#314c46",narrow?17:overview?16:14,680);
+    }
+  }
+  svg.innerHTML=lines+dots+marks;
+  const [i,j]=point,z=key(i,j),t=D.get(z);
+  let info=t===undefined?"不能走":(t+1>end?"尚未抵達，":"")+"第 "+(t+1)+" 回合抵達"+(t===37?(old.has(z)?"，舊位置":"，新位置"):path.has(z)&&!(direction&&i===19)?"，必經位置":"");
+  el("cell").textContent=coords(i,j)+"　"+info;
+}
+el("drawing").addEventListener("click",e=>{
+  const svg=el("drawing"),p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const dist=q=>Math.hypot(p.x-q[2],p.y-q[3]);
+  point=screen.reduce((u,v)=>dist(u)<dist(v)?u:v).slice(0,2);draw();
+});
+el("drawing").addEventListener("keydown",e=>{
+  if(!["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Home"].includes(e.key))return;
+  e.preventDefault();
+  let [x,y]=point,[a,b,c,d]=area;
+  if(e.key==="Home"){x=21;y=-1}
+  else if(e.key==="ArrowUp")y-=2;
+  else if(e.key==="ArrowDown")y+=2;
+  else{x+=e.key==="ArrowLeft"?-1:1;y+=y%2?1:-1;if(y<c)y+=2;if(y>d)y-=2}
+  if(x>=a&&x<=b&&y>=c&&y<=d){point=[x,y];draw()}
+});
+bind("split",n=>{direction=n;tail=0;point=[21,-1];focusBoard();tails();refresh()});
+bind("branches",n=>{arm=n;point=[14,n===2?-6:-4];focusBoard();refresh()});
+bind("view",n=>{overview=!!n;draw()});
+function seek(t){
+  el("time").value=t;
+  if(t<15)overview=true;
+  draw();
+}
+el("time").oninput=()=>seek(+el("time").value);
+el("prev").onclick=()=>seek(+el("time").value-1);
+el("next").onclick=()=>seek(+el("time").value+1);
+el("end").onclick=()=>seek(38);
+window.addEventListener("resize",draw);
+tails();refresh();
+</script>
+</body>
+</html>

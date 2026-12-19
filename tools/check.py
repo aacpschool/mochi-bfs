@@ -118,6 +118,8 @@ def frames():
         ("ford", "back", (92, 23, 69, 103)),
         ("ford", "pure", (69, 0, 69, 127)),
         ("ford", "last", (65, 0, 65, 131)),
+        ("frontiers/dusk", "old", (98, 30, 68, 94)),
+        ("frontiers/dusk", "best", (99, 31, 68, 95)),
     ]
     for slug, name, expected in cases:
         rows = (DATA / slug / (name + ".txt")).read_text().splitlines()

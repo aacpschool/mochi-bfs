@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 100｜新位置和舊位置，能怎麼配？</title>
+<style>
+:root{--ink:#132e38;--sub:#48636c;--paper:#f5f4ed;--line:#d0dbd8;--teal:#006052;--blue:#1853a0;--ochre:#a94c00}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:24px clamp(10px,3vw,36px) 56px;margin:auto}
+header,nav,.line,.legend,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}header,.line{justify-content:space-between}
+header,footer,.legend{color:var(--sub);font-size:.9rem}a,header strong{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.7rem,4.1vw,2.45rem);line-height:1.2;margin:20px 0 12px}button,select{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #9eb5b5;border-radius:8px;background:white;padding:6px 12px}
+button{font-weight:650}button[aria-pressed=true],button:hover{color:white;background:var(--teal);border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #b55111;outline-offset:3px}nav{gap:7px}p{margin:10px 0}
+article{padding:clamp(10px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin:15px 0}
+.help{color:var(--sub);font-size:.92rem}
+#story{font-size:1.03rem;max-width:53em;margin:14px 0}
+.seek{display:flex;align-items:center;gap:10px}input{min-width:30px;flex:1;accent-color:var(--teal);cursor:pointer}
+.seek button{padding:4px 11px}output{font-weight:760;color:var(--teal);min-width:86px}
+.legend{padding:10px 0 2px;gap:6px 14px}.legend span:before{display:inline-block;content:"";width:.72em;height:.72em;border-radius:2px;background:var(--swatch);margin-right:.42em}
+
+h1{text-wrap:balance;word-break:keep-all;letter-spacing:-.015em}
+h2{margin:0;font-size:1.21rem}.pair{display:grid;grid-template-columns:1fr 1.04fr;gap:16px;margin:20px 0}
+article{min-width:0;margin:0;padding:clamp(12px,1.7vw,21px)}
+label{display:inline-flex;align-items:center;gap:8px;font-weight:650}
+#plane,#map{width:100%;display:block;cursor:crosshair;margin:12px auto;user-select:none;touch-action:manipulation}
+#plane{margin:12px auto 4px}
+#map{max-height:435px}
+#plane text,#map text{fill:#4c646d}
+#plot{font-size:.92rem;color:var(--sub)}
+#plot span{display:inline-flex;align-items:center;gap:5px}
+#plot span::before{content:"";width:9px;height:9px;background:#197363;border-radius:50%}
+#plot span:last-child::before{background:#ffbf36;border:1.5px solid var(--ink)}
+.picks{gap:6px}.picks button,.mini{padding:4px 9px;font-size:.91rem}
+.tune{display:flex;margin:8px 0;align-items:center;gap:10px}
+.tune input[type=number]{font:inherit;font-weight:700;flex:0 0 68px;text-align:center;max-width:68px;padding:5px;background:white;border:1px solid #b6c8c9;border-radius:7px;color:var(--ink)}
+.tune input[type=range]{width:100%;min-width:42px}
+.new{color:var(--ochre)}.old{color:var(--blue)}
+#fresh{accent-color:var(--ochre)}#kept{accent-color:var(--blue)}
+#score{background:#ebf5f0;color:var(--teal);padding:9px 12px;border-radius:9px;font-size:1.1rem;font-weight:750}
+#formula{padding:12px 14px;background:#f6f6ef;border-radius:10px;line-height:1.55;font-size:.94rem}
+#formula b{display:block;font-size:1.04rem;color:var(--teal);margin:0 0 5px}
+#info{padding:10px 14px;background:#f3f6f4;color:#3e535d;border-radius:9px;margin:12px 0 8px}
+#cell{display:block;font-size:.92rem}
+#go{color:white;background:var(--teal);border-color:var(--teal)}#go:hover{background:#104739}
+#fact{padding:15px 20px}
+footer{margin-top:15px}p:last-child{margin-bottom:0}
+@media(max-width:900px){.pair{grid-template-columns:1fr}main{max-width:670px}h1{font-size:1.72rem}#story{font-size:1rem}article{padding:14px}}
+@media(max-width:510px){main{padding-top:15px}.pair{gap:12px}article{padding:10px}.line,nav{gap:7px}.mini,.picks button{font-size:.82rem;padding:4px 8px}#plot,.legend{font-size:.79rem}#score{padding:6px 8px;font-size:1rem}.tune{gap:5px}.tune input[type=number]{max-width:56px}.seek{gap:4px}output{min-width:74px;font-size:.94rem}.seek button{padding:3px 6px}#info,#fact{padding:10px}#go{font-size:.9rem}h2{font-size:1.07rem}}
+</style>
+<main>
+<header><strong>糰子大家族　/　100　固定斜框</strong><nav><a href="../proofs.md#mist">讀證明</a><a href="../dusk/dusk.html">比較 68 新</a></nav></header>
+<h1 id="title">67 個新位置，最多留幾個舊位置？</h1>
+<p id="story">原來 96 種滿分圖在第 38 回合一共用過 143 個位置。同一回合吃到的糰子，落在這 143 格裡算舊，落在外面算新。點一下圖中的整數點，就能拿到對應的盤面。整片綠色區域裡，除了原點，<b>6,259 種配對全部走得到</b>。</p>
+<div class="pair">
+<article>
+<div class="line"><h2>選一組新舊位置</h2><button id="zoom" class="mini">放大右端</button></div>
+<svg id="plane" viewBox="0 0 460 287" role="img" aria-label="新舊位置配對。橫軸是新位置，縱軸是舊位置，綠線下方的非零整數點都可達。"></svg>
+<div class="line" id="plot"><span>每欄最高的整數</span><span id="picked"></span></div>
+<div class="tune"><label for="fresh" class="new">新 M</label><input type="range" id="fresh" min="0" max="69" value="67"><input type="number" id="m" value="67" min="0" max="69" aria-label="新位置數"></div>
+<div class="tune"><label for="kept" class="old">舊 O</label><input type="range" id="kept" min="0" max="33" value="33"><input type="number" id="o" value="33" min="0" max="33" aria-label="舊位置數"></div>
+<div class="line"><nav class="picks"><button data-m="0">滿分</button><button data-m="53">53 新</button><button data-m="67">67 新</button><button data-m="68">68 新</button><button data-m="69">69 新</button></nav><button class="mini" id="cap">留到最多</button></div>
+<p id="formula"></p>
+</article>
+<article>
+<div class="line"><div id="score" aria-live="polite"></div><button id="go">下載盤面</button></div>
+<svg id="map" viewBox="0 0 422 330" role="img" aria-label="斜座標盤面。點一格查看抵達回合。"></svg>
+<div class="seek"><output id="when" for="step"></output><button id="prev" aria-label="前一回合">−</button><input type="range" min="1" max="38" id="step" value="38" aria-label="第幾回合"><button id="next" aria-label="下一回合">＋</button><button id="end">末層</button></div>
+<div class="legend"><span style="--swatch:#ca5c0b">新位置</span><span style="--swatch:#1957a7">舊位置</span><span style="--swatch:#007364">本回合</span><span style="--swatch:#b4cbc6">已走過</span></div>
+<div id="info"><b id="here"></b><span id="cell"></span></div>
+<div class="help">橫軸 j、縱軸 i，每步走到共邊的菱形。點一格看它何時抵達。灰點表示牆，白格還沒到。</div>
+</article>
+</div>
+<article id="fact"><h2>67 新怎麼又多留一顆？</h2><p>先前那張 99 顆的盤，第 21 回合多長四枝，擋掉七個舊位置。新的 100 顆盤只多長兩枝，擋掉四個。空出來的三格扣掉別處多花的兩格，還能多留一顆。<button class="mini" id="fork">看第 21 回合</button></p></article>
+<footer>所有盤面都可下載成 29 排純文字，用專案中的 <a href="../../../tools/frame.py">frame.py</a> 從原點重新驗算。</footer>
+</main>
+<script id="data" type="application/json">{"boards":["ffa005aa00ffeff39a55ebfff522b2d7fd71da65fbfeb66adcfbfff542d3fbbff07e15f7fdf541f0ffdef25415effff54d52dffef0b09dd2ffb51564edf973b84fffdff5acabffdff","ffa005aa00ffeff39a55ebfff522b2d7fd71da65fbfeb66adcfbfff542d3fbbff07e15f7fdf541f0ffdef25415effff54952dffef0b49dd3ffb51964edf973b44fffdff5a8abff9ff","ffa005aa00ffeff39255ebfff52ab2d7fd75d265fbfeb26adcfbfff542d3fbbff07e15f7fdf541f0ffdef25415effff54d52dffef0b89dd3ffb51564edf973b04fff9ff6a8abff9ff","ffa0056a00ffeff67255ebeff12a33f7fd76d2a4effeb55a5dfffdf042b2fbbdf57e15f7fdf241f0efdef75415d7fff6cd53effef0b09cd2ffb51565edf973b84effdff6b4abffdff","ffa005aa00ffeff71255e7eff1ea33fbfd7652a4fffeb55a5dfffdf042b2f7bdf53e15f7fdf241f0efdef75415d7fff6cd53effef0b09cd2ffb51565edf973b84effdff5b4abffdff","ffa005aa00ffeff31255e7eff5ea33fbfd7252a4fffeb55a5dfffdf042b2f7bdf53e15f7fdf241f0efdef55415d7fff0cd53effef6b09cd2ffb71565edf973b84effdff5b4abffdff","ffa005aa00ffeff71a55e7eff1e233fbfd765aa4fbfeb56a5dfbfdf042b2f7bdf53e15f7fdf241f0efdef55415d7fff0cd53effef6b09cd2ffb31565edf975b84effdff2b4ab7fdff","7fa002aa00ffeff51a55e7eff7e233fbfd725aa4fffeb55a5dfffdf042b2f7bdf53e15f7fdf241f0efdef55415d7fff0cd53effef6b09cd2ffb31565edf975b84effdff2b4ab7fdff","7fa002aa007feff11255e7eff5ea33fbfd7252a4fffeb55a5dfffdf042b2f7bdf53e15f7fdf241f0efdef55415d7fff0cd53effef6b09cd2ffb31565edf975b84effdff2b4ab7fdff","7fa002aa007feff11255e7eff5fa33fbfd726aa4fbfeb5525dff7df042b2f7bdf53e15f7fdf241f0efdef55415d7fff0cd53effef6b09cd2ffb31565edf975b84effdff2b4ab7fdff","7fa002aa007feff11255e7eff5ea33fbfd7262a4fb7eb5525dff7df042b2f7bdf53e15f7fdf241f0efdef55415d7fff0cd53effef6b09cd2ffb31565edf975b84effdff2b4ab7fdff","7fa002aa00ffeff51255e7eff3ea33fbfd7662a4fb7eb5525dff7df042b2f7bdf53e15f7fdf241f0efdef55415d7fff0cd53effef6b89cd3ffb31565edf975b04eff9ff2a8ab7f9ff","7fa002aa007feff11255e7eff5ea33fbfd7262a4fb7eb5525dff7df042b2f7bdf53e15f7fdf241f0efdef55415d7fff0cd53effef6b89cd3ffb31565edf975b04eff9ff2a8ab7f9ff","7fa002aa007ffff112d5e7fff5eaf3fbfd726224fb7ef552dbff7f7042d5f7bff53e10f7fdf241f5efdef55412d7ff70cd55effeb6b098d2ffb31565edf975b84effdff2b4ad7fdff","7fa002aa007ffff112ade7fff5ea47fbfe7262bcfb7df55253ff7ff042d5f7bff53e10f7fef241e5efdef55412d7ff70cd55effeb6b098d2ffb31565edf975b84effdff2b4ab7fdff","7fa002aa007fffe112aae7fff5ea45fbfe7262befb7df55253ff7ff042d5f7bff53e10f7fef241e5efdef55412d7ff70cd55effeb6b098d2ffb31565edf975b84effdff2b4ad7fdff","7fa002aa007ffff112ade7fff5ea46fbfe7262bdfb7df55232ff6df04255f7aff53e10f7fef241e5efdef55412d7ff70cd55effeb6b098d2ffb31565edf975b84effdff2b4ad7fdff","7fa002aa007fffe112aae7ffe5eac4fbfe72627dfb7df552b2ff7df04255f7aff53e10f7fef241e5efdef55412d7ff70cd55effeb6b098d2ffb31565edf975b84effdff2b4ad7fdff","7fa002aa007fffe112aae7ffe5ea44fbfe7262bdfb7df55232ff6df04255f7aff53e10f7fef241e5efdef55412d7ff70cd55effeb6b098d2ffb31565edf975b84effdff2b4ad7fdff","7fa002aa007ffff112ade7fff5eacefbfd726227fb7ef552d9ff7db042acf7bf753e0df7ff7241f2efddf55415d7fff0cd50effb76b0abd2fcb31546edfb75b86dffdff2b4aa7fdfe","7fa002aa007fffe112aae7fff5eacdfbfd726226fb7ef552d9ff7db042acf7bf753e0df7ff7241f2efddf55415d7fff0cd50effb76b0abd2fcb31546edfb75b86dffdff2b4aa7fdfe","ffa005aa00ffffe39aaaebffe522c4d7fe71da7dfff9f65ad2fffff54215fba2f07e20f7fbf541edff9df2582ef7ff75d2a5dbfdb0e938d5fab52aedebfd727112fffff56ab5fffff","7fa002aa007fffe112aae7fff5eacdfbfd726226fb7ef552d9ff7db042acf7bf753e0df7ff7241f2efddf55415d7fff0cd50effb76b8abd3fcb31546edfb75b06dff9ff2a8aa7f9fe","7fa002aa007ffff112ade7fff5eacffbfd726224fb7eb552ddff7ff042d2f7bff53e15fdfdf3a1f0efdf752a0bdffff0e4abebfd769a5cdd7eb7a8a5eefd724632ffeff6aa55ffeff","7fa002aa007ffff112ade7fff5eacefbfd726225fb7eb552d8ff7db042b5f7bd753e12fdfdf3a1f5efdef52a10dfeff0e455ebedf69a33dd7df7a8bceefe724647fffff6aaadfffff","7fa002aa007ffff112ade7fff5eacefbfd726225fb7eb552d8ff7db042b5f7bd753e12fdfdf3a1f5efdef52a10dfeff0e455ebfdf69ab2dd7df7a8ffeefe724645fffff6aaaaffffe","7fa002aa007feff11255e7fff5eab2fbfd7262e7fb7eb5525bff7f7042d0f7bff53e15fdfdf3a1f2efdf752a0ddfff70e4acebfdb69ad9dd7ef7a827eefd7246cefffff6aaadfffff","7fa002aa007feff11255e7fff5eab2fbfd726267fb7eb552dbff7f7042d0f7bff53e15fdfdf3a1f2efdf752a0ddfff70e4acebfdb69ad9dd7ef7a826eefd7246cdfffff6aaaaffffe","7fa002aa007ffff112ade7fff5eacefbfd726227fb7eb552dbff7d7042b0f7bdf53e15fdfdf3a1f2efdf752a0ddfff70e4acebfdb69ad9dd7ef7a867eefd7246b2fffff6aa55ffeff","7fa002aa007ffff112b5e7fff5eaf2fbfd726227fb7eb552dbff7d7042b0f7bdf53e15fdfdf3a1f2efdf752a0ddfff70e4acebfdb69a55dd7eb7a8a7eefd724632ffeff6aa55ffeff","7fa002aa007fffe112aae7fff5ea4dfbfd7262a6fb7eb5525bff7f7042d0f7bff53e15fdfdf3a1f2efdf752a0ddfff70e4acebfdb69a59dd7ef7a8a7eefd724632ffeff6aa55ffeff","7fa002aa007fffe112aae7fff5eacdfbfd726226fb7ef552d9ff7db042acf7bf753e0dfdff73a1f2ef9df52815ddfbf0dab0ebf576e14bd5fab72a96ebf7f270c9ffbff56954ffbfc","7fa002aa007fffe112aae7ffe5eac4fbfe72627dfb79f552d2ff7ff04215f7a2f53e20fdfbf3a1edef9df5282eddff70daa5ebfdb6e138d5fab72aedebfd727112fffff56ab5fffff","7fa002aa007ffff112abe7fff5ea4ffbfd7262a6fb7eb5525bff7d7042b0f7bdf53e15fdfdf3b1f2ecdf75240ddeff70d36ce9ffb68c29debff3a557ef7e764e22fffff6ab55fffff","7fa002aa007fffe112aae7fff5eacdfbfd726226fb7eb552dbff7f7042d0f7bff53e15fdfdf3b1f2ecdf75240ddeff70d36ce9ffb68c69debff3a516ef7e764e63fffff6ab55fffff","7fa002aa007fffe112aae7ffe5ea44fbfe7262bdfb7df55232ff6df04255f7aff53e10f7fef241e5efcbf5556eebf371a665d7ffb4d198fbd4b7452de7ef723392fffff555b5fffff","7fa002aa007fffe112aae7fff5ea4dfbfd7262a6fb7ef55259ff7db042acf7bf753e0df7ff7241f2efd5f55455d7d7f0c9d0ebf976960bdfbfb7a6afefff724912fffff562b5fe7ff","7fa002aa007ffff112abe7fff5eacefbfd726227fb7eb552dbf57f7022d0fdbff5be15fbfdf3a1f2efc7752dcdedb971c60cdbbfb516a9dfdef34fbfffbf749912fffff15aab3ffff","7fa002aa007fffe112aae7fff5eacdfbfd726226fb7eb552dbf57d7022b0fdbdf5be15fbfdf3a1f2efc7752dcdedb971c60cdbbeb516a5dfdfb34f1fffbf7499b2fffff15ab53ffff","7fa002aa007fffe112aae7fff5ea4dfbfd7262a6fb7ef55259f57db022acfdbf75be0dfbff73a1f2efc5f52dd5edbbf1c610dbb975168bdfdfb34faeffbf749913fffff15ab53ffff","7fa002aa007fffe112aae7fff5eacdfbfd726226fb7ef552d9ff7db042acf7bf76be0dfc7f73a9f2edc5f537d5dd7970da08ebfff682abdfdeb7ab3fefff724692fffff56b35fff7f","7fa002aa007fffe11aaae7fff5f2cdf9fd725a26fffeb542dbf47f7032d0fdbff5be15fbfdf3a1f2efc7752dcdedb971c60cdbbcb516c5dfefb34996ffdff49b49fffff142943c7bc","7fa002aa007fffe112aae7fff5ea45fbfe7262befb79f55231ff6ef042c4f7b3f53e99f7ebf241d6efd7b55445d7d7b0c9f8ebfaf6960bdfbfb7a6afefff724912fffff562b5fe7ff","7fa002aa007fffe112aae7fff5ea4df9fd7262a6f67eb5125bff7f7152d0febff49e15fdfdf351f2de83751dcddfff70e22cf5feb68a85dfafb7a7d6efdff24c89fffff6aad4ffffc","7fa002aa007fffe112aae7fff5ea45fbfe7262befb79f55231ff6ef042c4f7b3f53e99fdebf3a1d6edd7b53445ddd7b0c9f8ebfaf6960bdfbfb3a6afefff764912fffff6a2b5fe7ff","7fa002aa007fffe11aaae7fff5f245f9fe725abefffdf54231f46df03254fdaef5be19fbfef3a1e6efc6b52ddbedbaf1c618dbbdb516c5dfefb34996ffdff49b49fffff142943c7bc","7fa002aa007fffe112aae7fff5ea45fbfe7262befb79f55231f56ef022c4fdb3f5be99fbebf3a1d6efd7b52a45edd7b1c5f8dbbaf5160bdfffb34aafffbf749912fffff142b53c7ff","7fa002aa007fffe112aae7fff5ea45f9fe7262bef67db51233ff6d715250feaff49e15fd7ef359f2de03751dcddfff70e22cf5feb68ac5dfafb3a796effff64949fffff56294fe7bc","7fa002aa007fffc11ad4e7fff5f289f9dff25b56ffdeb5430bf45b7032f8fdadb5be25fbfb73a1eeefc5f52dc5edbf71c638dbbaf5168bdfdfb34faeffbf749913fffff156ab3ffff","7fa002aa007fffc112d4e7fff5ea89fbdff26356fb5eb5530bff5b7042f8f7adb6be25fc7b73a9eeedc5f537c5dd7f70da38ebfaf6828bdfdfb7ab2fefff724692fffff56b35fff7f","7fa002aa007fdfc11b54e7dff5f289f9dff25b56ffdeb5430bf45b7032f0fdacf5be25fbfbf3a1eeefc5752dc5edbf71c63cdbbbb51685dfefb349d6ffdff49b49fffff142943c7bc","7fa002aa007fffc112d4e7fff5ea89f9dff26356f75eb51b0bfcdb714af0fd2cf49e25fdfbf351eedfc57514a5dedd70e37cf5d3b68b05dfffb3a556efbff64989fffff562d4fe7fc","3c20014200ffbfe496aaffbff34a45dfbe7516bedbb9f1c631efaef53ac4ec33f3be99fbebf521d6f3d7b06a45edd7b685f8cfbaf3b60bfb7fb662afffbf755712fffff0a5b51efff","7fa002aa007fffc112d4e7fff5ea89f9dff26356f65eb5130bff5b7152f0feacf49e25fdfaf351f2de87751d8ddfff70e26cf5ffb68a89dfbff7a6aeefff324913fffff5a2a8fe7f8","7fa002aa007fffc112d4e7fff5ea89f9dff26356f65eb5130bff5b7152f0feacf49e25fdfaf351f2de87751d8ddfff70e26cf5ffb68a89dfbff3a6aeffff34c913fffff1a2a83e7f8","7fa002aa007fffc112d4e7fff5ea89f9dff26356f65eb5130bff5b7152f0fead749e2bfdfab351f6de87751d8ddfff70e26af5fff68aa9dfbff3a68effff34c933fffff1a2a83e7f8","7fa002aa007fffc112d4e7fff5ea89f9dff26356f75eb51b0bfcdb714af0fd2cf49e25fefaf351f2d787769d8deeff70626c6dffb28a896fbff1a6ae7fff3249137ffff0a2a81e7f8","7fa002aa007fffc112d4e7fff5ea89f9dff26356f75eb51b0bfcdb714af0fd2d749e2bfefab351f6d787769d8deeff70626a6dfff28aa96fbff1a68e7fff3249337ffff0a2a81e7f8","7fa002aa007fdfc11354e7dff5ea89f9dff26356f75fb51b05fcdcb15aecfd23749e6dfdff7351f2de81751daddfff70e24875ffe28aaa6fbf61a60c7fffe249b27fffe0a2a81e7f8","3c20014200ffaac496f4ffb7c34ac8dfb7c516d4dbb7c1c640efabe53a96ec2bf3be4dfbfbf6a1d6f3c7b06dc5edbfb68638cfbaf3b68bfb5fb663aff7bf76d712fffff0a5ab1efff","3c20014200ffaac496f4ffb7c34ac8dfb7c516d4dbb7c1c640efafc53a54ec2ff3be49fbfbf6a1d6f3c7b06dc5edbfb68638cfbaf3b68bfb5fb6632ef7bff6d799fffff0a5ac1effc","3c20014200ffbdc496ecffb2c34a78dfadc51694dbbec1c6a0efbfe53a9aec2bf3be4dfbfbf6a1d6f3c7b06dc5edbfb68638cfbae3b68afb5f6663acf7bfe6d712ffffe0a5a81eff8","3c20014200ffaac496f4ffb7c34ac8dfb7c516d4dbb7c1c640efafc53a54ec2ff3be49fbfbf6a1d6f3c7b06dc5edbfb68638cfbae3b68afb5f6663acf7bfe6d712ffffe0a5a81eff8","3fa0015a00ffeac48af4ffb7c356c8dfb7c506d4dcb7c0f640f3afc6aa54d22ff73e49edfbf3a1d6ffc7b6adc5f5bfb046387fbae3568a6b5f61e3ac7fbfe257127fffe0a5a81eff8","3fa0015a00ffede48afeffb2e356aadfb5e50654d9afc0db40f71fe6a356d5eff33e4deb3bf7a5d6ffd7b6aa45ffd7b023f873bae36a0a6dbf6186ac7fffe269127fffe0a2a81e7f8","03a0001a007fe2c34a34ffa7c59648ffafc34654ddafc51b40d31fe1a35aedeff5be4dee3bf24dd6e9c7b593c5efbfb0aa387ffae2828a6fdf61ab2c7fffe246927fffe0ab281ff78","3520017a003eaac096f43fb7c156c83fb7c012d43f77c15240ff6fc49254fdaff35e49defbf511d6dec7b0edc5edbfb68638cfbae7b68afb5f6263acf7bfe6d712ffffe0a5a81eff8","3520017a003ead6096fa3fb2e156ac3fb5e012563f6fe15340ff1fe49356fdeff35e4dde3bf515d6ded7b0ea45f5d7b683f8dfbae7aa0aefbf6246acffffe6a912ffffe002a8007f8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fe49356fdeff35e4dde3bf515d6ded7b0ea45f5d7b683f8dfbae7aa0aefbf6246acffffe6a912ffffe002a8007f8","3420016a003fade096fe3fb2e156aa3fb5e016543fafc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a8007f8"],"old":[[1,3],[1,5],[1,7],[1,9],[1,11],[1,13],[1,15],[1,17],[1,19],[3,-19],[3,-17],[3,-15],[3,-13],[3,-11],[3,-9],[3,-7],[3,-5],[3,-3],[3,3],[3,5],[3,9],[3,11],[3,13],[3,19],[5,-19],[5,-13],[5,-11],[5,-9],[5,-5],[5,-3],[5,3],[5,5],[5,11],[5,19],[7,-19],[7,-11],[7,-5],[7,-3],[7,3],[7,17],[7,19],[9,-19],[9,-17],[9,-3],[9,3],[9,17],[9,19],[11,-19],[11,-3],[11,3],[11,5],[11,7],[11,13],[11,19],[13,-19],[13,-13],[13,-7],[13,-5],[13,-3],[13,13],[13,15],[13,17],[13,19],[15,-19],[15,-17],[15,-15],[15,-13],[15,13],[15,15],[15,17],[15,19],[17,-19],[17,-17],[17,-15],[17,-13],[17,1],[17,3],[17,5],[17,7],[17,13],[17,15],[17,17],[17,19],[19,-19],[19,-13],[19,-7],[19,-5],[19,-3],[19,-1],[19,1],[19,7],[19,13],[19,19],[21,-19],[21,-7],[21,-1],[21,1],[21,17],[21,19],[23,-19],[23,-17],[23,-1],[23,1],[23,3],[23,17],[23,19],[25,-19],[25,-11],[25,-3],[25,-1],[25,1],[25,9],[25,11],[25,19],[27,-19],[27,-11],[27,-9],[27,-3],[27,-1],[27,1],[27,9],[27,11],[27,19],[29,-19],[29,-17],[29,-15],[29,-13],[29,-11],[29,-9],[29,-7],[29,-5],[29,-3],[29,-1],[29,1],[29,3],[29,5],[29,7],[29,9],[29,11],[29,13],[29,15],[29,17],[29,19]],"turns":[[0,131],[30,98],[35,92],[43,82],[48,75],[50,72],[53,67],[57,59],[62,48],[68,31],[69,25]]}</script>
+<script>
+"use strict";
+const $=x=>document.getElementById(x), data=JSON.parse($('data').textContent), old=new Set(data.old.map(String));
+const cells=[[0,0]], rows=[];
+for(let i=1;i<=29;i++){
+ const row=[];for(let j=-19;j<=19;j++){if((j-i)%2===0){cells.push([i,j]);row.push([i,j]);}}
+ rows.push(row);
+}
+const near=([i,j])=>[[i-1,j-1],[i+1,j-1],[i-1,j+1],[i+1,j+1]];
+function read(idx){
+ const code=data.boards[idx], open=new Set(["0,0"]),dist=new Map([["0,0",1]]);
+ const txt=rows.map((r,i)=>{
+   const z=parseInt(code.slice(i*5,i*5+5),16);
+   return r.map((q,t)=>{if(z>>t&1){open.add(String(q));return "#"}return "."}).join("");
+ }).join("\n")+"\n";
+ const todo=[[0,0]],blocked=new Set();
+ for(let p=0;p<todo.length;p++){
+   const q=todo[p],d=dist.get(String(q));for(const z of near(q)){
+     const key=String(z);
+     if(!open.has(key)||dist.has(key))continue;
+     dist.set(key,d+1);todo.push(z);
+   }
+   if(d===21&&String(q)!=="16,-6"&&String(q)!=="14,6")for(const z of near(q))if(old.has(String(z)))blocked.add(String(z));
+ }
+ let score=0,o=0;for(const [k,v] of dist)if(v===38){score++;o+=old.has(k)}
+ if(open.size!==dist.size||Math.max(...dist.values())!==38)throw Error("盤面資料不完整");
+ return {idx,dist,txt,score,o,m:score-o,d:blocked.size,e:131-o-blocked.size};
+}
+const boards=data.boards.map((_,j)=>read(j));
+
+const turns=data.turns;
+let m=67,o=33,zoom=false,picked="14,-6",board;
+function trim(a,b){
+ const src=boards[a],dist=new Map(src.dist);
+ const txt=rows.map(row=>row.map(q=>{
+    const key=String(q);
+    if(dist.get(key)===38&&old.has(key)&&--b<0)dist.delete(key);
+    return dist.has(key)?"#":".";
+ }).join("")).join("\n")+"\n";
+ return {txt,dist};
+}
+function axes(){
+ const a=zoom?48:0,b=zoom?76:135;
+ return {a,b,x:i=>45+398*(i-a)/(69-a),y:j=>246-214*j/b};
+}
+function plot(){
+ const {a,b,x,y}=axes(),pts=turns.filter(t=>t[0]>=a);
+ let s='<g font-size="14"><text x="12" y="16">舊位置 O</text><text x="442" y="285" text-anchor="end">新位置 M</text>';
+ const poly=pts.map(([i,j])=>x(i)+" "+y(j)).join(" L");
+ s+=`<path d="M45 246 L${poly} L443 246 Z" fill="#e0f0e8"/>`;
+ for(const i of zoom?[48,51,54,57,60,63,66,69]:[0,10,20,30,40,50,60,69]){
+    s+=`<path d="M${x(i)} 32 V246" stroke="#c8d9d4"/><text x="${x(i)}" y="264" text-anchor="middle">${i}</text>`;
+ }
+ for(const j of zoom?[0,15,30,45,60,75]:[0,25,50,75,100,125]){
+    s+=`<path d="M45 ${y(j)} H443" stroke="#c8d9d4"/><text x="37" y="${y(j)+4}" text-anchor="end">${j}</text>`;
+ }
+ s+=`<path d="M${poly}" fill="none" stroke="#6b9489" stroke-width="1.7"/>`;
+ for(let i=a;i<=69;i++)s+=`<circle cx="${x(i)}" cy="${y(boards[i].o)}" r="${zoom?3.6:2.4}" fill="#096751"/>`;
+ s+=`<path d="M45 ${y(o)} H${x(m)} V246 M${x(m)} ${y(o)} V${y(boards[m].o)}" fill="none" stroke="#a0461b" stroke-width="1.8" stroke-dasharray="5 3"/><circle cx="${x(m)}" cy="${y(o)}" r="6.6" stroke="#3e3719" stroke-width="1.9" fill="#ffbf36"/>`;
+ if(!zoom)s+='<circle cx="45" cy="246" r="3.3" stroke="#61716e" stroke-width="1.5" fill="white"/>';
+ $("plane").innerHTML=s+"</g>";
+ $("picked").textContent=`已選 ${m} 新、${o} 舊`;
+ $("zoom").textContent=zoom?"看全部":"放大右端";
+}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function refresh(){
+ const max=boards[m].o,low=Number(!m);
+ o=Math.max(low,Math.min(max,o));
+ if(m<48)zoom=false;
+ $("fresh").value=$("m").value=m;
+ for(const tag of ["kept","o"]){
+    const e=$(tag);e.min=low;e.max=max;e.value=o;
+ }
+ $("title").textContent=`${m} 個新位置，最多留 ${max} 個舊位置`;
+ $("score").innerHTML=`<span class="new">${m} 新</span> ＋ <span class="old">${o} 舊</span> ＝ ${m+o} 顆`;
+ $("cap").disabled=o===max;
+ for(const e of document.querySelectorAll("[data-m]"))e.setAttribute("aria-pressed",+e.dataset.m===m&&max===o);
+ let i=1;while(turns[i][0]<m)i++;
+ const [u,p]=turns[i-1],[v,q]=turns[i],d=gcd(p-q,v-u),a=(p-q)/d,b=(v-u)/d,c=a*u+b*p;
+ const desc=o===max?"這張已經留到最多。":`這張少留 ${max-o} 舊，只關掉第 38 回合才到的末層格。`;
+ $("formula").innerHTML=`<b>${u} 至 ${v} 新　${a} M ＋ ${b===1?"":b} O ≤ ${c}</b>固定 ${m} 新，解出舊位置上限，再向下取整，得到 ${max}。${desc}`;
+ board=trim(m,o);
+ plot();draw();
+}
+function choose(x,z){
+ m=Math.max(0,Math.min(69,Math.round(x)));
+ o=z==null?boards[m].o:Math.round(z);
+ refresh();
+}
+$("fresh").oninput=e=>choose(+e.target.value);
+$("kept").oninput=e=>choose(m,+e.target.value);
+$("m").onchange=e=>choose(+e.target.value);
+$("o").onchange=e=>choose(m,+e.target.value);
+$("cap").onclick=()=>choose(m);
+$("zoom").onclick=()=>{zoom=!zoom;if(zoom&&m<48)choose(67);else plot()};
+for(const e of document.querySelectorAll("[data-m]"))e.onclick=()=>{ $("step").value=38;choose(+e.dataset.m) };
+$("plane").onclick=e=>{
+ const {a,b}=axes();
+ const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform($("plane").getScreenCTM().inverse());
+ choose(Math.max(a,a+(pt.x-45)/398*(69-a)),b*(246-pt.y)/214);
+};
+function draw(){
+ const t=+$("step").value;
+ $("when").textContent=`第 ${t} 回合`;
+ $("prev").disabled=t===1;$("next").disabled=t===38;
+ let s="",z="",n=0;
+ for(const q of cells){
+    const [i,j]=q,key=String(q),x=(j+19)*10+22,y=i*10+24;
+    const v=board.dist.get(key);
+    const fill=v==null?"#e5e9e6":v>t?"#fff":v===38?(old.has(key)?"#1957a7":"#ca5c0b"):v===t?"#007364":"#b4cbc6";
+    n+=Number(v===t);
+    s+=`<path data-k="${key}" d="M${x} ${y-9.45}l9.45 9.45 -9.45 9.45 -9.45 -9.45Z" fill="${fill}" stroke="#cbdad6" stroke-width=".5"/>`;
+    if(!v)s+=`<circle cx="${x}" cy="${y}" r="1.45" fill="#b4c1be" pointer-events="none"/>`;
+    if(key===picked)z=`<circle cx="${x}" cy="${y}" r="10.6" stroke-width="2.3" stroke="#162f3d" fill="none" pointer-events="none"/>`;
+ }
+ for(let i=0;i<=29;i++)if(i%5===0||i===29)s+=`<text x="7" y="${i*10+27}" text-anchor="middle">${i}</text>`;
+ for(let j=-15;j<=15;j+=5)s+=`<text x="${(j+19)*10+22}" y="11" text-anchor="middle">${j}</text>`;
+ $("map").innerHTML=`<g font-size="10">${s}${z}</g>`;
+ $("here").textContent=`第 ${t} 回合第一次走到 ${n} 格`;
+ const v=board.dist.get(picked);
+ $("cell").textContent=`(${picked.replace(",",", ")})　${v?"第 "+v+" 回合抵達":"這格是牆"}${v===38?(old.has(picked)?"，屬於舊位置":"，屬於新位置"):""}`;
+}
+$("map").onclick=e=>{if(e.target.dataset.k){picked=e.target.dataset.k;draw()}};
+function jump(t){$("step").value=t;draw()}
+$("step").oninput=draw;$("prev").onclick=()=>jump(+$("step").value-1);$("next").onclick=()=>jump(+$("step").value+1);
+$("end").onclick=()=>jump(38);
+$("fork").onclick=()=>{ $("step").value=21;picked="14,-6";choose(67);$("map").scrollIntoView({block:"center"}) };
+$("go").onclick=()=>{
+ const link=document.createElement("a");
+ link.href=URL.createObjectURL(new Blob([board.txt],{type:"text/plain;charset=utf-8"}));
+ link.download=`mist-${m}-${o}.txt`;link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),1200);
+};
+for(let i=0;i<70;i++)if(boards[i].m!==i)throw Error("新位置數不符");
+refresh();
+</script>
+</html>

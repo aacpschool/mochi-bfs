@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 100｜第 99 顆從哪裡來？</title>
+<style>
+:root{--ink:#132e38;--sub:#48636c;--paper:#f5f4ed;--line:#d0dbd8;--teal:#006052;--blue:#1853a0;--ochre:#a94c00}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1040px;padding:24px clamp(10px,3vw,36px) 56px;margin:auto}
+header,nav,.line,.legend,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}header,.line{justify-content:space-between}
+header,footer,.legend{color:var(--sub);font-size:.9rem}a,header strong{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.7rem,4.1vw,2.45rem);line-height:1.2;margin:20px 0 12px}button,select{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #9eb5b5;border-radius:8px;background:white;padding:6px 12px}
+button{font-weight:650}button[aria-pressed=true],button:hover{color:white;background:var(--teal);border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #b55111;outline-offset:3px}nav{gap:7px}p{margin:10px 0}
+article{padding:clamp(10px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin:15px 0}
+.help{color:var(--sub);font-size:.92rem}
+#story{font-size:1.03rem;max-width:53em;margin:14px 0}
+.seek{display:flex;align-items:center;gap:10px}input{min-width:30px;flex:1;accent-color:var(--teal);cursor:pointer}
+.seek button{padding:4px 11px}output{font-weight:760;color:var(--teal);min-width:86px}
+.legend{padding:10px 0 2px;gap:6px 14px}.legend span:before{display:inline-block;content:"";width:.72em;height:.72em;border-radius:2px;background:var(--swatch);margin-right:.42em}
+.panes{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:12px 0}
+section{min-width:0;padding:11px 14px;border:1px solid var(--line);border-radius:11px;background:#f6f9f7}
+section:last-child{border-color:#7caea1;background:#eef8f2}
+section strong{font-size:1.3rem}section:last-child strong{color:var(--teal)}
+.stats,.place{font-size:.9em;color:var(--sub)}section button{padding:3px 9px;font-weight:500;font-size:.85em}
+svg{display:block;width:100%;max-height:390px;cursor:crosshair;user-select:none;touch-action:pan-y}
+#info{min-height:2.7em;padding:9px 14px;background:#f4f2eb;border-radius:8px}
+summary{cursor:pointer;font-weight:650}.opts{display:flex;gap:14px;flex-wrap:wrap;font-size:.96rem;margin-top:10px}select{max-width:100%}
+@media(max-width:650px){main{padding-top:13px}article{padding:10px}.panes{gap:5px}section{padding:7px 5px}.place{display:none}section .line{gap:3px}.stats{font-size:.81em}.stats span{display:block}section button{font-size:.73em;padding:3px 5px}section strong{font-size:1.04rem}.legend{font-size:.77em}.seek{gap:5px}.seek button{padding:4px 8px}.seek output{min-width:73px;font-size:.92rem}button{font-size:.88rem;padding:6px 9px}#story,#info{font-size:.91rem}nav{gap:6px}}
+</style>
+<main>
+<header><strong>糰子大家族　/　100</strong><a href="../proofs.md#dusk">讀證明</a></header>
+<h1>第 99 顆從哪裡來？</h1>
+<nav><button id="first">兩張都是 68 新</button><button id="second">少一新，換六舊</button></nav>
+<p id="story"></p>
+<article>
+<div class="seek">
+<output id="when" for="step"></output><button id="prev" aria-label="前一回合">−</button>
+<input type="range" id="step" aria-label="回合" min="1" max="38" value="38">
+<button id="next" aria-label="下一回合">＋</button><button id="start">看岔路</button><button id="end">末層</button>
+</div>
+<div class="legend">
+<span style="--swatch:#007364">本回合</span><span style="--swatch:#b4cbc6">已走過</span>
+<span style="--swatch:#1957a7">末層舊位置</span><span style="--swatch:#ca5c0b">末層新位置</span>
+<span style="--swatch:#962260">回合不同</span>
+</div>
+<div class="panes">
+<section><div class="line"><strong id="score0"></strong><button id="dl0">下載盤面</button></div><div class="stats" id="stats0"></div><svg id="a" role="img" aria-label="比較盤的抵達路線"></svg></section>
+<section><div class="line"><strong id="score1"></strong><button id="dl1">下載盤面</button></div><div class="stats" id="stats1"></div><svg id="b" role="img" aria-label="99 顆盤的抵達路線"></svg></section>
+</div>
+<div id="info" aria-live="polite"></div>
+<p class="help">點格子看兩張盤的抵達回合。橫軸是 j，縱軸是 i，沿斜線走一步。粉紅框表示這格的開關或抵達回合在兩張盤上不同。</p>
+<div class="line"><nav><button id="crop">放大改道處</button><button id="wide">看全圖</button></nav>
+<span id="number" class="place"></span></div>
+</article>
+<details><summary>換一種接法，前後兩張盤一起換</summary>
+<div class="opts"><label>中線末三角　<select id="tail"><option>A　33、封、37</option><option>B　33、35、封</option><option>C　33、35、37</option></select></label>
+<label>左側加枝　<select id="arm"><option>兩枝都留</option><option>刪去 (14, −4)</option><option>刪去 (14, −6)</option></select></label></div>
+<p class="help">三種接法的數字代表第幾回合到達。左側刪去任一枝，都會讓擋住的舊位置少一個，末層完全相同。按「看全圖」可以比較它們。</p>
+</details>
+<footer><p>下載的是 29 排斜框。每張都能用倉庫中的 <a href="../../../tools/frame.py">frame.py</a> 驗算。</p></footer>
+</main>
+<script id="data" type="application/json">{"boards":["3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35ec9dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a81e7f8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35e49dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a81e7f8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35e89dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66912ffffe0a2a81e7f8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35ec9dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66b12ffffe0a5a81eff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35e49dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66b12ffffe0a5a81eff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35e89dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66b12ffffe0a5a81eff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35ec9dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66b12ffffe0a6a81eff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35e49dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66b12ffffe0a6a81eff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35e89dd2bf515d6eed7b1ea45ddd7b503f89fbae76a0a77bf64c6acefffe66b12ffffe0a6a81eff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35ec9de2bf515d6ded7b0ea45f5d7b683f8dfbae3aa0aefbf6646acffffe56912ffffe002a8007f8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35e49de2bf515d6ded7b0ea45f5d7b683f8dfbae3aa0aefbf6646acffffe56912ffffe002a8007f8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35e89de2bf515d6ded7b0ea45f5d7b683f8dfbae3aa0aefbf6646acffffe56912ffffe002a8007f8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35ec9de2bf515d6ded7b0ea45f5d7b683f8dfbae3aa0aefbf6646acffffe56b12ffffe005a800ff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35e49de2bf515d6ded7b0ea45f5d7b683f8dfbae3aa0aefbf6646acffffe56b12ffffe005a800ff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35e89de2bf515d6ded7b0ea45f5d7b683f8dfbae3aa0aefbf6646acffffe56b12ffffe005a800ff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35ec9de2bf515d6ded7b0ea45f5d7b683f8dfbae3aa0aefbf6646acffffe56b12ffffe006a800ff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35e49de2bf515d6ded7b0ea45f5d7b683f8dfbae3aa0aefbf6646acffffe56b12ffffe006a800ff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc49354fdeff35e89de2bf515d6ded7b0ea45f5d7b683f8dfbae3aa0aefbf6646acffffe56b12ffffe006a800ff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a8007f8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc493549deff75e497e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a8007f8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc493549deff75e897e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe369127fffe002a8007f8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe36b127fffe005a800ff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc493549deff75e497e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe36b127fffe005a800ff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc493549deff75e897e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe36b127fffe005a800ff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc493549deff75ec97e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe36b127fffe006a800ff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc493549deff75e497e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe36b127fffe006a800ff8","3520017a003eade096fe3fb2e156aa3fb5e012543f6fc15340ff1fc493549deff75e897e2bf515d6ded7b6ea45f5d7b083f87fbae2aa0a7fbf6146ac7fffe36b127fffe006a800ff8"],"old":[[1,3],[1,5],[1,7],[1,9],[1,11],[1,13],[1,15],[1,17],[1,19],[3,-19],[3,-17],[3,-15],[3,-13],[3,-11],[3,-9],[3,-7],[3,-5],[3,-3],[3,3],[3,5],[3,9],[3,11],[3,13],[3,19],[5,-19],[5,-13],[5,-11],[5,-9],[5,-5],[5,-3],[5,3],[5,5],[5,11],[5,19],[7,-19],[7,-11],[7,-5],[7,-3],[7,3],[7,17],[7,19],[9,-19],[9,-17],[9,-3],[9,3],[9,17],[9,19],[11,-19],[11,-3],[11,3],[11,5],[11,7],[11,13],[11,19],[13,-19],[13,-13],[13,-7],[13,-5],[13,-3],[13,13],[13,15],[13,17],[13,19],[15,-19],[15,-17],[15,-15],[15,-13],[15,13],[15,15],[15,17],[15,19],[17,-19],[17,-17],[17,-15],[17,-13],[17,1],[17,3],[17,5],[17,7],[17,13],[17,15],[17,17],[17,19],[19,-19],[19,-13],[19,-7],[19,-5],[19,-3],[19,-1],[19,1],[19,7],[19,13],[19,19],[21,-19],[21,-7],[21,-1],[21,1],[21,17],[21,19],[23,-19],[23,-17],[23,-1],[23,1],[23,3],[23,17],[23,19],[25,-19],[25,-11],[25,-3],[25,-1],[25,1],[25,9],[25,11],[25,19],[27,-19],[27,-11],[27,-9],[27,-3],[27,-1],[27,1],[27,9],[27,11],[27,19],[29,-19],[29,-17],[29,-15],[29,-13],[29,-11],[29,-9],[29,-7],[29,-5],[29,-3],[29,-1],[29,1],[29,3],[29,5],[29,7],[29,9],[29,11],[29,13],[29,15],[29,17],[29,19]]}</script>
+<script>
+"use strict";
+const $=x=>document.getElementById(x), data=JSON.parse($('data').textContent), old=new Set(data.old.map(String));
+const cells=[[0,0]], rows=[];
+for(let i=1;i<=29;i++){
+ const row=[];for(let j=-19;j<=19;j++){if((j-i)%2===0){cells.push([i,j]);row.push([i,j]);}}
+ rows.push(row);
+}
+const near=([i,j])=>[[i-1,j-1],[i+1,j-1],[i-1,j+1],[i+1,j+1]];
+function read(idx){
+ const code=data.boards[idx], open=new Set(["0,0"]),dist=new Map([["0,0",1]]);
+ const txt=rows.map((r,i)=>{
+   const z=parseInt(code.slice(i*5,i*5+5),16);
+   return r.map((q,t)=>{if(z>>t&1){open.add(String(q));return "#"}return "."}).join("");
+ }).join("\n")+"\n";
+ const todo=[[0,0]],blocked=new Set();
+ for(let p=0;p<todo.length;p++){
+   const q=todo[p],d=dist.get(String(q));for(const z of near(q)){
+     const key=String(z);
+     if(!open.has(key)||dist.has(key))continue;
+     dist.set(key,d+1);todo.push(z);
+   }
+   if(d===21&&String(q)!=="16,-6"&&String(q)!=="14,6")for(const z of near(q))if(old.has(String(z)))blocked.add(String(z));
+ }
+ let score=0,o=0;for(const [k,v] of dist)if(v===38){score++;o+=old.has(k)}
+ if(open.size!==dist.size||Math.max(...dist.values())!==38)throw Error("盤面資料不完整");
+ return {idx,dist,txt,score,o,m:score-o,d:blocked.size,e:131-o-blocked.size};
+}
+const boards=data.boards.map((_,j)=>read(j));
+let alt=0,wide=false,picked=null,pair=[];
+function refresh(){
+ const ix=$("arm").selectedIndex+3*$("tail").selectedIndex;
+ pair=[boards[9*alt+ix],boards[9+ix]];
+ $("first").setAttribute("aria-pressed",!alt);$("second").setAttribute("aria-pressed",!!alt);
+ $("wide").setAttribute("aria-pressed",wide);$("crop").setAttribute("aria-pressed",!wide);
+ $("story").textContent=alt?
+ "兩張圖到第 31 回合都一樣。左圖在第 32 回合走到 (15, 15)，右圖把這條路封住。到最後，右圖少拿一個新位置，卻多留了六個舊位置。":
+ "第 20 回合，左圖走到 (15, 5)。右圖封住這格，讓 (16, 6) 晚兩回合到。兩圖都有 68 新，右圖多留一舊。";
+ picked=alt?"15,15":"16,6";draw();
+}
+function info(){
+ const when=i=>pair[i].dist.has(picked)?`第 ${pair[i].dist.get(picked)} 回合`:"封住";
+ $("info").textContent=`(${picked.replace(",",", ")})　左圖 ${when(0)}　／　右圖 ${when(1)}`;
+}
+function draw(){
+ const t=+$("step").value;
+ $("when").value=`第 ${t} 回合`;
+ $("prev").disabled=t===1;$("next").disabled=t===38;
+ const first=wide?0:10,left=wide?-19:0;
+ const W=(19-left)*10+38,H=(29-first)*10+38;
+ for(let n=0;n<2;n++){
+   const p=pair[n],other=pair[1-n];
+   $("score"+n).textContent=`${p.score} 顆`;
+   $("stats"+n).innerHTML=`${p.m} 新 ＋ ${p.o} 舊 <span>d＝${p.d}，e＝${p.e}</span>`;
+   let s="",z="";
+   for(const q of cells){
+     const [i,j]=q,key=String(q);if(j<left||i<first)continue;
+     const x=(j-left)*10+22,y=(i-first)*10+22;
+     const v=p.dist.get(key),b=other.dist.get(key);
+     let fill=v==null?"#e2e8e5":v>t?"#ffffff":v===38?(old.has(key)?"#1957a7":"#ca5c0b"):v===t?"#007364":"#b4cbc6";
+     const diff=v!==b&&Math.min(v??99,b??99)<=t;
+     const edge=diff?"#962260":"#d2ddd9";
+     s+=`<path data-k="${key}" d="M${x} ${y-9.45}l9.45 9.45 -9.45 9.45 -9.45 -9.45Z" fill="${fill}" stroke="${edge}" stroke-width="${diff?1.35:.45}"/>`;
+     if(!v)s+=`<circle cx="${x}" cy="${y}" r="1.55" fill="#b1bfb9" pointer-events="none"/>`;
+     if(key===picked)z=`<circle cx="${x}" cy="${y}" r="11" fill="none" stroke="#153940" stroke-width="1.5" pointer-events="none"/>`;
+   }
+   for(let i=first;i<=29;i++)if(i%5===0||i===29)s+=`<text x="8" y="${(i-first)*10+24}" text-anchor="middle">${i}</text>`;
+   for(let j=left;j<=19;j++)if(j%5===0||j===19)s+=`<text x="${(j-left)*10+22}" y="9" text-anchor="middle">${j}</text>`;
+   const el=$(n?"b":"a");el.setAttribute("viewBox",`0 0 ${W} ${H}`);
+   el.innerHTML=`<g font-size="${wide?8:6.6}" fill="#526468">${s}${z}</g>`;
+ }
+ const total=p=>[...p.dist.values()].filter(x=>x===t).length;
+ $("number").textContent=`本回合全圖　左 ${total(pair[0])} 顆，右 ${total(pair[1])} 顆`;
+ info();
+}
+for(const id of ["a","b"])$(id).onclick=e=>{if(e.target.dataset.k){picked=e.target.dataset.k;draw()}};
+function jump(t){$("step").value=t;draw()}
+$("step").oninput=draw;$("prev").onclick=()=>jump(+$("step").value-1);$("next").onclick=()=>jump(+$("step").value+1);
+$("first").onclick=()=>{alt=0;refresh()};$("second").onclick=()=>{alt=2;refresh()};
+$("crop").onclick=()=>{wide=false;draw();$("crop").setAttribute("aria-pressed",true);$("wide").setAttribute("aria-pressed",false)};
+$("wide").onclick=()=>{wide=true;draw();$("crop").setAttribute("aria-pressed",false);$("wide").setAttribute("aria-pressed",true)};
+$("tail").onchange=$("arm").onchange=refresh;
+$("start").onclick=()=>jump(alt?32:20);$("end").onclick=()=>jump(38);
+for(let n=0;n<2;n++)$("dl"+n).onclick=()=>{
+ const p=pair[n],a=document.createElement("a");a.href=URL.createObjectURL(new Blob([p.txt],{type:"text/plain"}));a.download=`dusk-${p.score}-${p.idx}.txt`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+refresh();
+</script>
+</html>

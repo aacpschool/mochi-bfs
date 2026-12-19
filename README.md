@@ -53,7 +53,7 @@ $$
 | 最新下界怎麼來的？ | [讓接縫與分岔錯開](studies/assembly/README.md)，同一批 281 顆可以晚兩步抵達。[挑一顆看路線](studies/assembly/acorn/acorn.html) · [八圖驗證](studies/assembly/acorn/verify.py) |
 | 如何限制任何盤面的得分？ | [最後三步與七格窗](studies/panes/README.md)排除無法同時接上的最短路。[試選四個入口](studies/panes/sieve.html) · [整數報告](studies/panes/upper-report.txt) · [歷史比較](studies/overnight/README.md) |
 | Thue–Morse 序列為何出現？ | [五種符號與精確級數](studies/signal/README.md)用它辨別時間差。這個證明沒有要求最佳盤面本身呈現這個序列。 |
-| 固定斜框的第 38 回合能吃幾顆？ | [放開第 21 回合仍最多 131 顆](studies/lantern/README.md)，恰有 96 種滿分末層。換到[最多 69 個新位置](studies/ford/README.md)時，必經一段能反著走的路。 |
+| 固定斜框的第 38 回合能吃幾顆？ | [固定斜框的 6,259 種配對](studies/frontiers/README.md)，拿到 69 個新位置時最多再留 25 個舊位置。[點分數取實盤](studies/frontiers/mist/mist.html)。 |
 
 ## 新方向　如果指定 64 顆糰子的位置呢？
 
@@ -79,7 +79,7 @@ python3 tools/check.py
 
 ## 一起研究
 
-[待解問題](OPEN_PROBLEMS.md)列出六個方向。喜歡小盤搜尋，可以從[69 個新位置](studies/ford/ford.html)挑戰多留一個舊位置，或從[第 21 回合的 575 種走法](studies/lantern/lantern.html)再往前放開兩回合，挑戰 132 顆。想直接縮小漸近密度的範圍，可以挑戰 20.4% 的下界，或改進現有的全域上界。想接著研究同步路網，Q5 問的是再等兩步能省幾格，Q6 則試著只挪動最擁擠的幾個入口。
+[待解問題](OPEN_PROBLEMS.md)從小盤到大盤都有。放開[第 19 回合](studies/lantern/README.md)能拿 132 顆嗎？[六組留空的小圖](studies/assembly/proofs.md#acorn)任填一種，即可把下界推到 20.4%。Q5、Q6 則分別問 64 個目標的路長和外框。
 
 第一次參加，可以先驗[這張有九個新位置的盤面](studies/harbor/nine.txt)。改幾格再跑一次，看看總顆數和新位置數是否一起增加。
 

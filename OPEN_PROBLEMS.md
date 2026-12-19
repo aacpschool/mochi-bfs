@@ -2,28 +2,24 @@
 
 [研究首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [參與研究](CONTRIBUTING.md) · [現有討論](https://github.com/aacpschool/mochi-bfs/issues)
 
-截至 2026-12-20，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a，[092](studies/wharf/README.md) 解答 Q1b，[093](studies/lantern/README.md) 解答 Q2a，[094](studies/ford/README.md) 解答 Q1c。[095](studies/entropy/README.md) 至 [097](studies/river/README.md) 從分岔與指定目標研究同步，衍生出 Q5、Q6。[098](studies/panes/README.md) 解答 Q4b，[099](studies/assembly/README.md) 解答 Q3。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
+截至 2026-12-20，[087](studies/sprout/README.md) 解答 Q1，[088](studies/loft/README.md) 解答 Q4，[089](studies/harbor/README.md) 解答 Q1a 與 Q2，[090](studies/nook/README.md) 解答 Q4a，[092](studies/wharf/README.md) 解答 Q1b，[093](studies/lantern/README.md) 解答 Q2a，[094](studies/ford/README.md) 解答 Q1c。[095](studies/entropy/README.md) 至 [097](studies/river/README.md) 從分岔與指定目標研究同步，衍生出 Q5、Q6。[098](studies/panes/README.md) 解答 Q4b，[099](studies/assembly/README.md) 解答 Q3，[100](studies/frontiers/README.md) 解答 Q1d。討論時請附問題編號、盤面條件與能重現結果的檔案。反例或排除一個分支也很有用。
 
 | 問題 | 適合的方向 | 可以先做的一步 |
 |---|---|---|
-| Q1d 留住 69 個新位置，能吃到 95 顆嗎？ | 小盤搜尋、前緣 DP | 左右各加一個角，試著留下 26 個舊位置。 |
+| Q1e 改幾格才能走遍 67 新、33 舊的實盤？ | 盤面搜尋、連通分量 | 試把兩張滿分盤接起來，每一步也要保持滿分。 |
 | Q2b 再放開第 19 回合，能拿 132 顆嗎？ | 前緣 DP、排除證明 | 保留兩個原位，在第 19 回合多加一格。 |
 | Q3a 漸近下界能到 20.4% 嗎？ | 構造、同步與拼接 | 用寬框吃到 282 顆，或窄框吃到 273 顆。 |
 | Q4c 全域上界能低於 22.96% 嗎？ | 組合證明、整數驗證 | 選七格窗裡仍拿高分的一種，找出接不上去的原因。 |
 | Q5 同步走到 64 點，等到第 108 步能再省格嗎？ | 平面分區、子集合 DP | 找一張 1,304 格以內的盤面，或排除所有這樣的盤面。 |
 | Q6 同步接上 64 份模組，能只挪擁擠的入口嗎？ | 構造、局部改線 | 用第 222 款維持 5,056 顆，挑戰面積小於 709²。 |
 
-## Q1d　留住 69 個新位置，能吃到 95 顆嗎？
+## Q1e　改幾格才能走遍 67 新、33 舊的實盤？
 
 **固定斜框。** 沿用 [086 plume](studies/plume/README.md) 的條件。把 [078](studies/latch/README.md) 的 96 種滿分末層取聯集，得到 143 個舊位置。第 38 回合落在聯集內、外的格數分別記為 $O,M$，總顆數是 $F=O+M$。第 21 回合的加枝會擋住 $d$ 個舊位置。除了這筆代價以外，多讓的格數是 $e=131-d-O$。
 
-**Q1c 已解。** [094 ford](studies/ford/README.md) 給出[每個 $e$ 的最大 $M$](studies/ford/ford.html)。第 41 個新位置需要 $e=39$，最多的 69 個恰在 $101\le e\le127$ 能達到。要有 69 個，左右都得加枝，所以 $d\ge4$，最多還能保留 26 個舊位置。
+**Q1d 已解。** [094](studies/ford/README.md) 證明新位置最多 69 個。[100](studies/frontiers/README.md) 證明此時最多留 25 舊，總共 94 顆。若改成 67 新，最多留 33 舊，恰有 164 種末層。
 
-```bash
-python3 -B tools/frame.py studies/ford/high.txt
-```
-
-這張圖有 69 新、25 舊， $d=5$。想多保留一個舊位置，必須 $e=101,d=4$，左右各加一個角，新位置分成左 32、右 37。能做到嗎？更一般地，給定新位置數 $M$，舊位置數 $O$ 最大能有多少？[092](studies/wharf/README.md) 的取等清單可以處理其中一部分。
+讓每一步的改動格數盡可能小。全程維持 67 新，途中若准少留一兩個舊位置，答案會變嗎？
 
 ## Q2b　再放開第 19 回合，能拿 132 顆嗎？
 

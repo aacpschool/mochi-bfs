@@ -13,7 +13,7 @@
 | Thue–Morse 序列能幫忙算出多少位？ | [022 邊界誤差](rate/README.md) → [025 精確級數](signal/README.md) → [027 指定精度](precision/README.md) → [028 反例](nested/README.md) |
 | 同樣 79 顆，早兩步有什麼用？ | [037 接線與時間差](atlas/README.md) → [041 合併樹](pivot/README.md) → [076 下界構造](summit/README.md) → [077 已排除的小改法](north/README.md) → [091 這套拼法的極限](crest/README.md) → [099 接縫錯位](assembly/README.md) |
 | 怎麼限制所有盤面？ | [007 相鄰視窗](flow/README.md) → [045 最後兩步](routes/README.md) → [055 整數驗證](stone/README.md) → [088 逐層拼窗](loft/README.md) → [090 缺角估計](nook/README.md) → [098 最後三步](panes/README.md) |
-| 第 38 回合還能多一顆嗎？ | [078 原先的 96 種末層](latch/README.md) → [083 舊位置聯集](cove/README.md) → [084 必要條件](shoal/README.md) → [086 新位置的代價](plume/README.md) → [089 放開外邊](harbor/README.md) → [092 換到 40 個新位置](wharf/README.md) → [093 放開第 21 回合](lantern/README.md) → [094 兩條路拿 69 新](ford/README.md) |
+| 第 38 回合還能多一顆嗎？ | [078 原先的 96 種末層](latch/README.md) → [083 舊位置聯集](cove/README.md) → [084 必要條件](shoal/README.md) → [086 新位置的代價](plume/README.md) → [089 放開外邊](harbor/README.md) → [092 換到 40 個新位置](wharf/README.md) → [093 放開第 21 回合](lantern/README.md) → [094 兩條路拿 69 新](ford/README.md) → [100 得分表](frontiers/README.md) |
 | 指定目標後，多等八步為什麼能省 44 格？ | [018 分岔代價](squaretree/README.md) → [095 分岔與熵](entropy/README.md) → [096 四角分區](sectors/README.md) → [097 最小外框](river/README.md) |
 
 ## 讀到一半怎麼跳？

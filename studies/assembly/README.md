@@ -3,7 +3,7 @@
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
 <!-- study-nav -->
-**099 · assembly**　[← 098 panes](../panes/README.md) · [研究年表](../00-timeline/README.md#s099)
+**099 · assembly**　[← 098 panes](../panes/README.md) · [研究年表](../00-timeline/README.md#s099) · [100 frontiers →](../frontiers/README.md)
 
 建議先讀 [040 seam](../seam/README.md)、[091 crest](../crest/README.md)、[098 panes](../panes/README.md)
 <!-- /study-nav -->

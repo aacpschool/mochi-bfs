@@ -24,6 +24,7 @@ python3 tools/check.py
 |---|---|---|
 | [098 七格窗的全域上界](studies/panes/README.md) | `python3 -B studies/panes/verify.py --quick` | 核對實盤和報告。省略 `--quick` 重建全部視窗，建議預留 6 GiB 記憶體。 |
 | [099 八圖合併的漸近下界](studies/assembly/README.md) · [推導](studies/assembly/proofs.md) | `python3 -B studies/assembly/acorn/verify.py` | 1,093 個節點，六組充分條件。另跑 [audit.py](studies/assembly/acorn/audit.py) 檢查小圖與合併骨架。 |
+| [100 第 38 回合的得分表](studies/frontiers/README.md) · [推導](studies/frontiers/proofs.md) | `python3 -B studies/frontiers/mist/verify.py --all` | 核對 6,259 組非零配對。`--full` 另重建五張表與三個上界。 |
 
 ## 095 至 097　分岔、64 點與最小外框
 
@@ -40,7 +41,7 @@ python3 -B tools/verify_routes.py
 
 ## 檢查自己畫的斜框
 
-針對[問題 Q1d 與 Q2b](OPEN_PROBLEMS.md)，可直接檢查一張盤面。把指令末尾的路徑換成你自己的檔案即可。
+針對[問題 Q1e 與 Q2b](OPEN_PROBLEMS.md)，可直接檢查一張盤面。把指令末尾的路徑換成你自己的檔案即可。
 
 ```bash
 python3 -B tools/frame.py studies/plume/six0.txt
