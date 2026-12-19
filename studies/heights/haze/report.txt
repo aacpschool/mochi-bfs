@@ -1,0 +1,17 @@
+Checked all 1-row boards through width 15.
+Checked all 2-row boards through width 8.
+h lane_lengths delta(width,L,R) initial(width,L,R) beta
+6 [6, 8, 8] (12, 38, 38) (13, 35, 33) 19/6
+7 [8, 10, 8] (12, 44, 44) (13, 37, 35) 11/3
+10 [14, 16, 42] (24, 130, 130) (13, 37, 35) 65/12
+h parity(plain) vertices edges unit max_potential
+4 0 16 36 4 6
+5 0 39 97 4 4
+5 1 52 140 4 4
+6 0 152 466 12 18
+6 1 140 496 12 16
+7 0 585 2425 6 12
+7 1 348 1482 6 11
+10 0 14708 127752 24 74
+10 1 12458 98170 24 86
+Checked 231,064 integer inequalities.

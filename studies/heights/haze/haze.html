@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 105｜繞過兩頭，再一起出發</title>
+<style>
+:root{--paper:#f6f6ee;--ink:#172f3a;--line:#d2ddd8;--sub:#4f6470;--blue:#1746a1;--orange:#ac4118;--teal:#006459;--light:#e4f2e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1140px;margin:auto;padding:26px clamp(12px,4vw,42px) 54px}
+header,nav,.choose,.bar,.legend,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+header,.line{justify-content:space-between}
+header,small,p.note,.legend{font-size:.91rem;color:var(--sub)}
+header{font-weight:650}header strong,output,a{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.8rem,4vw,2.55rem);line-height:1.2;margin:25px 0 10px;letter-spacing:.015em}
+h2{font-size:1.16rem;margin:0 0 6px}p{margin:.5em 0 1em}p:last-child{margin-bottom:0}
+article{background:white;border-radius:16px;border:1px solid var(--line);padding:clamp(12px,2.25vw,24px);margin:18px 0}
+button{font:inherit;font-size:.96rem;background:white;color:var(--ink);font-weight:650;cursor:pointer;border:1px solid #adc3c3;border-radius:9px;padding:6px 13px}
+button[aria-pressed=true],button:hover{background:var(--teal);border-color:var(--teal);color:white}
+
+:root{--pine:#035449;--clay:#a13714;--muted:#c6dbd3;--pale:#eef5f0}
+button:disabled{opacity:.5;cursor:default}input,select{font:inherit;accent-color:var(--teal)}
+button:focus-visible,input:focus-visible,canvas:focus-visible{outline:3px solid #cb6c1c;outline-offset:3px}
+.intro{max-width:48em}.workspace{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;margin-top:14px;align-items:start}
+article{min-width:0;margin:0;padding:16px}aside{display:grid;gap:14px;min-width:0}
+.picks{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.picks button{padding:5px 11px;font-size:.92rem}
+.stats{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;margin-bottom:12px}
+.stats b{display:block;font:700 clamp(1.2rem,2.45vw,1.78rem)/1.25 system-ui;color:var(--pine)}
+.stats div{padding-left:10px;border-left:3px solid var(--muted);font-size:.88rem;color:var(--sub)}
+.stats div:first-child{border-color:var(--teal)}
+.legend{margin:10px 0;font-size:.86rem}.legend span{display:flex;align-items:center;gap:5px}
+.legend span::before{content:"";height:11px;width:11px;background:var(--c);border-radius:3px}
+#map{display:block;width:100%;margin:auto;cursor:crosshair;image-rendering:pixelated;touch-action:manipulation}
+.window{max-height:74vh;border:1px solid var(--line);background:#f7faf7;border-radius:9px;padding:8px;overflow:auto}
+.bar{margin-top:9px}.bar button{padding:4px 9px;font-size:.88rem}
+input[type=range]{min-width:70px;flex:1;cursor:pointer}
+
+h2{font-size:1.25rem}.frame{overflow:auto;overscroll-behavior-x:contain;margin-top:16px}
+canvas{cursor:crosshair;display:block;touch-action:manipulation}
+#routes{margin-top:18px}#routes .stats{gap:13px}
+#routes .stats div{flex:1 0 auto}
+#routes .bar{justify-content:center}
+#routes output{font-size:1.05rem;min-width:7em}
+.chooser{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.twin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:18px;gap:18px}
+select{background:white;border:1px solid var(--line);border-radius:8px;padding:3px 6px;color:var(--teal);font-weight:650}
+#curve{display:block;width:100%;max-height:265px;cursor:crosshair}
+#chartNote{min-height:3.4em}
+#caption{margin:8px 0 0;font-size:0.94rem;color:var(--sub)}
+#rules{background:#e8f2eb;border:1px solid #ccdfd3}
+p.eq{font-size:1.17rem;font-weight:650;color:var(--teal);margin:10px 0}
+p a{white-space:nowrap}
+@media(max-width:780px){.twin{grid-template-columns:1fr}.stats div{min-width:42%}.bar .push{width:100%}.legend{gap:5px 10px}}
+</style>
+<main>
+<header><span>糰子大家族　<strong>105</strong>　指定回合</span><nav><a href="../proofs.md#haze">讀證明</a><a href="../harp/harp.html">最晚回合</a></nav></header>
+<h1>繞過兩頭，再一起出發</h1>
+<p class="intro">從綠線中間的白色圓心出發，先向左再向右，直到回到中間才分岔。加一組週期，看看兩頭各自晚了多少步。點任一格可以跳到它剛長出來的回合。</p>
+<div class="chooser">
+<div class="picks" id="heights"><button data-h="6">六排</button><button data-h="7">七排</button><button data-h="10">十排</button></div>
+<div class="picks"><button id="minus">− 一組</button><output id="repeat"></output><button id="plus">＋ 一組</button></div>
+</div>
+<article id="routes">
+<div class="stats">
+<div>整張盤面<b id="grid"></b></div>
+<div>共用路<b id="stem"></b></div>
+<div>分岔後各走<b id="branch"></b></div>
+<div>同時到達<b id="finish"></b></div>
+</div>
+<div class="frame" id="frame"><canvas id="board" tabindex="0" aria-label="走過的格子與本回合位置，可用左右鍵切換回合"></canvas></div>
+<div class="legend">
+<span style="--c:#146958">共用路</span>
+<span style="--c:#a94c1c">左支</span>
+<span style="--c:#3259ae">右支</span>
+<span style="--c:#ffca43">本回合</span>
+<span style="--c:#dbe5e1">還沒走到</span>
+</div>
+<div class="bar"><output id="round"></output><input id="when" aria-label="回合" type="range" min="0" step="1"><b id="now"></b></div>
+<div class="bar"><button id="first">起點</button><button id="play">播放</button><button id="fork">到分岔</button><button id="last">看最後</button><button id="zoom" aria-pressed="false">放大</button><button id="save">下載盤面</button></div>
+<p id="caption"></p>
+</article>
+<div class="twin">
+<article id="rules">
+<h2>每多一組，能多等幾步？</h2>
+<p id="one"></p><p class="eq" id="eq"></p><p id="two"></p>
+<p>為了看清分岔，兩頭各接一把三排的小梳子，並在右邊補兩步。畫面中的八顆用來示範同步。換上更大的圖，才會看見曲線中的漸近現象。</p>
+<small>上面的實盤由瀏覽器逐格計算最短距離。下載檔的第一行為高與寬，S 是起點，# 可走，點是障礙。</small>
+</article>
+<article>
+<div class="line"><h2>兩邊一起長，還能多幾倍？</h2><label>高度 <select id="h" aria-label="極限公式的高度"></select></label></div>
+<p class="note" id="critical"></p>
+<svg id="curve" viewBox="0 0 420 192" role="img" aria-label="由左至右改變提早量的指數，最佳首項與單側首項的比值"></svg>
+<div class="bar"><output id="theta"></output><input type="range" min="0" max="1" step="0.001" id="t" value="0.85" aria-label="提早量的指數"></div>
+<p id="chartNote"></p>
+<small>取地圖寬度 W 趨近無限。橫軸 θ 表示指定距離是 βW 減去 W<sup>θ</sup> 後取整。縱軸是相對於一頭首項的倍數。曲線和實盤可獨立調整高度。</small>
+</article>
+</div>
+</main>
+<script>
+"use strict";
+const el=id=>document.getElementById(id);
+const parts={6:[41,45,53,21,53,45],7:[109,37,109,91,82,91],10:[987,530,987,109,949,725,885,261,885,725,949,109]};
+const lanes={6:[6,8,8],7:[8,10,8],10:[14,16,42]};
+let big=false,height=6, n=1, game, at, timer=0;
+function diagram(h,k) {
+  const pattern=parts[h], ports=pattern[0]&pattern.at(-1);
+  const low=h===6?5:6, edge=1+(2<<(low))-8, cut=1+(1<<low);
+  const wing=[ports,ports,...Array(k).fill(pattern).flat(),ports,ports];
+  const core=[edge,...wing,cut,cut,15+(1<<low),...wing,edge];
+  const comb=Array(15).fill(1);
+  for(let d=2;d<=8;d*=2) {
+    comb[14-d]|=2;
+    for(let i=14-d;i>=16-2*d;i--)comb[i]|=4;
+  }
+  const m=[...comb.slice().reverse(),1,...core,1,1,1,...comb];
+  const w=m.length, seed=(16+wing.length)+3*w;
+  let prev=Array(h*w).fill(-1), dist=Array(h*w).fill(-1);
+  const open=i=>i>=0&&i<h*w&&(m[i%w]>>(i/w|0))&1;
+  let queue=[seed],child=Array(h*w).fill(0),fill=Array(h*w).fill(0);
+  dist[seed]=0;
+  for(const i of queue) {
+    for(const j of [i-w,i+w,...(i%w===0?[]:[i-1]),...(i%w===w-1?[]:[i+1])]) {
+      if(!open(j)||prev[i]===j)continue;
+      if(dist[j]>=0)throw Error("loop");
+      prev[j]=i; child[i]++;dist[j]=dist[i]+1;queue.push(j);
+    }
+  }
+  const fork=queue.find(i=>child[i]>1);
+  const last=dist[queue.at(-1)];
+  for(const i of queue){
+     if(i===seed)continue;
+     const p=prev[i];
+     fill[i]=p===fork?(i<p?1:2):fill[p];
+  }
+  const ends=queue.filter(i=>!child[i]);
+  if(ends.length!==8||ends.some(i=>dist[i]!==last)||dist.some((d,i)=>d<0&&open(i)))throw Error("arrival");
+  return {h,w,seed,m,dist,prev,queue,fill,fork,last,s:dist[fork]};
+}
+function draw(){
+ const {h,w,seed,m,dist,prev,queue,fill,fork}=game, c=el("board");
+ const size=big?28:Math.max(3,Math.min(38,el("frame").clientWidth/w)), scale=devicePixelRatio||1;
+ c.width=Math.round(size*w*scale);c.height=Math.round(size*h*scale);
+ c.style.width=size*w+"px";c.style.height=size*h+"px";c.style.margin="auto";
+ const ctx=c.getContext("2d");ctx.scale(scale,scale);
+ const x=i=>(i%w+.5)*size,y=i=>((i/w|0)+.5)*size;
+ const ink=i=>dist[i]>at?"#dbe5e1":["#146958","#a94c1c","#3259ae"][fill[i]];
+ ctx.fillStyle="#f3f6f3";ctx.fillRect(0,0,size*w,size*h);
+ ctx.lineWidth=size*.60;ctx.lineCap="round";
+ for(const i of queue){
+    if(i===seed)continue;
+    const j=prev[i];
+    ctx.beginPath();ctx.strokeStyle=ink(i);ctx.moveTo(x(j),y(j));ctx.lineTo(x(i),y(i));ctx.stroke();
+ }
+ const dot=(i,r,col,stroke)=>{ctx.beginPath();ctx.arc(x(i),y(i),size*r,0,Math.PI*2);ctx.fillStyle=col;ctx.fill();if(stroke){ctx.lineWidth=Math.max(1,size*.07);ctx.strokeStyle=stroke;ctx.stroke();}};
+ for(const i of queue){
+   if(dist[i]===at)dot(i,.414,"#ffca43","#503a0c");
+   else if(i!==seed&&i!==fork)dot(i,.058,"#fff");
+ }
+ dot(seed,.19,"white","#0d4a3c"); dot(fork,.15,"#83dfcc","#12483c");
+ const total=queue.filter(i=>dist[i]===at).length;
+ el("now").textContent=total+" 顆";el("round").textContent="第 "+(at+1)+" 回合";el("when").value=at;
+ c.setAttribute("aria-label",h+" 排，"+w+" 欄，第 "+(at+1)+" 回合，"+total+" 顆。用左右鍵切換回合。");
+}
+function stop(){clearInterval(timer);timer=0;el("play").textContent="播放"}
+function go(t,follow=true){
+  stop();at=Math.max(0,Math.min(t,game.last));draw();
+  if(follow)track();
+}
+function track(){
+  const {queue,dist,w}=game,i=queue.find(i=>dist[i]===at);
+  const f=el("frame");
+  if(at<=game.s || at===game.last)f.scrollLeft=(i%w+.5)/w*el("board").clientWidth-f.clientWidth/2;
+}
+function setup(reset){
+  const h=height;
+  game=diagram(h,n);
+  document.querySelectorAll("#heights button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.h===h));
+  el("minus").disabled=n===0;el("plus").disabled=n>=10;el("repeat").textContent="左右各 "+n+" 段";
+  el("grid").textContent=h+" × "+game.w;
+  el("stem").textContent=game.s+" 步";
+  el("branch").textContent=(game.last-game.s)+" 步";
+  el("finish").textContent="第 "+(game.last+1)+" 回合";
+  el("when").max=game.last;
+  const [t,u,v]=lanes[h],w=parts[h].length,z=t+2*(u+v);
+  el("caption").textContent="從第 "+(game.s+1)+" 回合的淺綠點往兩邊走。第 "+(game.last+1)+" 回合，左右各四顆。";
+  el("one").textContent="左右各多放 "+w+" 欄。中路每段有 "+u+" 格，下面一路有 "+v+" 格。起點到分岔都要經過這兩路，左右各一次。";
+  el("eq").textContent="2 × ("+u+" + "+v+") + "+t+" = "+z+" 步";
+  el("two").textContent="分岔後只走自己那半邊的上路，各多 "+t+" 步。共用路和分支相加，整張圖每多 "+2*w+" 欄，兩邊都多等 "+z+" 步。";
+  if(reset)el("h").value=h;
+  chart();go(game.last,false);el("frame").scrollLeft=0;
+}
+for(let i=3;i<=64;i++)el("h").add(new Option(i+" 排",i));
+const beta=["","","","4/3","25/14","5/2","19/6","11/3","21/5","321/67","65/12"];
+function chart(){
+  const h=+el("h").value,t=+el("t").value,j=Math.floor((h-1)/2),p=2**(-1/j);
+  const b=beta[h]||(2*(h-2)%3?2*(h-2)+"/3":String(2*(h-2)/3));
+  const x=z=>35+360*z,y=z=>157-129*(z-1),f=z=>Math.max(1,2*z**j);
+  const r=f(t);
+  let svg='<rect x="35" y="28" width="360" height="129" rx="1" fill="#f4f7f5"/>';
+  for(const z of [1,1.5,2])svg+=`<path d="M35 ${y(z)}H395" stroke="#c6d4cf"/><text x="28" y="${y(z)+5}" text-anchor="end">${z}</text>`;
+  for(const z of [0,.25,.5,.75,1])svg+=`<text x="${x(z)}" y="179" text-anchor="middle">${z}</text>`;
+  svg+=`<path d="M${x(p)} 28V157" stroke-dasharray="5 3" stroke="#9e4719" stroke-width="1.5"/>
+    <text x="${x(p)-6}" y="18" text-anchor="end" fill="#984017">打平於 ${p.toFixed(4)}</text>`;
+  const path=Array.from({length:361},(_,i)=>(i?"L":"M")+x(i/360)+" "+y(f(i/360))).join(" ");
+  svg+=`<path d="${path}" stroke="#146958" stroke-width="4" fill="none"/>
+  <circle cx="${x(t)}" cy="${y(r)}" r="6.5" stroke="#503a0c" stroke-width="2" fill="#ffca43"/>`;
+  el("curve").innerHTML='<g font-size="14" fill="#4f6470">'+svg+"</g>";
+  el("theta").textContent="θ = "+t.toFixed(3);
+  el("critical").textContent="β = "+b+"　計算 1 和 2θ"+[...String(j)].map(z=>"⁰¹²³⁴⁵⁶⁷⁸⁹"[z]).join("")+" 中較大的值。";
+  el("chartNote").textContent="首項是單側的 "+r.toFixed(4)+" 倍。"+(Math.abs(t-p)<1e-10?"兩種做法恰好打平。":t<p?"只留一頭就能達到最佳首項。":"兩頭一起得分更好。");
+}
+el("curve").onclick=e=>{let box=el("curve").getBoundingClientRect();el("t").value=((e.clientX-box.left)/box.width*420-35)/360;chart()};
+el("t").oninput=el("h").onchange=chart;
+document.querySelectorAll("#heights button").forEach(b=>b.onclick=()=>{height=+b.dataset.h;setup(true)});
+el("minus").onclick=()=>{n--;setup(false)};el("plus").onclick=()=>{n++;setup(false)};
+el("first").onclick=()=>go(0);el("fork").onclick=()=>go(game.s);el("last").onclick=()=>go(game.last);
+el("when").oninput=e=>go(+e.target.value);
+el("board").onkeydown=e=>{if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();go(at+(e.key==="ArrowLeft"?-1:1))}};
+el("board").onclick=e=>{
+ const r=e.currentTarget.getBoundingClientRect();
+ const i=Math.floor(game.w*(e.clientX-r.left)/r.width)+game.w*Math.floor(game.h*(e.clientY-r.top)/r.height);
+ if(game.dist[i]>=0)go(game.dist[i],false);
+};
+el("play").onclick=()=>{
+  if(timer)return stop();
+  if(at>=game.last)go(0);
+  el("play").textContent="暫停";
+  timer=setInterval(()=>{at++;draw();track();if(at===game.last)stop()},Math.min(125,Math.max(20,9500/game.last)));
+};
+el("zoom").onclick=()=>{big=!big;el("zoom").setAttribute("aria-pressed",String(big));el("zoom").textContent=big?"全圖":"放大";draw();track()};
+el("save").onclick=()=>{
+ let data=game.h+" "+game.w+"\n";
+ for(let y=0;y<game.h;y++)data+=game.m.map((m,x)=>y*game.w+x===game.seed?"S":m&(1<<y)?"#":".").join("")+"\n";
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"text/plain"}));
+ a.download="haze-"+height+"-"+n+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+window.addEventListener("resize",draw);
+setup(true);
+</script>
+</html>

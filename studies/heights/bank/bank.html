@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>四排的回頭路｜糰子大家族 105</title>
+<style>
+:root {--ink:#20334b;--muted:#536782;--mint:#006a59;--hot:#ba3d12;--blue:#344ca2;--paper:#f7f6ef;--line:#d0d9d6}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:30px clamp(14px,4vw,38px) 60px}
+a{color:var(--mint);text-underline-offset:4px}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;color:var(--mint);font-size:.88em;font-weight:700;letter-spacing:.05em}
+h1{margin:.7em 0 .15em;font-size:clamp(1.85rem,4.7vw,3rem);letter-spacing:.02em;line-height:1.2}
+p{margin:.55em 0 1.1em}h2{font-size:1.2rem;margin:0}
+article{background:white;border:1px solid var(--line);padding:clamp(12px,2.2vw,26px);border-radius:19px;margin:18px 0}
+.controls{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:18px}label span{display:flex;justify-content:space-between;align-items:baseline;gap:6px;font-weight:650}
+input[type=range]{width:100%;margin:7px 0;display:block;accent-color:var(--mint);cursor:pointer}
+button{font:inherit;font-weight:650;padding:7px 14px;border:1px solid var(--line);background:white;color:var(--ink);border-radius:8px;cursor:pointer}
+button.on,button:hover{background:var(--mint);color:white;border-color:var(--mint)}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid #da851f;outline-offset:3px}
+#end{background:var(--ink);color:white}
+.legend,.row{display:flex;flex-wrap:wrap;align-items:center;gap:5px 18px;justify-content:space-between}
+.legend{justify-content:flex-start;color:var(--muted);font-size:.9rem}
+.legend i{width:.82em;height:.82em;display:inline-block;margin-right:.38em;background:var(--tone);border-radius:2px}
+#stats{font-weight:700;color:var(--hot)}#choices{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}
+#choices button{font-size:.9rem}
+.scroll{width:100%;overflow-x:auto;overscroll-behavior-inline:contain}svg{width:100%;display:block}
+#map{margin:18px 0 8px}#zoom{margin:8px auto}#sum{font-size:clamp(1.2rem,2.8vw,1.8rem);color:var(--mint);font-weight:700;margin:.7em 0 .25em;letter-spacing:.02em;overflow-wrap:anywhere}
+.muted{color:var(--muted);font-size:.95rem}article p:last-child{margin-bottom:0}
+@media(max-width:650px){main{padding-top:16px}.controls{grid-template-columns:1fr auto;gap:10px}.controls label:first-child{grid-column:span 2}label span{font-size:.94rem}.legend{font-size:.8rem;gap:5px 11px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>糰子大家族　105</span><a href="../proofs.md#bank">回到首項係數的證明</a></header>
+<h1>把三步走進兩欄</h1>
+<p>從左上角出發，第一排一路往右。每條支路先下兩步，再往左折返。看看底下兩排怎麼換排，讓每支最後都能吃到兩顆。</p>
+<article>
+<div class="controls">
+<label><span>寬度 <output id="w"></output></span><input type="range" id="width" min="12" max="128" value="51"></label>
+<label><span>走了幾步 <output id="t"></output></span><input type="range" id="steps" min="0" max="50" value="50"></label>
+<button id="end">看最後一步</button>
+</div>
+<div class="scroll" id="overview"><svg role="img" id="map" aria-label="四排長廊的完整盤面"></svg></div>
+<div class="row">
+<div class="legend"><span><i style="--tone:#344ca2"></i>頂排</span><span><i style="--tone:#006a59"></i>回頭路</span><span><i style="--tone:#ba3d12"></i>這一步</span><span><i style="--tone:#c9d4dc"></i>還沒到</span></div>
+<span id="stats" aria-live="polite"></span>
+</div>
+</article>
+<article>
+<h2>放大一個分岔</h2>
+<div id="choices" role="group" aria-label="依離右端的距離選擇分岔"></div>
+<p class="muted" id="note"></p>
+<div class="scroll" id="focus"><svg role="img" id="zoom" aria-label="格內數字為從起點到此格的最短距離"></svg></div>
+<div id="sum"></div>
+<div id="explain"></div>
+</article>
+<h2>下一支要放在哪裡？</h2>
+<p id="next"></p>
+<p class="muted">每次改變寬度都從起點重跑四鄰 BFS。橘色是目前這一步的格子，放大圖中的數字包含尚未抵達的最短距離。圖太寬時可左右滑動。這是一個達到最佳首項係數的家族，有限寬度仍可能有更好的畫法。</p>
+</main>
+<script>
+const byId=id=>document.getElementById(id)
+let W,D,stage,taps,grid,dist,pick=0
+function make(){
+  W=+byId('width').value; D=W-1
+  byId('steps').max=D; byId('steps').value=D
+  grid=new Uint8Array(4*W); grid.fill(1,0,W)
+  taps=[]
+  for(let r=3;;){
+    const x=D-r, f=Math.floor((r-3)/3), s=r-3-f, left=x-s-1
+    if(left<0)break
+    grid[W+x]=1
+    let y=2
+    for(let i=0;i<=s;i++){
+      grid[y*W+x-i]=1
+      if(i<2*f && i%2===0){y=5-y;grid[y*W+x-i]=1}
+    }
+    grid[y*W+left]=grid[(5-y)*W+left+1]=1
+    taps.push({r,x,f,s,left}); r+=s+3
+  }
+  dist=new Int16Array(4*W);dist.fill(-1)
+  const q=[0];dist[0]=0
+  for(let i of q){
+    const x=i%W
+    for(const j of [i-W,i+W,x?i-1:-1,x<W-1?i+1:-1]){
+      if(grid[j]&&dist[j]<0){q.push(j);dist[j]=dist[i]+1}
+    }
+  }
+  pick=Math.max(0,taps.length-2)
+  byId('choices').replaceChildren(...taps.map(({r},i)=>{
+    const el=document.createElement('button')
+    el.textContent='餘 '+r+' 步'
+    el.onclick=()=>{pick=i; paint(true)}
+    return el
+  }))
+  paint(true)
+}
+function draw(id,start,count,detail){
+  const box=byId(id),tile=36,sz=count*tile,top=detail?27:5,ht=top+4*tile+5
+  box.setAttribute('viewBox',`0 0 ${sz} ${ht}`)
+  box.style.minWidth=count*(detail?(count>15?29:22):7)+'px'
+  box.style.maxWidth=count*(detail?49:33)+'px'
+  const {left,x:last}=taps[pick]
+  let parts=[`<rect x="${(left-start)*tile}" y="${top-3}" width="${(last-left+1)*tile}" height="${4*tile+6}" rx="7" fill="#e7f3de" stroke="#60904d" stroke-width="1.6"/>`]
+  const text=(x,y,t,c,size)=>parts.push(`<text x="${x}" y="${y}" text-anchor="middle" font-size="${size}" font-family="system-ui,sans-serif" font-weight="600" fill="${c}">${t}</text>`)
+  for(let x=start;x<start+count;x++){
+    const a=(x-start)*tile
+    if(detail)text(a+18,17,x,'#536782',13)
+    for(let y=0;y<4;y++){
+      const d=dist[y*W+x],b=y*tile+top
+      const fill=d<0?'#f1f0ed':d===stage?'#ba3d12':d>stage?'#c9d4dc':y?'#006a59':'#344ca2'
+      parts.push(`<rect x="${a+1.7}" y="${b+1.7}" width="32.6" height="32.6" rx="${d===stage?16:4}" fill="${fill}"/>`)
+      if(d>=0&&detail)text(a+18,b+23,d,d>stage?'#20334b':'white',d>=100?14:16)
+      if(!detail&&x===0&&y===0)text(18,b+26,'S','white',23)
+    }
+  }
+  box.innerHTML=parts.join('')
+}
+function paint(center){
+  stage=+byId('steps').value
+  const {r,x,f,s,left}=taps[pick]
+  byId('w').value=W+' 欄'
+  byId('t').value=stage+' / '+D
+  byId('stats').textContent=`第 ${stage+1} 回合吃到 ${dist.filter(v=>v===stage).length} 顆`
+  Array.from(byId('choices').children).forEach((b,i)=>{b.className=pick===i?'on':'';b.setAttribute('aria-pressed',i===pick?'true':'false')})
+  draw('map',0,W,false);draw('zoom',left,s+2,true)
+  byId('note').textContent=`從第 0 欄起算。選到的支路在第 ${x} 欄向下，底下兩排共占第 ${left} 至 ${x} 欄。`
+  byId('sum').textContent=`${x} ＋ 2 ＋ ${s} ＋ ${f} ＋ 1 ＝ ${D} 步`
+  byId('explain').textContent=`頂排走 ${x} 步，向下 2 步，向左 ${s} 步，途中換排 ${f} 次。最後一步可以換排，也可以繼續向左。`
+  const nr=r+s+3
+  byId('next').textContent=`選到的分岔離右端 ${r} 欄。這支占去 ${s+2} 欄，再空一欄，所以接下來離右端 ${nr} 欄。`+(pick===taps.length-1?'下一整支已經放不下。':'可以按上面的按鈕查看下一支。')+'分岔越遠，這個距離的倍率越接近 5/3。'
+  if(center){
+    const viewport=byId('overview'),pixels=byId('map').getBoundingClientRect().width/W
+    viewport.scrollLeft=(x+left+1)/2*pixels-viewport.clientWidth/2
+    byId('focus').scrollLeft=byId('focus').scrollWidth
+  }
+}
+byId('width').oninput=make
+byId('steps').oninput=()=>paint(false)
+byId('end').onclick=()=>{byId('steps').value=D;paint(false)}
+make()
+</script>
+</body></html>

@@ -55,7 +55,7 @@ $$
 | Thue–Morse 序列為何出現？ | [五種符號與精確級數](studies/signal/README.md)用它辨別時間差。這個證明沒有要求最佳盤面本身呈現這個序列。 |
 | 固定斜框的第 38 回合能吃幾顆？ | [固定斜框的 6,259 種配對](studies/frontiers/README.md)，拿到 69 個新位置時最多再留 25 個舊位置。[點分數取實盤](studies/frontiers/mist/mist.html)。[能少改幾格？](studies/rewire/README.md) |
 | 拼圖的出口決定哪些位置？ | [四個出口與一圈目標](studies/exits/README.md)給出 296 種滿分末層。[剪下 100 格](studies/exits/quilt/quilt.html)可以切換整張盤的時間。 |
-| 盤面很窄，還能同時走到幾格？ | [分岔與路長](studies/branching/README.md) → [兩個出口共用等待路](studies/passage/README.md)。 |
+| 盤面很窄，還能同時走到幾格？ | [分岔與路長](studies/branching/README.md) → [兩個出口共用等待路](studies/passage/README.md) → [固定高度與最晚回合](studies/heights/README.md)。 |
 
 ## 新方向　如果指定 64 顆糰子的位置呢？
 
