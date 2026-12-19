@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 101｜一次一格，能走到另一張盤嗎？</title>
+<style>
+:root{--ink:#132e38;--sub:#48636c;--paper:#f5f4ed;--line:#d0dbd8;--teal:#006052;--blue:#1853a0;--ochre:#a94c00}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:24px clamp(10px,3vw,36px) 56px;margin:auto}
+header,nav,.line,.legend,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}header,.line{justify-content:space-between}
+header,footer,.legend{color:var(--sub);font-size:.9rem}a,header strong{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.7rem,4.1vw,2.45rem);line-height:1.2;margin:20px 0 12px}button,select{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #9eb5b5;border-radius:8px;background:white;padding:6px 12px}
+button{font-weight:650}button[aria-pressed=true],button:hover{color:white;background:var(--teal);border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #b55111;outline-offset:3px}nav{gap:7px}p{margin:10px 0}
+article{padding:clamp(10px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin:15px 0}
+.help{color:var(--sub);font-size:.92rem}
+#story{font-size:1.03rem;max-width:53em;margin:14px 0}
+.seek{display:flex;align-items:center;gap:10px}input{min-width:30px;flex:1;accent-color:var(--teal);cursor:pointer}
+.seek button{padding:4px 11px}output{font-weight:760;color:var(--teal);min-width:86px}
+.legend{padding:10px 0 2px;gap:6px 14px}.legend span:before{display:inline-block;content:"";width:.72em;height:.72em;border-radius:2px;background:var(--swatch);margin-right:.42em}
+
+body{background:#f4f3ed}
+main{max-width:1210px}
+.grid{display:grid;grid-template-columns:minmax(0,1.37fr) minmax(335px,1fr);gap:16px;margin:15px 0}
+article{margin:0;min-width:0}h2{margin:0;font-size:1.18rem}
+h3{font-size:1rem;margin:16px 0 8px}
+#board{width:100%;display:block;max-height:57vh;margin:4px 0 8px}
+.legend{font-size:.88rem}
+#counter{font-weight:750;color:#244853}
+#names{display:flex;gap:6px;flex-wrap:wrap}
+#names button{flex:1 0 auto;font-size:.93rem}
+#go{background:#006354;color:white}#go:hover{background:#10483a}
+.info{color:#405b62;font-size:.93rem}
+.bar{display:flex;gap:11px;align-items:center;margin-top:14px}
+.bar button{flex:1}
+#reason{white-space:normal;font-size:.93rem}
+#reason li{margin:5px 0}
+#reason ul{padding:0 0 0 1.25rem;margin:7px 0}
+#edit{padding:9px 13px;background:#eef5f1;border-radius:7px;margin:12px 0 0}
+#edit strong{color:var(--teal)}
+section{display:flex;flex-direction:column;gap:16px}
+#status{font-size:.97rem;margin-bottom:0}
+#now{font-size:.96rem;color:var(--teal);font-weight:750}
+#rule{padding-top:12px;border-top:1px solid var(--line)}
+#rule p{margin:5px 0}
+#bits{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}
+#bits span{padding:4px 9px;border-radius:6px;background:#e4ebe9;font-weight:620;font-size:.88rem}
+#bits .on{background:#11665b;color:white}
+#label{font-size:1.3rem;font-weight:750}
+#amount{overflow-wrap:anywhere}
+#marks{display:flex;gap:2px;align-items:end;height:23px;margin:6px auto 2px}
+#marks i{background:#b8d1ca;border-radius:2px;flex:1;height:7px}
+#marks .bridge{background:#b2621c;height:17px}
+#marks i.active{background:#142f3b;height:22px}
+@media(max-width:820px){
+ main{max-width:660px;padding-top:14px}
+ .grid{grid-template-columns:minmax(0,1fr)}
+ #board{max-height:none}
+ h1{font-size:1.55rem;margin-top:12px}
+ header{font-size:.8rem}
+ #names button{font-size:.85rem;padding:5px 7px}
+ button,select{padding:6px 8px;font-size:.9rem}
+ #edit{font-size:.95rem}
+}
+</style>
+<main>
+<header><strong>糰子大家族 · 101</strong><nav><a href="../proofs.md#gate">連通證明</a> · <a href="../../frontiers/ember/ember.html">取任一張盤</a></nav></header>
+<h1>一次一格，能走到另一張盤嗎？</h1>
+<p>整趟路都要保住相同的末層。橙色標出需要同時改多格的步驟。深色標出下一步。</p>
+<nav id="names" aria-label="選擇新位置數與末層編號"></nav>
+<div class="grid">
+<article>
+ <div class="line"><h2 id="title"></h2><button id="go">下載目前盤面</button></div>
+ <svg id="board" role="img" aria-label="固定斜框。標出下一步要開關的格子。" viewBox="0 0 426 334"></svg>
+ <div class="legend"><span style="--swatch:#205797">第 38 回合</span><span style="--swatch:#b63a40">要關 −</span><span style="--swatch:#006858">要開 ＋</span><span style="--swatch:#d49a12">判斷分群</span></div>
+ <p id="edit"></p>
+</article>
+<section>
+ <article>
+  <div class="line"><h2 id="counter"></h2><span id="now"></span></div>
+  <div id="marks"></div>
+  <div class="seek"><button id="prev" aria-label="上一步">←</button>
+    <input type="range" min="0" id="step" aria-label="選擇步數">
+    <button id="next" aria-label="下一步">→</button>
+  </div>
+  <div class="bar"><button id="start">回起點</button><button id="special">跳到跨群前</button><button id="end">到終點</button></div>
+  <h3 id="question"></h3>
+  <div id="reason"></div>
+ </article>
+ <article>
+  <div class="line"><h2>只看金框裡的格子</h2><span id="label"></span></div>
+  <div id="bits"></div>
+  <p id="amount" class="info"></p>
+  <div id="rule" class="info"></div>
+  <p id="status"></p>
+ </article>
+</section>
+</div>
+<footer>七條示範路線可逐步檢查。每一張合法盤都從原點重跑四鄰 BFS，下載的文字檔可交給 tools/frame.py。</footer>
+</main>
+<script>
+"use strict";
+const paths = [[67,7,"T",{"0":"18556063677008157081600","1":"133023725376473860669440","2":"307023404815519580160"},"0620002a0007a0c01634f6a7c53648ffabc24694fdabc59b40ee1bc153546debf71e49923bf4edd66dc7b693c5f7bdb0aa3877dae2828a6fdf61ab2c7fefe245927f9fe0ada81fff8",[[[6,-2]],[[7,-7]],[[8,-6]],[[8,-4]],[[7,-5]],[[7,-3]],[[8,-2]],[[7,-1]],[[9,-7]],[[9,-5]],[[8,-4]],[[9,-3]],[[8,-2]],[[11,1]],[[7,-1],[9,-1]],[[11,-7]],[[11,-5]],[[10,-4]],[[10,-2]],[[11,-1]],[[11,1]],[[7,-1],[9,-1]]]],[67,73,"U",{"0":"287121797480060701592518656","1":"491825654339743166496768"},"30200162003f40c09a343ec7c15a483ecbc01a943eabc15b40fe9bc49354fdebf35e89de2bf515d6d2d7b0ea45edc5b683f8d7bae2aa0ab7bf67c6accbffe66b12ffdfe0a6a81eff8",[[[3,-1]],[[4,-2]],[[5,-3]],[[6,-2]],[[7,-1]],[[7,1]],[[5,1]],[[7,-7]],[[8,-6]],[[8,-4]],[[7,-5]],[[6,-4]],[[7,-3]],[[7,1]],[[8,-2]],[[7,-1]],[[6,-2]],[[7,-1]],[[7,1]],[[9,-3]],[[9,1]],[[9,-1]],[[11,1]],[[9,1]],[[6,-2]],[[9,-7]],[[9,-5]],[[8,-4]],[[8,-2]],[[11,-7]],[[11,-5]],[[10,-4]],[[10,-2]],[[11,-1]],[[11,1]],[[6,-4]],[[5,-1]],[[5,-3]],[[4,-2]],[[3,-1]],[[7,-1],[9,-1]],[[9,1]],[[9,-1]],[[8,-2]],[[8,-4]],[[7,-5]],[[7,-7]]]],[67,109,"V",{"0":"12958539227634245566464","1":"524562039305989521408"},"30200162003f55209b7e3edae15aaa3ec5e01a543eabc15b40fe9bc49354fdebf35e89de2bf515d6d2d7b0ea45edc5b683f8d7bae2aa0ab7bf67c6accbffe66b12ffdfe0a6a81eff8",[[[7,-1]],[[7,1]],[[8,-2]],[[9,-7]],[[9,-5]],[[9,-3]],[[11,-7]],[[11,-5]],[[10,-4]],[[10,-2]],[[9,-1],[11,-1]],[[11,1]],[[11,-1]],[[10,-2]],[[10,-4]],[[11,-5]],[[11,-7]],[[9,-5]],[[9,-7]]]],[64,117,"TR",{"00":"169338989770665099264000","01":"2286076361903978840064000","10":"1223075056239003587051520","11":"16511513259226548425195520","20":"2818613363005634641920","21":"38051280400576067665920"},"3fa0015a00ff40c48a34ffa7c35648d7abc68694f0abc0db40ef1bc6a354d5ebf2be49b23bf76dd6cdc7b693c5f7bdb0aa3877dae2828a6fdf61ab2c7fefe245927f9fe0ada81fff8",[[[6,-2]],[[7,-7]],[[8,-6]],[[8,-4]],[[7,-5]],[[7,-3]],[[8,-2]],[[7,-1]],[[9,-7]],[[9,-5]],[[8,-4]],[[9,-3]],[[8,-2]],[[11,1]],[[7,-1],[9,-1]],[[11,-7]],[[11,-5]],[[10,-4]],[[10,-2]],[[11,-1]],[[11,1]],[[7,-1],[9,-1]],[[9,9]],[[10,8]],[[13,11]],[[13,13]],[[14,14]],[[16,14]],[[9,11],[11,9],[13,13]],[[9,13]],[[10,12]],[[13,11]],[[14,12]],[[15,13]]]],[64,169,"TS",{"00":"5715190904759947100160000","01":"1016033938623990595584000","10":"41278783148066371062988800","11":"7338450337434021522309120","20":"95128201001440169164800","21":"16911680178033807851520"},"3fa0015a00ff40c48a34ffa7c35648dfabc50694d0abc0db40ef1bc6a354d5ebf2be49b23bf76dd6cdc7b693c5f7bdb0aa3877dae2828a6fdf61ab2c7fefe245927f9fe0ada81fff8",[[[6,-2]],[[7,-7]],[[8,-6]],[[8,-4]],[[7,-5]],[[7,-3]],[[8,-2]],[[7,-1]],[[9,-7]],[[9,-5]],[[8,-4]],[[9,-3]],[[8,-2]],[[11,1]],[[7,-1],[9,-1]],[[11,-7]],[[11,-5]],[[10,-4]],[[10,-2]],[[11,-1]],[[11,1]],[[7,-1],[9,-1]],[[9,11]],[[11,13]],[[13,11]],[[13,13]],[[14,14]],[[16,14]],[[11,11],[13,13]],[[13,11]],[[14,12]],[[15,13]]]],[68,13,"U",{"0":"22086292113850823199424512","1":"37832742641518705115136"},"30200162003f40c09a343ec7c15a483ecbc01a943eabc15b40fe9bc49354fdebf35e89de2bf515d6dad7b0ea45f5c5b683f8d7bae3aa0aafbf6646acf7ffe56b12ffdfe006a800ff8",[[[3,-1]],[[4,-2]],[[5,-3]],[[6,-2]],[[7,-1]],[[7,1]],[[5,1]],[[7,-7]],[[8,-6]],[[8,-4]],[[7,-5]],[[6,-4]],[[7,-3]],[[7,1]],[[8,-2]],[[7,-1]],[[6,-2]],[[7,-1]],[[7,1]],[[9,-3]],[[9,1]],[[9,-1]],[[11,1]],[[9,1]],[[6,-2]],[[9,-7]],[[9,-5]],[[8,-4]],[[8,-2]],[[11,-7]],[[11,-5]],[[10,-4]],[[10,-2]],[[11,-1]],[[11,1]],[[6,-4]],[[5,-1]],[[5,-3]],[[4,-2]],[[3,-1]],[[7,-1],[9,-1]],[[9,1]],[[9,-1]],[[8,-2]],[[8,-4]],[[7,-5]],[[7,-7]]]],[69,30,"V",{"0":"1827452937065006628864","1":"125723775825302519808"},"3120017a003ed5209b7e3edae15aaa3ec5e012543e2bc15340fe1bc493549debf75e896e2bf515d65ad7b6ea45f5c5b083f877bae2aa0a7fbf6146ac67ffe369127fffe002a8007f8",[[[7,-1]],[[7,1]],[[8,-2]],[[9,-7]],[[9,-5]],[[9,-3]],[[11,-7]],[[11,-5]],[[10,-4]],[[10,-2]],[[9,-1],[11,-1]],[[11,1]],[[11,-1]],[[10,-2]],[[10,-4]],[[11,-5]],[[11,-7]],[[9,-5]],[[9,-7]]]]];
+const $=id=>document.getElementById(id);
+const sites=[[0,0]],rows=[],index=new Map([["0,0",0]]);
+for(let i=1;i<=29;i++){
+ const row=[];
+ for(let j=-18-(i%2);j<20;j+=2){
+   index.set(i+","+j,sites.length);row.push(sites.length);sites.push([i,j]);
+ }
+ rows.push(row);
+}
+const nbr=sites.map(([i,j])=>[[-1,-1],[1,1],[-1,1],[1,-1]].map(([a,b])=>index.get((i+a)+","+(j+b))).filter(q=>q!==undefined));
+const cell=q=>index.get(q.join(","));
+function unpack(s){
+ const p=new Set([0]);
+ rows.forEach((row,r)=>{
+   const bits=parseInt(s.slice(5*r,5*r+5),16);
+   row.forEach((v,i)=>{if((bits>>i)&1)p.add(v)});
+ });
+ return p;
+}
+function txt(p){return rows.map(row=>row.map(v=>p.has(v)?"#":".").join("")).join("\n")+"\n"}
+function toggle(p,keys){
+ const out=new Set(p);
+ for(const v of keys)if(out.has(v))out.delete(v);else out.add(v);
+ return out;
+}
+function bfs(p){
+ const d=new Int16Array(sites.length).fill(-1),q=[0];d[0]=0;
+ for(let i=0;i<q.length;i++){
+    const v=q[i];
+    for(const u of nbr[v])if(d[u]===-1&&p.has(u)){q.push(u);d[u]=d[v]+1}
+ }
+ return d;
+}
+const readouts=[[7,-1],[9,-1],[9,1],[11,-1],[9,11],[11,11]];
+const probes={T:[1,3],U:[0,1,2,3],V:[1,2],R:[4],S:[5]};
+function classify(p,code){
+ const [a,b,c,d,r,s]=readouts.map(q=>Number(p.has(cell(q))));
+ const t={T:b*(1+d),U:Number(!a&&(b||c)&&d),V:Number(!b&&!c),R:r,S:s};
+ return [...code].map(h=>t[h]).join("");
+}
+function build([m,k,code,counts,initial,flips]){
+ const steps=flips.map(x=>x.map(cell)),src=unpack(initial),first=bfs(src);
+ const check=(p,d)=>{
+   const lost=sites.findIndex((q,i)=>p.has(i)&&d[i]===-1);
+   if(lost>=0)return `(${sites[lost]}) 走不到`;
+   const early=[[2,0],[4,0],[6,0],[8,0],[10,0],[12,0],[14,0],[16,-2],[14,2]];
+   for(const q of early)if(d[cell(q)]<0||d[cell(q)]>=18)return `(${q}) 沒有及時到`;
+   for(const v of [[16,-4],[14,4],[16,-6],[14,6]])if(first[cell(v)]!==d[cell(v)])return `(${v}) 不在指定回合抵達`;
+   for(let i=0;i<d.length;i++){
+      if(d[i]===18&&first[i]!==18)return `(${sites[i]}) 提前或延後到第 19 回合`;
+      if(d[i]>37)return `(${sites[i]}) 超過第 38 回合`;
+      if((d[i]===37)!==(first[i]===37))return `(${sites[i]}) ${d[i]===37?"加入":"離開"}末層`;
+   }
+   return "";
+ };
+ const boards=[];
+ let p=src;
+ for(let i=0;i<=steps.length;i++){
+    const d=bfs(p),tag=classify(p,code),err=check(p,d);
+    if(err||!counts[tag])throw Error(err||"分群不符");
+    boards.push({p,d,tag});
+    if(i<steps.length)p=toggle(p,steps[i]);
+ }
+ const selected=[...new Set([...code].flatMap(c=>probes[c]))];
+ return {m,k,code,counts,steps,boards,selected,check};
+}
+const runs=paths.map(build);
+let job=0,step=0;
+const describe={T:"看 B、D。B 關著記 0。B 開著時，D 關著記 1，開著記 2。",U:"A 關、D 開，而且 B 和 C 至少有一格開，記 1。其餘記 0。",V:"B 和 C 都關才記 1，其餘記 0。",R:"R 開著記 1，關著記 0。",S:"S 開著記 1，關著記 0。"};
+
+function paint(){
+ const {m,k,code,counts,steps,boards,selected,check}=runs[job];
+ const {p,d,tag}=boards[step],n=steps.length,delta=steps[step]||[];
+ const change=v=>`${p.has(v)?"關":"開"} (${sites[v].join(", ")})`;
+ $("title").textContent=`${m} 新 · 第 ${k} 種　${d.filter(x=>x===37).length} 顆`;
+ $("counter").textContent=`走完 ${step} / ${n} 步`;
+ $("now").textContent=step===n?"已到終點":delta.length>1?"下一步跨群":"下一步留在原群";
+ $("step").max=n;$("step").value=step;
+ $("start").disabled=$("prev").disabled=step===0;
+ $("end").disabled=$("next").disabled=step===n;
+ $("marks").innerHTML=steps.map((s,i)=>`<i class="${i===step?"active":s.length>1?"bridge":""}"></i>`).join("");
+ $("edit").innerHTML=delta.length?`<strong>第 ${step+1} 步${delta.length>1?"，同時改":""}　</strong>`+delta.map(change).join("、"):"已抵達終點，末層和起點完全相同。";
+ const h=selected.map(v=>cell(readouts[v]));
+ let s="",marks="";
+ sites.forEach(([i,j],v)=>{
+    const x=23+(j+19)*10,y=26+i*10;
+    const hit=delta.includes(v),sensor=h.includes(v);
+    const color=hit?(p.has(v)?"#b63a40":"#006858"):d[v]===37?"#205797":p.has(v)?"#bed9d2":"#f1f2ef";
+    const shape=`M${x} ${y-9.4}l9.4 9.4 -9.4 9.4 -9.4 -9.4Z`;
+    s+=`<path d="${shape}" fill="${color}" stroke="#c5d6d2" stroke-width=".6"><title>(${i}, ${j})　${d[v]<0?"牆":"第 "+(d[v]+1)+" 回合"}</title></path>`;
+    if(sensor)marks+=`<path d="${shape}" fill="none" stroke="#ce8700" stroke-width="2"/>`;
+    if(hit)marks+=`<path d="M${x-4} ${y}h8${p.has(v)?"":"m-4 -4v8"}" stroke="white" stroke-width="1.8"/><circle cx="${x}" cy="${y}" r="11" stroke="#273741" fill="none" stroke-dasharray="3 3" stroke-width="1.6"/>`;
+    if(!v)marks+=`<circle cx="${x}" cy="${y}" r="4" fill="#163343"/>`;
+ });
+ for(const i of [0,5,10,15,20,25,29])s+=`<text x="8" y="${i*10+29}">${i}</text>`;
+ for(let j=-15;j<=15;j+=5)s+=`<text x="${(j+19)*10+23}" y="11">${j}</text>`;
+ $("board").innerHTML=`<g font-size="10.5" fill="#405d65" text-anchor="middle">${s}</g><g pointer-events="none">${marks}</g>`;
+ const firstBad=v=>{
+    const q=toggle(p,[v]),why=check(q,bfs(q));
+    return `<li>先${change(v)}，${why||"仍合法，但後面還要同時多改兩格"}。</li>`;
+ };
+ $("question").textContent=step===n?"這條路跨過幾次？":delta.length>1?"若這一步拆開走，會發生什麼？":"怎麼知道接下來還能走？";
+ $("reason").innerHTML=step===n?`共有 ${steps.filter(r=>r.length>1).length} 次同時改多格。整條路都已重跑最短路。`:delta.length>1?"<ul>"+delta.map(firstBad).join("")+"</ul>":"這一步只改一格，重走後末層與指定條件都不變。按「跳到跨群前」就可以看下一次需要一起改的格子。";
+ $("label").textContent=delta.length>1?`${tag} → ${boards[step+1].tag}`:`第 ${tag} 群`;
+ $("bits").innerHTML=selected.map(v=>`<span class="${p.has(cell(readouts[v]))?"on":""}">${"ABCDRS"[v]} (${readouts[v].join(", ")})　${p.has(cell(readouts[v]))?"開":"關"}</span>`).join("");
+ $("amount").textContent=`目前這一群共有 ${BigInt(counts[tag]).toLocaleString("en-US")} 張盤。`;
+ $("rule").innerHTML=[...code].map((q,i)=>`<p>${code.length===1?"":"第 "+(i+1)+" 位　"}${describe[q]}</p>`).join("");
+ $("status").textContent=`這個末層共有 ${Object.keys(counts).length} 群。每步只改一格就無法換群。`;
+ document.querySelectorAll("#names button").forEach((x,i)=>x.setAttribute("aria-pressed",job===i));
+}
+function nextJump(start){
+ const n=runs[job].steps.findIndex((s,i)=>i>=start&&s.length>1);
+ return n<0?nextJump(0):n;
+}
+runs.forEach(({m,k},i)=>{
+ const b=document.createElement("button");
+ b.textContent=`${m} 新 · ${k}`;
+ b.onclick=()=>{job=i;step=nextJump(0);paint()};
+ $("names").append(b);
+});
+$("step").oninput=e=>{step=+e.target.value;paint()};
+$("start").onclick=()=>{step=0;paint()};
+$("end").onclick=()=>{step=runs[job].steps.length;paint()};
+$("prev").onclick=()=>{step--;paint()};
+$("next").onclick=()=>{step++;paint()};
+$("special").onclick=()=>{step=nextJump(step+1);paint()};
+$("go").onclick=()=>{
+ const {m,k,boards}=runs[job];
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(new Blob([txt(boards[step].p)],{type:"text/plain;charset=utf-8"}));
+ a.download=`gate-${m}-${k}-${step}.txt`;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
+};
+step=nextJump(0);paint();
+</script>
+</html>

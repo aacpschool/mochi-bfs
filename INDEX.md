@@ -2,7 +2,7 @@
 
 [首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [待解問題](OPEN_PROBLEMS.md) · [重現方式](REPRODUCE.md) · [離線互動圖集](index.html)
 
-共 98 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
+共 99 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
 
 ## 01 極限、長寬與指定回合
 
@@ -133,6 +133,7 @@
 | [093](studies/00-timeline/README.md#s093) | [少一個指定位置，最後少幾顆？](studies/lantern/README.md) | [lantern](studies/lantern/) | [互動圖](studies/lantern/lantern.html) |
 | [094](studies/00-timeline/README.md#s094) | [69 顆新糰子，兩條相反的路](studies/ford/README.md) | [ford](studies/ford/) | [互動圖](studies/ford/ford.html) |
 | [100](studies/00-timeline/README.md#s100) | [第 38 回合的完整得分表](studies/frontiers/README.md) | [frontiers](studies/frontiers/) | [6 張互動圖](index.html#frontiers) |
+| [101](studies/00-timeline/README.md#s101) | [滿分迷宮之間，最難的一步要改幾格？](studies/rewire/README.md) | [rewire](studies/rewire/) | [5 張互動圖](index.html#rewire) |
 
 ## 08 研究紀錄
 
