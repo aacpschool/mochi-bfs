@@ -2,7 +2,7 @@
 
 [首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [待解問題](OPEN_PROBLEMS.md) · [重現方式](REPRODUCE.md) · [離線互動圖集](index.html)
 
-共 103 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
+共 104 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
 
 ## 01 極限、長寬與指定回合
 
@@ -25,6 +25,7 @@
 | [103](studies/00-timeline/README.md#s103) | [同時抵達一批目標，分岔要花多少路？](studies/branching/README.md) | [branching](studies/branching/) | [4 張互動圖](index.html#branching) |
 | [104](studies/00-timeline/README.md#s104) | [兩個出口共用一條路，極窄長廊還能吃多少？](studies/passage/README.md) | [passage](studies/passage/) | [3 張互動圖](index.html#passage) |
 | [105](studies/00-timeline/README.md#s105) | [固定高度的峰值，從最佳回合到最後一顆](studies/heights/README.md) | [heights](studies/heights/) | [9 張互動圖](index.html#heights) |
+| [106](studies/00-timeline/README.md#s106) | [高度跟著對數長，接線還能省多少？](studies/logarithm/README.md) | [logarithm](studies/logarithm/) | [5 張互動圖](index.html#logarithm) |
 
 ## 02 構造與下界
 

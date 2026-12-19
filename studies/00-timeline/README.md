@@ -2,7 +2,7 @@
 
 [研究首頁](../../README.md) · [選一條路線](../README.md) · [主題索引](../../INDEX.md) · [待解問題](../../OPEN_PROBLEMS.md) · [參與研究](../../CONTRIBUTING.md)
 
-共 105 份紀錄。點編號讀原文，點「建議先讀」回到相關工作。每篇的左右箭頭按年表排列，跨主題時不表示論證相依。
+共 106 份紀錄。點編號讀原文，點「建議先讀」回到相關工作。每篇的左右箭頭按年表排列，跨主題時不表示論證相依。
 
 初次公開時，001 至 086 一併匯入。這段年表依早期研究檔、驗證包、工作紀錄與文中引用重建，日期按臺灣時間歸檔。跨日的 003 按驗證包完成日，036 按首次成果日期。024–025、055–057、058–059 各為同批工作，先後採編輯順序。
 
@@ -147,3 +147,4 @@
 | <a id="s103"></a>[103 branching](../branching/README.md) | 把方形分岔樹的覆蓋係數降到 8/7，給出最佳樹長的有限逼近算法，並求直線上同步抵達的費用曲線。 | [018](../squaretree/README.md)、[028](../nested/README.md)、[095](../entropy/README.md)、[098](../panes/README.md) |
 | <a id="s104"></a>[104 passage](../passage/README.md) | 共用等待路讓兩側同時得分。從冪次目標反求最少高度，統一高度趨於無限且小於對數階的長廊。 | [103](../branching/README.md)、[099](../assembly/README.md)、[010](../width/README.md)、[013](../crossings/README.md) |
 | <a id="s105"></a>[105 heights](../heights/README.md) | 給出所有固定高度的峰值首項、指定回合與可走格限制下的過渡公式，以及大長方形最晚回合的精確值。 | [104](../passage/README.md)、[099](../assembly/README.md)、[031](../late/README.md) |
+| <a id="s106"></a>[106 logarithm](../logarithm/README.md) | 對任意固定正對數高度，共用等待路至少保住最佳值的 85.29%。再加入指定回合和可走格限制，求極窄區間的第二項。 | [104](../passage/README.md)、[105](../heights/README.md)、[103](../branching/README.md) |

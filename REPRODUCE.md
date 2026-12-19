@@ -30,6 +30,7 @@ python3 tools/check.py
 | [103 分岔的路長](studies/branching/README.md) · [推導](studies/branching/proofs.md) | `python3 -B studies/branching/axis/verify.py` | 核對一維接線。方塊交疊、樹長與整數驗證另見推導 A 至 D。 |
 | [104 兩個出口共用等待路](studies/passage/README.md) · [推導](studies/passage/proofs.md) | `python3 -B studies/passage/twins/verify.py` | 重畫雙出口，核對構造的保留比例。 |
 | [105 固定高度與最晚回合](studies/heights/README.md) · [推導](studies/heights/proofs.md) | `python3 -B studies/heights/snake/verify.py` | 核對大長方形的週期和餘數表。指定回合與格數見推導 H、I。 |
+| [106 對數高度的統一保證](studies/logarithm/README.md) · [推導](studies/logarithm/proofs.md) | `python3 -B studies/logarithm/fern/bound.py` | 驗 2,938 個內點單價和 85.29% 保證。另跑 [audit.py](studies/logarithm/fern/audit.py) 核對橫穿路。 |
 
 ## 095 至 097　分岔、64 點與最小外框
 

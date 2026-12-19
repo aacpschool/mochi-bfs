@@ -1,0 +1,4 @@
+crossings 1905 families (1, 1905) (2, 1790) (3, 1)
+wall sites 130776 most doubles 6
+high tests 9409 low tests 9409
+two parts 8784 positive correlations 8784 negative

@@ -104,3 +104,4 @@ id	date	slug	topic	prior	summary
 103	2026-12-20	branching	01	squaretree,nested,entropy,panes	把方形分岔樹的覆蓋係數降到 8/7，給出最佳樹長的有限逼近算法，並求直線上同步抵達的費用曲線。
 104	2026-12-20	passage	01	branching,assembly,width,crossings	共用等待路讓兩側同時得分。從冪次目標反求最少高度，統一高度趨於無限且小於對數階的長廊。
 105	2026-12-20	heights	01	passage,assembly,late	給出所有固定高度的峰值首項、指定回合與可走格限制下的過渡公式，以及大長方形最晚回合的精確值。
+106	2026-12-20	logarithm	01	passage,heights,branching	對任意固定正對數高度，共用等待路至少保住最佳值的 85.29%。再加入指定回合和可走格限制，求極窄區間的第二項。

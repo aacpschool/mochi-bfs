@@ -3,7 +3,7 @@
 [研究首頁](../../README.md) · [全部文章](../../INDEX.md) · [重現方式](../../REPRODUCE.md)
 
 <!-- study-nav -->
-**105 · heights**　[← 104 passage](../passage/README.md) · [研究年表](../00-timeline/README.md#s105)
+**105 · heights**　[← 104 passage](../passage/README.md) · [研究年表](../00-timeline/README.md#s105) · [106 logarithm →](../logarithm/README.md)
 
 建議先讀 [104 passage](../passage/README.md)、[099 assembly](../assembly/README.md)、[031 late](../late/README.md)
 <!-- /study-nav -->

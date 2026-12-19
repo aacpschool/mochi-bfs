@@ -1,0 +1,8 @@
+3 5/9 1/4
+support and target pairs 5456
+4 1/2 4/11
+support and target pairs 3228160
+5 12/25 2/5
+6 4/9 11/29
+7 20/49 17/45
+8 25/64 19/51
