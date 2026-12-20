@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 102｜前一步有 81 種，下一步只剩一種</title>
+<style>
+:root{--ink:#132e38;--sub:#48636c;--paper:#f5f4ed;--line:#d0dbd8;--teal:#006052;--blue:#1853a0;--ochre:#a94c00}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:24px clamp(10px,3vw,36px) 56px;margin:auto}
+header,nav,.line,.legend,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}header,.line{justify-content:space-between}
+header,footer,.legend{color:var(--sub);font-size:.9rem}a,header strong{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.7rem,4.1vw,2.45rem);line-height:1.2;margin:20px 0 12px}button,select{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #9eb5b5;border-radius:8px;background:white;padding:6px 12px}
+button{font-weight:650}button[aria-pressed=true],button:hover{color:white;background:var(--teal);border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #b55111;outline-offset:3px}nav{gap:7px}p{margin:10px 0}
+article{padding:clamp(10px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin:15px 0}
+.help{color:var(--sub);font-size:.92rem}
+#story{font-size:1.03rem;max-width:53em;margin:14px 0}
+.seek{display:flex;align-items:center;gap:10px}input{min-width:30px;flex:1;accent-color:var(--teal);cursor:pointer}
+.seek button{padding:4px 11px}output{font-weight:760;color:var(--teal);min-width:86px}
+.legend{padding:10px 0 2px;gap:6px 14px}.legend span:before{display:inline-block;content:"";width:.72em;height:.72em;border-radius:2px;background:var(--swatch);margin-right:.42em}
+#story{max-width:none}
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(296px,1fr);gap:16px;align-items:stretch;margin-top:16px}
+.grid article{margin:0;min-width:0}
+canvas{width:100%;height:auto;display:block;touch-action:manipulation;background:#f7f9f7;border-radius:10px;margin:10px 0}
+h2{font-size:1.2rem;margin:0 0 8px}
+#k{font-size:1.5rem;font-weight:760;color:var(--teal)}
+.row{display:grid;grid-template-columns:1.25em repeat(3,1fr);gap:6px;align-items:center;margin:9px 0}
+.row strong{color:#8b3a00;text-align:center}
+.row button,#stages button,#preset button{padding:6px 7px;font-size:.95rem}
+.row button{display:flex;justify-content:center;gap:4px;align-items:center}
+.row button:before{content:attr(data-icon);font-variant-emoji:text;font-weight:450;font-size:.84rem}
+#jumps{margin:12px 0}
+#readout{border-top:1px solid var(--line);padding:10px 0 0;min-height:4em}
+#preset{margin-top:4px}
+#save{font-size:.95rem}
+.slots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:12px}
+.slots button{display:grid;text-align:center;font-size:.92rem;gap:3px;padding:7px 4px}
+.slots b{font-size:1.4rem}
+.slots small{font-size:.84rem;font-weight:500}
+#overlay{font-size:.93rem}
+#sentence{margin:7px 0}
+@media(max-width:825px){.grid{grid-template-columns:1fr}.row{max-width:500px}.slots{gap:6px}}
+@media(max-width:500px){main{padding-top:14px}.line{gap:5px 8px}nav{gap:5px}.row button:before{display:none}.row button,#stages button,#preset button,#overlay,#boards button{font-size:.86rem;padding:5px}.slots b{font-size:1.2rem}.slots small{font-size:.8rem}.legend{font-size:.8rem}.slots button{font-size:.8rem}.slots{gap:4px}}
+</style>
+<body><main>
+<header><strong>糰子大家族　102</strong><nav><a href="../proofs.md#spur">讀證明</a><a href="../ports/ports.html">四個出口</a><a href="../../../index.html">離線圖集</a></nav></header>
+<h1>前一步有 81 種，下一步只剩一種</h1>
+<p id="story">還有 19 步時，四條路各有兩格能接到下一個出口。試著只開左邊、只開右邊，或兩格都開。每次都從起點重算，看看哪一步的顆數會變。</p>
+<nav id="boards" aria-label="選開局"><button id="b1">窄框 55 步</button><button id="b3">寬框 53 步</button><button id="b7">寬框 55 步</button></nav>
+<div class="grid">
+<article>
+ <div class="line"><div>第 <b id="step"></b> 步　<span id="k"></span> 顆</div><a id="save" download>下載盤面</a></div>
+ <canvas id="plot" width="1584" height="1104" aria-label="每條路在兩格中至少選一格，下一步到同一個出口"></canvas>
+ <nav id="stages" aria-label="只看四個關鍵時刻"></nav>
+ <div class="legend"><span style="--swatch:#24558c">還有 19 步</span><span style="--swatch:#b94c09">可選的格子</span><span style="--swatch:#006052">四個出口</span></div>
+ <p class="help" id="sentence"></p>
+ <button id="overlay" aria-pressed="false">看邊界</button>
+</article>
+<article>
+ <h2>替每條路選接法</h2>
+ <p class="help">依圖上的字母選左右。空心圈代表這格關閉，點圖中的兩格也能切換。</p>
+ <div id="groups"></div>
+ <div class="seek" id="jumps"><button id="prev" aria-label="上個選法">−</button><input id="number" aria-label="接法編號" type="range" min="1" max="81"><button id="next" aria-label="下個選法">＋</button><output id="num"></output></div>
+ <nav id="preset"><button id="both">全都開</button><button id="four">每路一格</button><button id="invert">左右互換</button></nav>
+ <p id="readout" aria-live="polite"></p>
+</article>
+</div>
+<article>
+ <h2>這一步能吃幾顆？</h2>
+ <p class="help">四條路中挑幾條兩格都開，剩下的路各自二選一。點任一張卡輪看同分的接法。</p>
+ <div class="slots" id="scores"></div>
+</article>
+<footer>圖上向下為 i，向右為 j。每步兩個座標各變一。<a href="boards.txt">取出三張實盤</a> <a href="walls.txt">取出邊界座標</a></footer>
+</main>
+<script id="data" type="text/plain">1 30 55 00008fff00022aaffffffff6ad5222ffffff9d2249aafdfbfbedfab5502f7fbf777d0423f8766ff5ee1bb548befefefef48c9d5dbabfffbfab56a4fbffffff4952055fffcfdff5a0ff80ff7efdfc07e015bfdf7fffda81aa4bffffff7c95b256f7ffdff6eae3a8cdfdf7dff44ad1e7debf7f787f01c57bbbfad7d02da246dfbdff6d573d75e7efdf9f1132445fffffffd55ad557fffffff
+3 32 53 00017fff0002b557fffbfffdab52445fffddf9f224ad57efdedfb6ead4205eff77777d042dfc3b37b77b86ed3117dfddffef48ca6afdd5effefead454977fe9eff495302b7ffebebfda827e01fef80bfc07e0155fe83fdffaa05a917fbffee749592557bffefedfab9ea19bfbeffff44ad1f3ef5fbdde1fc070af777f5f7d02da3636fdefd5b55c74cbcfdfbf5f11364b2ffffffff555ab2afffffeff
+7 32 55 00017fff0002b557fffffffdab52445ffffdf9d224ad57efdfdfb7ead4205eff7f777d042dfc3b37f77b86ed3117dfdfffef48ca6afdd5fffefead454977fe9fff495102b7ffedfbfda83fe01fefdfbfc07e0155fefbffffaa05a917fffffe749592557bffefedfab9ea19bfbeffff44ad1f3ef5fbdde1fc070af777f5f7d02da3636fdefd5b55c74cbcfdfbf5f11364b2ffffffff555ab2afffffeff</script>
+<script id="wall" type="text/plain">30 4,-2 4,2 6,-2 6,2 8,-2 8,2 10,-2 10,2 12,-2 12,2 14,-2 14,2 16,-2 16,2 16,12 16,16 17,13 17,15 18,-2 18,2 18,4 18,6 18,8 18,10 18,12 18,16 19,-3 20,-16 20,-12 20,-10 20,-8 20,-6 20,-4 20,16 21,-15 21,-13 22,-16 22,-2 22,0 22,2 22,4 22,6 22,8 22,10 22,12 22,16 23,-3 24,-16 24,-12 24,-10 24,-8 24,-6 24,-4 24,12 24,16 25,-15 25,-13 25,13 25,15 26,-16 26,-12 26,12 26,16
+32 4,-2 5,1 6,-2 7,1 8,-2 9,1 10,-2 11,1 12,-2 13,1 14,-2 15,1 16,-2 16,2 16,18 17,3 17,15 17,17 18,-2 18,4 18,6 18,8 18,10 18,12 18,14 18,18 19,-3 19,17 20,-16 20,-12 20,-10 20,-8 20,-6 20,-4 20,0 20,2 20,16 21,-15 21,-13 21,-1 21,3 21,5 21,7 21,9 21,11 21,15 22,-16 22,-2 22,12 23,-11 23,-9 23,-7 23,-5 23,-3 23,15 24,-16 24,-12 24,12 25,-15 25,-13 25,13 25,15 26,-16 26,12</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),key=(i,j)=>100*(i+1)+j+31,xy=q=>[Math.floor(q/100)-1,q%100-31];
+const adj=q=>[q-101,q-99,q+99,q+101],dict=new Map(),walls=new Map();
+const codes=Array.from({length:81},(_,n)=>Array.from({length:4},(_,k)=>1+Math.floor(n/(3**k))%3));
+const hits=v=>4+v.filter(x=>x===3).length;
+for(const s of $("data").textContent.trim().split(/\n/)){
+ let [name,c,d,h]=s.split(" ");c=+c;d=+d;
+ let bits=BigInt("0x"+h),cells=new Set([key(0,0)]);
+ for(let i=41;i>=1;i--)for(let j=c-1;j>=-29;j--)if((i-j)%2===0){
+    if(bits&1n)cells.add(key(i,j));bits>>=1n
+ }
+ const pairs=[[19,-14],[27,-14],[27,14],[15,c-16]].map(([x,y])=>[key(x,y-1),key(x,y+1)]);
+ const R=[key(20,-14),key(26,-14),key(26,14),key(16,c-16)];
+ const P=[key(18,-14),key(28,-14),key(28,14),key(14,c-16)];
+ dict.set(+name,{c,d,cells,R,P,pairs})
+}
+for(const s of $("wall").textContent.trim().split(/\n/)){
+ const [c,...v]=s.split(" ");
+ walls.set(+c,new Set(v.map(q=>key(...q.split(",").map(Number)))))
+}
+function compute(board,v){
+ const {cells:base,d,pairs,R,P,c}=board,cells=new Set(base),m=d-19;
+ for(let k=0;k<4;k++)for(let i=0;i<2;i++)if(!(v[k]&(1<<i)))cells.delete(pairs[k][i]);
+ const dist=new Map([[key(0,0),0]]),queue=[key(0,0)],count=Array(d+1).fill(0);
+ for(const p of queue){
+    const t=dist.get(p);count[t]++;
+    for(const w of adj(p))if(cells.has(w)&&!dist.has(w)){
+       dist.set(w,t+1);queue.push(w)
+    }
+ }
+ if(cells.size!==dist.size||count.length!==d+1||count[m]!==4||count[m+1]!==hits(v)||count[m+2]!==4||R.some(q=>dist.get(q)!==m)||P.some(q=>dist.get(q)!==m+2)||count[d]!==(c===30?272:281))throw new Error("重算失敗");
+ return {c,d,cells,dist,queue,count,m,pairs,R,P}
+}
+const stepNames=["還有 19 步","選接法","到出口","看末層"],letters="ABCD";
+let id=1,n=22,phase=1,Z,edges=false;
+function center(q){
+ const [i,j]=xy(q);
+ return [j+(Z.c===30?33:32),i+2]
+}
+function draw(){
+ const {c,d,m,count,dist,queue,R,P,pairs}=Z,step=[m,m+1,m+2,d][phase];
+ $("step").textContent=step;$("k").textContent=count[step];
+ const ctx=$("plot").getContext("2d");ctx.setTransform(24,0,0,24,0,0);ctx.clearRect(0,0,66,46);
+ function dot(q,r,tone,stroke){
+   const [x,y]=center(q);
+   ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fillStyle=tone;ctx.fill();
+   if(stroke){ctx.strokeStyle=stroke;ctx.lineWidth=.18;ctx.stroke()}
+ }
+ for(const p of queue){
+   const k=dist.get(p);
+   if(k>=m&&k<=m+2)continue;
+   if(!k)dot(p,.85,"#102a3a");
+   else if(k===step)dot(p,.75,"#006052");
+   else dot(p,k<=step?.46:.3,k<m?"#a9c2bf":(k<step?"#c3d5d2":"#d7e4e1"))
+ }
+ if(edges){
+    ctx.strokeStyle="#833361";ctx.lineWidth=.17;
+    for(const q of walls.get(c)){
+      const [x,y]=center(q);
+      ctx.beginPath();ctx.moveTo(x-.45,y-.45);ctx.lineTo(x+.45,y+.45);
+      ctx.moveTo(x-.45,y+.45);ctx.lineTo(x+.45,y-.45);ctx.stroke()
+    }
+ }
+ for(let k=0;k<4;k++){
+   for(const q of pairs[k])if(dist.has(q)){
+     ctx.beginPath();
+     for(const [i,p] of [R[k],q,P[k]].entries()){
+        const [x,y]=center(p);
+        if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y)
+     }
+     ctx.strokeStyle=step===d?"#9eb5b5":"#527974";ctx.lineWidth=.19;ctx.stroke()
+   }
+   dot(R[k],phase===0?.94:.64,"#24558c");
+   dot(P[k],phase===2?.94:.64,step>=m+2?"#006052":"#d7eee9","#006052");
+   for(const q of pairs[k]){
+     const open=dist.has(q);
+     dot(q,phase===1?.84:.63,open?(phase===0?"#ffe6cf":"#b94c09"):"#fff",open?"#b94c09":"#b6744e")
+   }
+   const [x,y]=center(P[k]),dy=k===0||k===3?-2.65:2.65;
+   ctx.beginPath();ctx.arc(x,y+dy,1.26,0,Math.PI*2);ctx.fillStyle="#132e38";ctx.fill();
+   ctx.fillStyle="white";ctx.font="bold 1.7px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(letters[k],x,y+dy+.04)
+ }
+ $("overlay").textContent=edges?"隱藏邊界":"看邊界";
+ pressed($("overlay"),edges);
+ const a=["每一條路從一個藍點出發。","兩個橙圈裡至少要有一個實心。","不論剛才怎麼選，四個綠點的位置都相同。","末層的糰子仍然都在原位。"];
+ $("sentence").textContent=edges?"紫色叉是 "+walls.get(c).size+" 格邊界。這些開局在剩 19 步後都不再進入它們。":a[phase];
+ for(let k=0;k<4;k++){
+   const b=$("s"+k);
+   b.textContent=stepNames[k]+"　"+count[[m,m+1,m+2,d][k]];
+   pressed(b,k===phase)
+ }
+}
+function pressed(b,on){b.setAttribute("aria-pressed",String(on))}
+function button(parent,label,title,handler,id){
+ const b=document.createElement("button");
+ b.id=id;b.textContent=label;b.setAttribute("aria-label",title);b.onclick=handler;$(parent).append(b);return b
+}
+function setPick(k,v){show(id,n+(v-codes[n][k])*(3**k),1)}
+for(let k=0;k<4;k++){
+ button("stages",stepNames[k],stepNames[k],()=>{phase=k;draw()},"s"+k);
+ const row=document.createElement("div");row.className="row";row.id="g"+k;
+ const a=document.createElement("strong");a.textContent=letters[k];row.append(a);$("groups").append(row);
+ for(const v of [1,3,2]){
+    const label=["","左格","右格","都開"][v],b=button(row.id,label,letters[k]+" "+label,()=>setPick(k,v),"t"+k+v);
+    b.dataset.icon=["","●○","○●","●●"][v]
+ }
+}
+for(let k=4;k<=8;k++){
+ const choices=codes.map((v,a)=>hits(v)===k?a:-1).filter(a=>a>=0);
+ const b=button("scores","",k+" 顆共有 "+choices.length+" 種",()=>{
+    const j=choices.find(a=>a>n);show(id,j===undefined?choices[0]:j,1)
+ },"h"+k);
+ b.innerHTML=k+" 顆<b>"+choices.length+" 種</b><small>"+(k-4)+" 對全開</small>"
+}
+function show(i,j,s){
+ id=i;n=(j+81)%81;phase=s;const v=codes[n];
+ Z=compute(dict.get(i),v);
+ for(const k of dict.keys())pressed($("b"+k),k===id);
+ for(let k=0;k<4;k++)for(let a=1;a<=3;a++)pressed($("t"+k+a),v[k]===a);
+ for(let k=4;k<=8;k++)pressed($("h"+k),hits(v)===k);
+ $("number").value=n+1;$("num").textContent=(n+1)+" / 81";
+ $("readout").textContent="第 "+(Z.m+1)+" 步有 "+hits(v)+" 顆，下一步都是 4 顆。第 "+Z.d+" 步保住 "+Z.count[Z.d]+" 顆，其他格子的抵達時間都相同。";
+ let rows=[];
+ for(let x=1;x<42;x++){
+   let t="";for(let y=-29;y<Z.c;y++)if((x-y)%2===0)t+=Z.cells.has(key(x,y))?"#":".";
+   rows.push(t)
+ }
+ $("save").download="spur-"+i+"-"+(n+1)+".txt";
+ $("save").href="data:text/plain;charset=utf-8,"+encodeURIComponent(rows.join("\n")+"\n");
+ draw()
+}
+$("plot").onclick=e=>{
+ const box=$("plot").getBoundingClientRect();
+ let best=2.2,pick;
+ for(let k=0;k<4;k++)for(let t=0;t<2;t++){
+   const [x,y]=center(Z.pairs[k][t]);
+   const a=(x-(e.clientX-box.left)*66/box.width)**2+(y-(e.clientY-box.top)*46/box.height)**2;
+   if(a<best){best=a;pick=[k,t]}
+ }
+ if(pick){const [k,t]=pick;setPick(k,(codes[n][k]^(1<<t))||3)}
+};
+for(const i of dict.keys())$("b"+i).onclick=()=>show(i,n,phase);
+$("number").oninput=()=>show(id,+$("number").value-1,1);
+$("next").onclick=()=>show(id,n+1,1);$("prev").onclick=()=>show(id,n-1,1);
+$("both").onclick=()=>show(id,80,1);
+$("four").onclick=()=>show(id,30,1);
+$("invert").onclick=()=>show(id,codes[n].reduce((u,x,k)=>u+([0,1,0,2][x])*3**k,0),1);
+$("overlay").onclick=()=>{edges=!edges;draw()};
+show(id,n,phase)
+</script>
+</body></html>

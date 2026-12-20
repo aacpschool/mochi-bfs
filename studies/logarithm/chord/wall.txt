@@ -1,0 +1,5 @@
+center empty, disjoint induced paths 5083774
+marks / degree-2 neighbors 0 1 2 3 4
+0 3339490 1432756 288544 22256 728
+1 0 177698 71952 5496 0
+2 0 0 3600 0 0

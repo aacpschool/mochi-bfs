@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 102｜多開一個出口，能多幾顆？</title>
+<style>
+:root{--ink:#132e38;--sub:#48636c;--paper:#f5f4ed;--line:#d0dbd8;--teal:#006052;--blue:#1853a0;--ochre:#a94c00}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:24px clamp(10px,3vw,36px) 56px;margin:auto}
+header,nav,.line,.legend,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}header,.line{justify-content:space-between}
+header,footer,.legend{color:var(--sub);font-size:.9rem}a,header strong{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.7rem,4.1vw,2.45rem);line-height:1.2;margin:20px 0 12px}button,select{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #9eb5b5;border-radius:8px;background:white;padding:6px 12px}
+button{font-weight:650}button[aria-pressed=true],button:hover{color:white;background:var(--teal);border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #b55111;outline-offset:3px}nav{gap:7px}p{margin:10px 0}
+article{padding:clamp(10px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin:15px 0}
+.help{color:var(--sub);font-size:.92rem}
+#story{font-size:1.03rem;max-width:53em;margin:14px 0}
+.seek{display:flex;align-items:center;gap:10px}input{min-width:30px;flex:1;accent-color:var(--teal);cursor:pointer}
+.seek button{padding:4px 11px}output{font-weight:760;color:var(--teal);min-width:86px}
+.legend{padding:10px 0 2px;gap:6px 14px}.legend span:before{display:inline-block;content:"";width:.72em;height:.72em;border-radius:2px;background:var(--swatch);margin-right:.42em}
+
+.grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(290px,1fr);gap:16px;align-items:stretch}
+.grid article{margin:0;min-width:0}
+canvas{width:100%;height:auto;display:block;touch-action:manipulation;cursor:crosshair;background:#f7f9f7;border-radius:9px;margin:9px 0}
+h2{font-size:1.18rem;margin:0 0 8px}
+#f{color:var(--teal);font-size:1.8rem;line-height:1.15}
+.mini{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.mini button{padding:9px 6px;text-align:center;display:grid;gap:2px;background:#fff;border:1px dashed #8ca3a9;color:var(--ink);font-size:.97rem}
+.mini button[aria-pressed=true]{background:var(--tone);color:white;border:1px solid var(--tone)}
+.mini button:hover{box-shadow:0 0 0 2px var(--tone)}
+.mini small{font-weight:500;font-size:.82rem}
+.mini b{font-size:1.05rem}
+.cards{display:grid;grid-template-columns:1fr;gap:6px;margin-top:10px}
+.cards button{text-align:left;font-size:.94rem;display:flex;align-items:center;justify-content:space-between;padding:7px 10px}
+#note{margin:13px 0 0;font-size:.95rem}
+#detail{min-height:1.7em;margin:5px 0 0;color:#344f57;font-size:.92rem}
+#story{max-width:none;margin-bottom:16px}
+#layers{font-weight:600}
+#plot:focus{outline-offset:1px}
+#matrix{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#matrix button{padding:6px 4px;display:grid;line-height:1.5}
+#matrix small{font-weight:450}
+#matrix em{font-size:.92rem;font-style:normal}
+#matrix b{font-size:1.25rem}
+#matrix button:not([aria-pressed=true]):not(:hover) b{color:var(--teal)}
+#frames{margin:16px 0}
+#frames button{padding:6px 11px}
+.step{margin-top:10px}
+#values{margin:10px 0 0}#start,#fork,#end,#read{font-size:.89rem;padding:5px 9px}
+#save{display:inline-block;font-size:.9rem}
+@media(max-width:850px){.grid{grid-template-columns:1fr}.mini{max-width:510px;margin:12px auto}.cards{max-width:510px;margin:10px auto}#matrix{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:450px){main{padding-top:14px}.mini button{font-size:.92rem}nav{gap:5px}#matrix{gap:5px}#matrix small{font-size:.78rem}.line{gap:5px 9px}#frames button{font-size:.92rem}#detail{min-height:3em}}
+</style>
+<body><main>
+<header><strong>糰子大家族　102</strong><nav><a href="../proofs.md#ports">讀證明</a><a href="../../../index.html">離線圖集</a></nav></header>
+<h1>多開一個出口，能多幾顆？</h1>
+<p id="story">19 格必須早到，其他路線可以重畫。還有 17 步時，加開左上出口 A 能多幾顆？只有 B 時多 44 顆，先開 BC 卻能多 45 顆。兩個框都一樣。</p>
+<nav id="frames" aria-label="選斜框"><button id="narrow">窄框 42 × 60</button><button id="wide">寬框 42 × 62</button><button id="all">四個全開</button></nav>
+<div class="grid">
+<article>
+ <div class="line"><div><strong id="f"></strong> 顆　<span id="cost"></span></div><a id="save" download>下載盤面</a></div>
+ <canvas id="plot" aria-label="斜框盤面，點格子看最短路" width="1584" height="1104"></canvas>
+ <div class="legend"><span style="--swatch:#a1bbb7">早期通道</span><span style="--swatch:#9c4900">指定早到點</span><span style="--swatch:#142d39">起點或選中路線</span></div>
+ <p id="detail">點圖上的糰子，追到它經過的出口。</p>
+ <div class="seek step"><label for="time">第 <b id="now"></b> 步</label><input type="range" id="time" min="0"><span id="layers"></span></div>
+ <nav class="step"><button id="start">起點</button><button id="fork">只剩 17 步</button><button id="end">看末層</button><button id="read" aria-pressed="false" aria-controls="values">讀四格</button></nav>
+ <p id="values" class="help" aria-live="polite" hidden></p>
+</article>
+<article>
+ <h2>切換出口</h2>
+ <div class="help">底色表示已選，位置對應盤面。末層按一條最短路經過的出口著色。切換時換成另一張最佳盤。</div>
+ <div class="mini" id="ports"></div>
+ <h2>試兩組對照</h2>
+ <div class="cards"><button id="single"><span>B → AB</span><b></b></button><button id="pair"><span>BC → ABC</span><b></b></button></div>
+ <p id="note"></p>
+ <p class="help" id="explain"></p>
+</article>
+</div>
+<article><div class="line"><h2>全部 15 種組合</h2><span class="help">列出最高分和此時最少的後段角數。兩個座標都偶數的格子叫作角，出口也算。</span></div>
+<div id="matrix"></div></article>
+<footer>座標向下是 i，向右是 j。從原點走四鄰最短路，一步使兩個座標各變動一。<a href="boards.txt">取出 30 張實盤</a></footer>
+</main>
+<script id="proof" type="text/plain">30 1 55 00009ff00002ffc7ffffff15ab7fb4ffffff91224eae5dfbff7b5ab5aa2b7fbfc161042e096e6e3c015bb4f42f7ef7b1948ca88bfabb3c454b58e23f7f431003520487f7d05c1560eb60fad5bf0157e2901edc94c056d562036a5d980131d2e06b27dc81552a620efdea08114ac821ffbc010554d0083ff7c000003e000001f800000fe0000000000000000000000000000000000000000
+30 2 55 000080000002000000180000004000000300000008000000600000010000000c0000002000000180000004000ffc30002aa08001ff8600022810203bf0c180aa820406b20fd00260ff80dafefc02afe0101ed870c032998203fff6180d54e0407d77c0000e26000f7f78002a394001feef00065080003efee00034db0006feac00154cc000e7eb80011334001ffff00055550003fffc000
+30 3 55 0000800000020007fff80015ab4000ffff00032248001dfbe0003ab500037fbc000d042000766f80001bb4000efef000348c8001babe0007ab50203bffc18049520407ffcfd01aa0ff80ff7efc0007e0101fd870c06a998203fff6180c94e04077f7c000ea26000dff780034794001deef00007080003bbee000d0db0006deac001d4cc000e7eb80011334001ffff00055550003fffc000
+30 4 55 000080000002000000180000004000000300000008000000600000010000000c0000002000000180000004000000301fc0008056000603f80010248000c1f700020568000fdf6020ff88017efc6c07e012a01f7fd78081aa98061ff5f01053658003debe00068e00006dfbc001ae2a000ef7f80002148001dfdf0006d96800357f6000665400075f9c0019a46000ffff8002a954001feff
+30 5 55 0000800000029007fffec015ab6a40ffff5e012249f01dfbe5805ab549037fba58010432c06e6f4e015bb6200f7ee89fd48cca57fabf6bfd4b5524bf7fba7703535d6ff7deaf7560ff08fabcb46d57e012bee77fd7d6f9aa9b6bdff5f1325365eb3bdebf55468e0eff6dfbd14dae2bfffef7fd558214bfffdfdf0036d96801f57f600e665400075f9c0019a46000ffff8002a954001feff
+30 6 55 000080000002000000180000004000000300000008000000600000010000000c0000002000000180000004000ffc301feaa08057ff8603fa281024bbf0c1f7aa82056eb20fdf7660ff8cfafefc7d2fe0127edf7fd7d281aa97cbfff4f03592607f7fdeff56e7ad5fd5f7efd48ad115ebbf7f7d7f01dd77bbfa7b102da046dfbdfb75571d55e7efdf9d1136445fffffffd556d557fffffff
+30 7 55 0000800000020007fff80015ab4000ffff00032248001dfbe0003ab500037fbc000d042000766f80001bb4000efef01ff48c8057babe03ffab5024bbffc1f74952056fffcfdf7aa0ff8cff7efc7c07e0127fdf7fd7ea81aa97fffff4fc95926077ffdefeeae7ad5dfdf7eff44ad115debf7f787f01dd7bbbfa7bd02da046dfbdfb7d571d55e7efdf9d1136445fffffffd556d557fffffff
+30 8 55 00008fff00022aa8001fffe00052220003ff9c0009aaa0007bed80015020000f77b00023fa8001f75e000544a0003eafc0009daa0007fbf80015b00000ff4f00020528000fd5e020ff92017efc7c07e011a01f00fd808002b006001f70100049800000fe0000035000001fc0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+30 9 55 00008fff00022aaffffffff5ab5222ffffff9d2249aabdfbfbeddab550237fbf77b10423faee6ff75f5bb544af7efeafd48c9dabfabffbfd4b55b03f7fff4f0352052ff7cfd5f560ffd2fae67e7d57e391bede97bdd66c9eb36b247771302149eb2100ff5506035efc101fd1400001ff8000055400003ff0000000000000000000000000000000000000000000000000000000000000000
+30 10 55 00008fff00022aa8001fffe00052220003ff9c0009aaa0007bed80015020000f77b00023fa8001f75e000544affc3eafeaa09dabff87fbfa2815b03bf0ff4faa82052eb20fd5e260ff92dafefc7eafe011bed870fdb29982b3fff61f7d54e049fd77c0fe0e26035f7f781fea394001feef00065080003efee00034db0006feac00154cc000e7eb80011334001ffff00055550003fffc000
+30 11 55 00008fff00022aaffffffff5ab5222ffffff9f2249aabdfbfbedbab550237fbf77bd0423faf66ff75e1bb544aefefeaff48c9dabbabffbffab55b03bffff4f4952052fffcfd5faa0ff92ff7efc7c07e011bfd870fdea9982b3fff61f7c94e049f7f7c0feea26035dff781ff4794001deef00007080003bbee000d0db0006deac001d4cc000e7eb80011334001ffff00055550003fffc000
+30 12 55 00008fff00022aa8001fffe00052220003ff9c0009aae0007bed8001502c000f77700023f80001f5ee000548b0003efec0009d5c0007ffb80015a4c000ffff00020558000fdfe020ff80017efdfc07e016a01f7fff8081aa4c061fff701052560003dff60006a8d0006d5fc001a3e4000ef7780003854001ddf7000686c00036f560006a6500073f5c0018964000ffff8002a954001feff
+30 13 55 00008fff00022aaffffffff5ab5222ffffff9d2249aafdfbfbeddab5502f7fbf77710423f86e6ff5ef5bb548bf7efefed48c9d5dfabfffbd4b55a4ff7fffff0352055ff7dfdff560ff80fabcfdfd57e016bee77fffd6f9aa4f6bdfff713252566b3bdff75546a8deff6d5fd14da3e5fffef77d5583857fffddf7003686c001f6f5600e6a6500073f5c0018964000ffff8002a954001feff
+30 14 55 00008fff00022aa8001fffe00052220003ff9c0009aae0007bed8001502c000f77700023f80001f5ee000548bffc3efeeaa09d5dff87ffba2815a4fbf0ffffaa82055eb20fdff660ff80fafefdfd2fe016bedf7fffd281aa4bcbffff70359256ff7fdff756e7a88fd5f7ddd48ad1ebebbf7f7d7f01c4b7bbfadf102da26edfbdff75571d34e7efdf9d11364c7fffffffd556d557fffffff
+30 15 55 00008fff00022aaffffffff6ad5222ffffff9d2249aafdfbfbedfab5502f7fbf777d0423f8766ff5ee1bb548befefefef48c9d5dbabfffbfab56a4fbffffff4952055fffcfdff5a0ff80ff7efdfc07e015bfdf7fffda81aa4bffffff7c95b256f7ffdff6eae3a8cdfdf7dff44ad1e7debf7f787f01c57bbbfad7d02da246dfbdff6d573d75e7efdf9f1132445fffffffd55ad557fffffff
+32 1 53 000138000002f003fffe60056adb501fffefa01224e740efdf9b016ad74406ff7f8001043a003737f00056edc001efdfc00148cba00fd5f880152d66407efff8800353c603fbee78055837c01f539d80156e3500f6d8a8015b9a6006d7dd600133d4c03596f90055456801df9f6001146cc00ffdfb001557fe007ffffc00003ff80000000000000000000000000000000000000000000000000000000
+32 2 53 0001000000020000000c000000100000006000000080000003000000040000001800000020000000c00000010001ff860002aa08000ffc300008a0404077e18180aa830203590bf8009827e01b5faf802afe8100f6c30600ca680807ffdc300d54d0403ebbe00003890001efef0002a394000ff77800194200007dfdc00034db00037f5600055330001cfd700011334000ffff800155540007fff8000
+32 3 53 0001000000020003fffc00056ad0001fffe00032248000efdf0000ead40006ff78000d0420003b37c00006ed0001dfde000348c8000dd5f0001ead404077ff818049530203ffebf806a827e01fefaf80007e8100fec30601aa680807ffdc300c94d0403bfbe0003a890001bfef00034794000ef7780001c20000777dc000d0db00036f5600075330001cfd700011334000ffff800155540007fff8000
+32 4 53 0001000000020000000c000000100000006000000080000003000000040000001800000020000000c00000010000000601fc000802b000300fe0004049000181f7000302b4000bfbd80827e1002f8f86c07e011500fbfe5e0206a9500c3ff5f01053554001ef5f8001a380000dbf3c001ae2500077b5e00008490003bfbf0006d974001abf580019948000ebf5c0019a330007fdfe000aa2a8003fcff
+32 5 53 0001000000020a07fffffff56adfefffff9fff92243ff7efddfffd6ad6e4feff75ffe10432da7737a1e056ed9f01efdd75fd48cd0abfd5e83ff52d78497eff61f7035302b7fbeff7dd5827f11f5f8fa6d57e0195f6fbfc5f5906a956d43ff5f13053557591ef5fd541a381df8dbf3d141ae25ffc77b5f55008497fe3bfbf0006d974001abf580019948000ebf5c0019a330007fdfe000aa2a8003fcff
+32 6 53 0001000000020000000c000000100000006000000080000003000000040000001800000020000000c00000010001ff8601feaa0802bffc300fe8a0404977e181f7aa8302b7590bfbdd9827e19f5f8f87d2fe0113f6fbfe5f4a06a92f97fff4f03592503fbfef5fd5b9eb2bfabefefd48ad14af5dfbcdf5fc071aef77f59b102da2636fdeff5d55c74cbcfdfbf5d11364b2ffffffff555b52afffffeff
+32 7 53 0001000000020003fffc00056ad0001fffe00032248000efdf0000ead40006ff78000d0420003b37c00006ed0001dfde01ff48c802bdd5f00ffead404977ff81f7495302b7ffebfbdea827e19fef8f87c07e0113fefbfe5faa06a92ffffff4fc9592503bffef5fbab9eb2bbfbefeff44ad14aef5fbcde1fc071af777f59bd02da2636fdeff5f55c74cbcfdfbf5d11364b2ffffffff555b52afffffeff
+32 8 53 00017fff0002aab4000ffff800122240007cfdc000aaad0003dbf600042040001f77b0002dfd4000f4d7800134940007fafc000a4d50003fefe000456000019f4f00030294000bf9780827e2402f8fb7c07e014d00f807f6020009a00c003e70100058c000007f800000aa000003fc0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+32 9 53 00017fff0002aab7fffffffd6ad2225ffffcfdd224aaadefdfdbf76ad42046ff7f77b1042dfd7737f4d7d6ed3495efdffafd48ca4d5fd5ffeff52d45607effdf4f03538297fbefc97d5837e25f539ab7d56e2f4df6dcfdf75b9d59a6d7ecee713396d8f597687fd54680abdf9f03fd146a000ffdfc001557f8007ffff000003fe00000000000000000000000000000000000000000000000000000000
+32 10 53 00017fff0002aab4000ffff800122240007cfdc000aaad0003dbf600042040001f77b0002dfd4000f4d780013495ff87fafeaa0a4d5ffc3fefe8a0456077e19f4faa830297590bf9789827e25b5fafb7eafe814df6c307f6ca6809a7ffdc3e7d54d058febbe07f838900abefef03fea394000ff77800194200007dfdc00034db00037f5600055330001cfd700011334000ffff800155540007fff8000
+32 11 53 00017fff0002aab7fffffffd6ad2225ffffcfdf224aaadefdfdbf6ead42046ff7f77bd042dfd7b37f4d786ed3495dfdffaff48ca4d5dd5ffeffead456077ff9f4f49530297ffebf97ea827e25fefafb7c07e814dfec307f7aa6809a7ffdc3e7c94d058fbfbe07fba8900abbfef03ff4794000ef7780001c20000777dc000d0db00036f5600075330001cfd700011334000ffff800155540007fff8000
+32 12 53 00017fff0002aaac000ffff800122240007cfdc000aaaf0003dbf600042058001f7770002dfc0000f47b800135160007ffec000a4ae0003ffee000454980019fff000302ac000bfbf80827e0002f8fbfc07e015500fbfffe0206a9100c3ffe701053554001efed8001a218000dbffc001aef3000779de000080a8003bff70006db60001abd5800198ca000ebf5c0019ab20007fffe000aa2a8003fcff
+32 13 53 00017fff0002aaaffffffffd6ad2225ffffcfdd224aaafefdfdbf76ad4205eff7f7771042dfc3737f47bd6ed3517efdfffed48ca4aefd5fffef52d4549feffdfff035382affbeffbfd583fe01f578fbfd57e0155f6bbffff5be6a916d7bffe71325355759defedd551a219dfedbffd14daef3ffff79df556080affffbff70036db60001abd5800198ca000ebf5c0019ab20007fffe000aa2a8003fcff
+32 14 53 00017fff0002aaac000ffff800122240007cfdc000aaaf0003dbf600042058001f7770002dfc0000f47b80013517ff87ffeeaa0a4aeffc3ffee8a04549f7e19fffaa8302af590bfbfd9827e01f5f8fbfd2fe0155f6fbffff4a06a91797fffe703592557fbfefedd5b9ea11fabeffdd48ad1f5f5dfbddf5fc07096f77f5ff102da3776fdefd5d55c74c9cfdfbf5d11364b3ffffffff555b52afffffeff
+32 15 53 00017fff0002b557fffffffdab52445ffffdf9f224ad57efdfdfb6ead4205eff7f777d042dfc3b37f77b86ed3117dfdfffef48ca6afdd5fffefead454977ff9fff495302b7ffebfbfda827e01fef8fbfc07e0155fefbffffaa05a917fffffe749592557bffefedfab9ea19bfbeffff44ad1f3ef5fbdde1fc070af777f5f7d02da3636fdefd5b55c74cbcfdfbf5f11364b2ffffffff555ab2afffffeff</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const color=["#006656","#3150a7","#993763","#79429f"],letters="ABCD";
+const pts=(i,j)=>[[i-1,j-1],[i+1,j-1],[i-1,j+1],[i+1,j+1]];
+const key=(i,j)=>100*(i+1)+j+31,xy=q=>[Math.floor(q/100)-1,q%100-31];
+const names=s=>[...letters].filter((v,k)=>s&(1<<k)).join("");
+function decode(c,m,d,hex){
+ const start=key(0,0),G=[key(18,-14),key(28,-14),key(28,14),key(14,c-16)];
+ let cells=new Set([start]),bits=BigInt("0x"+hex);
+ for(let i=41;i>=1;i--)for(let j=c-1;j>=-29;j--)if(!((i-j)&1)){
+   if(bits&1n)cells.add(key(i,j));
+   bits>>=1n
+ }
+ let early=[[2,0],[4,0],[8,0],[12,0],[16,0],[20,-14],[20,-2],[22,-14],[22,-12],[22,-8],[22,-4],[22,14],[26,-14],[26,14],[16,c-16],[18,c-16],[20,c-28],[20,c-24],[20,c-20]];
+ const gold=new Set(early.map(q=>key(...q)));
+ const queue=[start],dist=new Map([[start,0]]),via=new Map(),prev=new Map();
+ let count=Array(d+1).fill(0),n=0,seen=0;
+ for(const u of queue){
+   const t=dist.get(u);
+   if(t===d-17){
+     const k=G.indexOf(u);
+     if(k<0)throw new Error("未知出口");
+     via.set(u,k);seen|=1<<k
+   }
+   if(t>=d-17&&!(t%2))n++;
+   count[t]++;
+   for(const v of pts(...xy(u)).map(q=>key(...q)))if(cells.has(v)&&!dist.has(v)){
+     dist.set(v,t+1);queue.push(v);prev.set(v,u);if(via.has(u))via.set(v,via.get(u));
+   }
+ }
+ if(seen!==m||dist.size!==cells.size||count.length!==d+1||[...gold].some(u=>!(dist.get(u)<d-17)))throw new Error("實盤核對失敗");
+ return {c,m,d,f:count[d],n,G,cells,gold,dist,via,prev,queue,count}
+}
+const items=new Map;
+for(const row of $("proof").textContent.trim().split(/\n/)){
+ const [c,m,d,hex]=row.split(" ");
+ items.set(100*Number(c)+Number(m),decode(+c,+m,+d,hex))
+}
+let C=30,M=6,Z,path=[],focusPoint;
+function item(m){return items.get(C*100+m)}
+function pressed(el,value){el.setAttribute("aria-pressed",String(value))}
+function markers(){
+ const left=M&3,right=M>>2;
+ const symbols=["··","01","00","10"][left]+["··","10","00","11"][right];
+ const pos=[[21,-17],[31,-11],[13,C-13],[21,C-9]];
+ return pos.map(([i,j],a)=>{
+   const q=key(i,j),s=symbols[a];
+   if(s!=="·"&&String(+(Z.dist.get(q)===Z.d))!==s)throw new Error("末層位置不符");
+   return {q,s}
+ })
+}
+function draw(){
+ const t=+$("time").value,ctx=$("plot").getContext("2d");
+ $("now").textContent=t;$("layers").textContent=Z.count[t]+" 顆";
+ ctx.setTransform(24,0,0,24,0,0);ctx.clearRect(0,0,66,46);
+ const center=q=>{const [i,j]=xy(q);return [j+(C===30?33:32),i+2]};
+ function point(q,r,col){
+    const [x,y]=center(q);
+    ctx.beginPath();ctx.arc(x,y,r,0,2*Math.PI);ctx.fillStyle=col;ctx.fill()
+ }
+ const end=t===Z.d;
+ for(const u of Z.queue){
+    const d=Z.dist.get(u),[x,y]=center(u);
+    if(d>t){point(u,.23,"#d7e2df");continue}
+    if(u===key(0,0)){point(u,.93,"#142d39");continue}
+    if(Z.gold.has(u)){
+        ctx.fillStyle="#9c4900";ctx.fillRect(x-.55,y-.55,1.1,1.1);continue
+    }
+    const tone=Z.via.has(u)?color[Z.via.get(u)]:"#a1bbb7";
+    if(d<t&&Z.via.has(u))ctx.globalAlpha=.48;
+    point(u,d===t?(end ? .78 : .7):.43,tone);
+    ctx.globalAlpha=1;
+ }
+ if(path.length){
+    ctx.lineWidth=.3;ctx.strokeStyle="#142d39";ctx.lineJoin="round";ctx.beginPath();
+    for(let k=0;k<path.length&&k<=t;k++){
+       const [x,y]=center(path[k]);
+       if(k===0)ctx.moveTo(x,y);else ctx.lineTo(x,y)
+    }
+    ctx.stroke();
+    if(Z.dist.get(focusPoint)<=t){
+       point(focusPoint,1.1,"#142d39");point(focusPoint,.7,"white")
+    }
+ }
+ for(let k=0;k<4;k++){
+    const q=Z.G[k],[x,y]=center(q),active=M&(1<<k);
+    if(!active&&Z.dist.has(q)&&Z.dist.get(q)<=t)continue;
+    ctx.beginPath();ctx.arc(x,y,1.55,0,2*Math.PI);ctx.fillStyle=active?color[k]:"#f7f9f7";ctx.fill();
+    ctx.lineWidth=.12;ctx.strokeStyle=active?"white":"#849598";ctx.stroke();
+    ctx.fillStyle=active?"white":"#536969";ctx.font="bold 1.95px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText(letters[k],x,y+.04)
+ }
+ const visible=$("read").getAttribute("aria-pressed")==="true";
+ $("values").hidden=!visible;
+ if(visible){
+   const pts=markers(),s=pts.map(p=>p.s).join("");
+   $("values").textContent="左 "+s.slice(0,2)+"　右 "+s.slice(2)+"　從上往下讀各側兩格。1 表示末層必有糰子，0 表示一定沒有，· 表示該側未選。兩邊都選時，九種組合的讀數都不同。";
+   if(end)for(const {q,s} of pts){
+     if(s==="·")continue;
+     const [x,y]=center(q);
+     ctx.beginPath();ctx.arc(x,y,1.4,0,Math.PI*2);
+     ctx.fillStyle=s==="1"?"#132e38":"#fffdf7";ctx.fill();
+     ctx.lineWidth=.23;ctx.strokeStyle=s==="1"?"#fff8cc":"#132e38";ctx.stroke();
+     ctx.font="bold 2px system-ui";ctx.textAlign="center";ctx.textBaseline="middle";
+     ctx.fillStyle=s==="1"?"white":"#132e38";ctx.fillText(s,x,y+.08)
+   }
+ }
+}
+
+function one(m){return m?item(m).f:0}
+function diff(m,k){const n=one(m^k)-one(m);return n>=0?"+"+n:"−"+(-n)}
+function clearPath(){
+ path=[];focusPoint=undefined;
+ $("detail").textContent="點圖看最短路。大圓點是這一步到達的格子。"
+}
+function show(c,m){
+ C=c;M=m;Z=item(m);
+ pressed($("narrow"),C===30);pressed($("wide"),C===32);pressed($("all"),m===15);
+ $("f").textContent=Z.f;
+ $("cost").textContent=Z.n+" 個後段角";
+ $("time").max=Z.d;$("time").value=Z.d;
+ $("ports").replaceChildren();
+ for(const k of [0,3,1,2]){
+    const cell=Z.G[k],b=document.createElement("button"),flag=1<<k,active=!!(m&flag);
+    const pos=xy(cell).join(", ").replace("-","−");
+    b.style.setProperty("--tone",color[k]);pressed(b,active);
+    b.innerHTML="<b>"+letters[k]+"　("+pos+")</b><small>"+(m===flag?"至少選一個":(active?"關掉 ":"打開 ")+diff(m,flag)+" 顆")+"</small>";
+    b.disabled=m===flag;
+    b.id="p"+k;
+    b.onclick=()=>{show(c,m^flag);$("p"+k).focus({preventScroll:true})};
+    $("ports").append(b)
+ }
+ for(const [btn,s] of [["single",2],["pair",6]]){
+   const b=$(btn),on=m===s||m===(s+1);
+   b.querySelector("b").textContent=one(s)+" → "+one(s+1)+"　"+diff(s,1);
+   pressed(b,on);
+   b.onclick=()=>show(c,m===s?s+1:s)
+ }
+ const fee=[1,2,4,8].filter(x=>x&m).reduce((a,x)=>a+one(x),0)-Z.f;
+ $("note").textContent=fee?names(m)+" 各自單開的上限相加是 "+(Z.f+fee)+" 顆，一起用最多 "+Z.f+" 顆，少了 "+fee+" 顆。":(m&(m-1))?names(m)+" 可以同時拿到每個出口各自的最高分。":"只用 "+names(m)+" 出口可以拿到 "+Z.f+" 顆。";
+ const a=[1,2,4,8].filter(k=>m&k).map(k=>names(k)+" 至少 "+(Z.f-one(m^k))+" 顆");
+ $("explain").textContent="滿分時，有些糰子的最短路在這組出口中只能經過其中一個。"+a.join("、")+"。";
+ $("matrix").replaceChildren();
+ for(const k of [1,2,4,8,3,5,9,6,10,12,7,11,13,14,15]){
+   const v=item(k),b=document.createElement("button");
+   b.innerHTML="<strong>"+names(k)+"</strong><b>"+v.f+"<em> 顆</em></b><small>"+v.n+" 個角</small>";
+   pressed(b,k===m);b.id="m"+k;
+   b.onclick=()=>{show(c,k);$("m"+k).focus({preventScroll:true})};$("matrix").append(b)
+ }
+ let lines=[];
+ for(let i=1;i<42;i++){
+    let s="";for(let j=-29;j<C;j++)if(!((i-j)&1))s+=Z.cells.has(key(i,j))?"#":".";
+    lines.push(s)
+ }
+ $("save").href="data:text/plain;charset=utf-8,"+encodeURIComponent(lines.join("\n")+"\n");
+ $("save").download="mochi-"+(C+30)+"-"+names(m)+".txt";
+ clearPath();draw()
+}
+$("plot").onclick=e=>{
+ const box=$("plot").getBoundingClientRect(),i=(e.clientY-box.top)*46/box.height-2,j=(e.clientX-box.left)*66/box.width-(C===30?33:32);
+ let p,d=1.45;
+ for(const v of Z.queue){
+    const [x,y]=xy(v),a=(x-i)**2+(y-j)**2;
+    if(a<d){d=a;p=v}
+ }
+ if(p===undefined||p===focusPoint){clearPath();draw();return}
+ path=[p];focusPoint=p;
+ while(Z.prev.has(path[path.length-1]))path.push(Z.prev.get(path[path.length-1]));
+ path.reverse();
+ const r=Z.dist.get(p);
+ $("time").value=Math.max(+$("time").value,r);
+ $("detail").textContent="("+xy(p).join(", ").replace("-","−")+")　第 "+r+" 步抵達"+(Z.via.has(p)?"，這條最短路經過 "+letters[Z.via.get(p)]:"")+"。再點一次取消。";draw()
+};
+$("time").oninput=draw;
+$("read").onclick=()=>{
+ const b=$("read"),on=b.getAttribute("aria-pressed")!=="true";
+ pressed(b,on);
+ if(on){$("time").value=Z.d;clearPath()}
+ draw()
+};
+$("start").onclick=()=>{$("time").value=0;draw()};
+$("fork").onclick=()=>{$("time").value=Z.d-17;draw()};
+$("end").onclick=()=>{$("time").value=Z.d;draw()};
+$("all").onclick=()=>show(C,15);
+$("narrow").onclick=()=>show(30,M);$("wide").onclick=()=>show(32,M);
+show(30,6)
+</script>
+</body></html>

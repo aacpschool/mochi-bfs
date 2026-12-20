@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 103｜八百格跑去哪裡了？</title>
+<style>
+:root{--paper:#f6f6ee;--ink:#172f3a;--line:#d2ddd8;--sub:#4f6470;--blue:#1746a1;--orange:#ac4118;--teal:#006459;--light:#e4f2e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:26px clamp(12px,4vw,42px) 54px}
+header,nav,.choose,.bar,.legend,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+header,.line{justify-content:space-between}
+header,small,p.note,.legend{font-size:.91rem;color:var(--sub)}
+header{font-weight:650}header strong,output,a{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.8rem,4vw,2.55rem);line-height:1.2;margin:25px 0 10px;letter-spacing:.015em}
+h2{font-size:1.16rem;margin:0 0 6px}p{margin:.5em 0 1em}p:last-child{margin-bottom:0}
+article{background:white;border-radius:16px;border:1px solid var(--line);padding:clamp(12px,2.25vw,24px);margin:18px 0}
+button{font:inherit;font-size:.96rem;background:white;color:var(--ink);font-weight:650;cursor:pointer;border:1px solid #adc3c3;border-radius:9px;padding:6px 13px}
+button[aria-pressed=true],button:hover{background:var(--teal);border-color:var(--teal);color:white}
+nav{gap:6px}.split{display:grid;grid-template-columns:1.32fr 1fr;align-items:start;gap:clamp(18px,3.5vw,42px)}
+svg{width:100%;display:block;user-select:none}
+#tiles rect{fill:transparent;stroke:transparent;stroke-width:.88;cursor:grab;touch-action:none;outline:none}
+#tiles rect:hover,#tiles rect:focus-visible,#tiles rect.picked{stroke:#13264c;stroke-dasharray:2 1}
+#tiles rect.picked{cursor:grabbing}
+label{display:block;font-weight:650;margin:12px 0}
+input{display:block;width:100%;accent-color:var(--teal);cursor:pointer;margin-top:4px}
+output{font-size:1.2rem}
+.stats{display:grid;gap:6px;margin-top:20px}
+.stats div{display:flex;align-items:center;justify-content:space-between;gap:5px;border-radius:9px;padding:5px 12px}
+.stats b{font-size:1.24rem;letter-spacing:-.01em}
+.stats div:first-child{background:#f2f2ee}
+.stats div:nth-child(2){background:#fcf0e5;color:var(--orange)}
+.stats div:last-child{background:#e4f2e8;color:var(--teal)}
+.legend{gap:6px 15px;font-size:.86rem;margin:12px 0 0;justify-content:center}
+.legend span{display:flex;align-items:center;gap:6px}
+i{width:14px;height:14px;background:var(--mark);border-radius:3px;border:1px solid #0002}
+.msg{font-weight:650;background:#f0f5f4;padding:12px 14px;border-radius:10px;margin-top:15px}
+#tip{display:block;font-size:.9rem;margin-top:12px;color:var(--sub)}
+.math{display:grid;grid-template-columns:auto 1fr;gap:10px 18px;margin-bottom:0}
+dt{font-weight:700;color:var(--teal)}dd{margin:0}
+@media(max-width:780px){.split{grid-template-columns:1.13fr 1fr}.stats div{font-size:.93rem}.stats b{font-size:1.09rem}button{font-size:.92rem;padding:6px 10px}}
+@media(max-width:650px){main{padding-top:14px}.split{grid-template-columns:1fr;gap:15px}nav{gap:4px}.settings{display:flex;flex-direction:column}.stats{order:-1;grid-template-columns:repeat(3,1fr);margin:0 0 10px}.stats div{flex-direction:column;gap:0;padding:5px 4px;font-size:.82rem}.msg{order:-1;margin:0 0 12px}label{margin:7px 0}.math{grid-template-columns:1fr;gap:5px}dd{margin-bottom:10px}.legend{gap:7px 12px}}
+@media(max-width:385px){.legend{font-size:.8rem}.stats div{font-size:.79rem}.stats b{font-size:1rem}button{padding:6px 8px}}
+</style>
+<main>
+<header><strong>糰子大家族　·　103</strong><nav><a href="../proofs.md#grove">證明</a><a href="report.txt">驗算紀錄</a><a href="../../../index.html">互動圖集</a></nav></header>
+<h1>八百格跑去哪裡了？</h1>
+<p>在 100 × 100 的大框裡，左上和右下兩個虛線框各帶兩塊小方塊。拖曳小方塊試著蓋住更多格。<strong>每格只算一次。</strong></p>
+<article class="split">
+<div>
+<svg viewBox="-0.7 -0.7 101.4 101.4" aria-labelledby="title desc" id="board">
+<title id="title">兩層分岔的覆蓋範圍</title>
+<desc id="desc">深藍斜線表示兩組都蓋住。使用 Tab 鍵選取四個方塊後，按方向鍵移動。</desc>
+<defs>
+<pattern id="grid" x="0" y="0" width="10" height="10" patternUnits="userSpaceOnUse">
+<path d="M10 0H0V10" fill="none" stroke="#233e47" stroke-width=".2" opacity=".55"/>
+</pattern>
+<pattern id="cross" width="3" height="3" patternUnits="userSpaceOnUse">
+<rect width="3" height="3" fill="#445580"/><path d="M-1 1L1 -1M0 3L3 0M2 4L4 2" stroke="#91a7d9" stroke-width=".65"/>
+</pattern>
+</defs>
+<rect width="100" height="100" fill="#f9f8ee"/>
+<g id="paint"></g>
+<rect width="100" height="100" fill="url(#grid)" stroke="#253f4a" stroke-width=".22"/>
+<g id="edges"></g>
+<g id="tiles"></g>
+</svg>
+<div class="legend"><span><i style="--mark:#8fcdb9"></i>左上這組</span><span><i style="--mark:#f2b47b"></i>右下這組</span><span><i style="--mark:#445580"></i>兩組都蓋住</span><span><i style="--mark:#f9f8ee"></i>空白</span></div>
+</div>
+<div class="settings">
+<nav aria-label="擺法"><button id="exact">7,400 格</button><button id="different">換個方向</button><button id="stack">疊在一起</button></nav>
+<label><span class="line">兩個虛線框的邊長 <output id="big" for="size"></output></span>
+<input id="size" type="range" min="50" max="100" value="70" step="2"></label>
+<label><span class="line">四個小方塊的邊長 <output id="small" for="tile"></output></span>
+<input id="tile" type="range" min="35" max="70" value="50"></label>
+<div class="stats" aria-live="polite">
+<div>只看一層<b id="raw"></b></div><div>兩層上限<b id="bound"></b></div><div>實際蓋住<b id="now"></b></div>
+</div>
+<div class="msg" id="message"></div>
+<small id="tip">虛線框固定。用滑桿改大小會重新擺放。也可以按 Tab 選小方塊，再按方向鍵移動一格，按住 Shift 移十格。</small>
+</div>
+</article>
+<article>
+<h2>哪一塊面積重複了？</h2>
+<dl class="math">
+<dt>只看一層</dt><dd id="simple"></dd>
+<dt>再看一層</dt><dd id="strong"></dd>
+<dt>現在的圖</dt><dd id="present"></dd>
+</dl>
+</article>
+<p class="note">兩層上限允許兩個虛線框在大框中任選位置。這裡只試其中一種，碰到上限就能確定最優。<a href="../proofs.md#grove">完整證明</a>把這種面積限制套到任意深度的樹，得到 <b>8/7</b> 的覆蓋係數。</p>
+</main>
+
+<script>
+'use strict';
+const $=id=>document.getElementById(id), fmt=x=>x.toLocaleString('en-US');
+let pos=[], side, tile, moving;
+const groups=['左上','右下'], colors=['#8fcdb9','#f2b47b'], strokes=['#006457','#a14413'];
+const box=(x,y,w,h,c,more='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" ${more}/>`;
+function redraw(){
+ const m=side-tile,d=2*side-100;
+ const R=2*side**2, raw=Math.min(R-d*d,R-4*m*m);
+ const loss=Math.min(d*d+2*Math.min(m,side-d)**2,side*d,side**2);
+ const cap=Math.min(raw,R-loss);
+ let overlap=0,areas=[0,0],cells='',edges='';
+ for(let k=0;k<2;k++){
+   const t=k*(100-side);
+   edges+=box(t,t,side,side,'none',`stroke="${strokes[k]}" stroke-width=".58" stroke-dasharray="1.6 1.1"`);
+ }
+ const lines=k=>[...new Set(pos.flatMap(p=>[p[k],p[k]+tile]))].sort((a,b)=>a-b);
+ const xs=lines(0),ys=lines(1);
+ for(let i=1;i<xs.length;i++)for(let j=1;j<ys.length;j++){
+   const x=xs[i-1],y=ys[j-1],w=xs[i]-x,h=ys[j]-y;
+   let mask=0;
+   pos.forEach(([a,b],r)=>{if(a<=x&&x<a+tile&&b<=y&&y<b+tile)mask|=1<<(r>>1)});
+   if(mask)cells+=box(x,y,w,h,mask===3?'url(#cross)':colors[mask-1]);
+   if(mask&1)areas[0]+=w*h;
+   if(mask&2)areas[1]+=w*h;
+   if(mask===3)overlap+=w*h;
+ }
+ const total=areas[0]+areas[1]-overlap;
+ pos.forEach(([x,y],k)=>{
+   const item=$('tiles').children[k];
+   for(const [key,value] of Object.entries({x,y,width:tile,height:tile,'aria-label':`${groups[k>>1]}第 ${1+k%2} 塊，左上角 (${x}, ${y})`}))item.setAttribute(key,value);
+   edges+=box(x,y,tile,tile,'none',`stroke="${strokes[k>>1]}" stroke-width=".25"`);
+ });
+ $('edges').innerHTML=edges;$('paint').innerHTML=cells;
+ for(const [id,t] of Object.entries({raw,bound:cap,now:total,big:side,small:tile}))$(id).textContent=fmt(t);
+ $('message').textContent=total===cap? `已達到上限。${raw>cap?`多看一層，排除了 ${fmt(raw-cap)} 格。`:'這個尺寸用一層估計就夠了。'}` : `離上限還差 ${fmt(cap-total)} 格。${side===70&&tile===50?'試著讓兩組分別補住對方朝內的缺角。':'這個尺寸未必能取到上限。'}`;
+ $('simple').textContent=`只看兩個大方塊的聯集，至多 ${fmt(R-d*d)} 格。分成兩組各算兩個小方塊，再相加，至多 ${fmt(R-4*m*m)} 格。兩種上限取較小者。`;
+ $('strong').textContent=`兩個虛線框的面積相加是 ${fmt(R)} 格。重疊區和它們各自沒蓋到的角落，合計至少要扣 ${fmt(loss)} 格。再與第一層的結果取小。`;
+ $('present').textContent=`左上這組蓋住 ${fmt(areas[0])} 格，右下這組蓋住 ${fmt(areas[1])} 格。兩組重疊 ${fmt(overlap)} 格，合計蓋住 ${fmt(total)} 格。`;
+}
+function arrange(mode=0){
+ moving=null;
+ if(mode===0){$('size').value=70;$('tile').max=100;$('tile').min=25;$('tile').value=50;}
+ side=+$('size').value;
+ $('tile').min=side/2;$('tile').max=side;
+ tile=+$('tile').value;
+ pos=Array.from({length:4},(_,k)=>{
+   const a=(k>>1)*(100-side),b=a+side-tile;
+   if(mode===2)return [a,a];
+   if(mode===1&&k>1)return k%2?[a,a]:[b,b];
+   return k%2?[a,b]:[b,a];
+ });
+ redraw();
+}
+function move(k,x,y){
+ const a=(k>>1)*(100-side),b=a+side-tile;
+ const limit=t=>Math.max(a,Math.min(b,Math.round(t)));
+ pos[k]=[limit(x),limit(y)];redraw();
+}
+function point(e){
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($('board').getScreenCTM().inverse());
+ return [p.x,p.y];
+}
+for(let k=0;k<4;k++){
+ const item=document.createElementNS('http://www.w3.org/2000/svg','rect');
+ item.setAttribute('tabindex','0');item.setAttribute('role','group');
+ $('tiles').append(item);
+ item.onpointerdown=e=>{
+   if(moving)return;
+   const [x,y]=point(e);moving={id:e.pointerId,dx:x-pos[k][0],dy:y-pos[k][1]};
+   item.setPointerCapture(e.pointerId);item.classList.add('picked');item.focus({preventScroll:true});
+ };
+ item.onpointermove=e=>{if(moving&&moving.id===e.pointerId){
+   const [x,y]=point(e);move(k,x-moving.dx,y-moving.dy);
+ }};
+ item.onlostpointercapture=()=>{moving=null;item.classList.remove('picked')};
+ item.onkeydown=e=>{
+   const off={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]}[e.key];
+   if(off){const s=e.shiftKey?10:1;move(k,pos[k][0]+off[0]*s,pos[k][1]+off[1]*s);e.preventDefault()}
+ };
+}
+['exact','different','stack'].forEach((id,k)=>$(id).onclick=()=>arrange(k));
+for(const id of ['size','tile'])$(id).oninput=()=>arrange(3);
+arrange();
+</script>
+</html>

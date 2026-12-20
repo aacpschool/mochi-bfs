@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 101｜跨過 67 格</title>
+<style>
+:root{--ink:#132e38;--sub:#48636c;--paper:#f5f4ed;--line:#d0dbd8;--teal:#006052;--blue:#1853a0;--ochre:#a94c00}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:24px clamp(10px,3vw,36px) 56px;margin:auto}
+header,nav,.line,.legend,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}header,.line{justify-content:space-between}
+header,footer,.legend{color:var(--sub);font-size:.9rem}a,header strong{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.7rem,4.1vw,2.45rem);line-height:1.2;margin:20px 0 12px}button,select{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #9eb5b5;border-radius:8px;background:white;padding:6px 12px}
+button{font-weight:650}button[aria-pressed=true],button:hover{color:white;background:var(--teal);border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #b55111;outline-offset:3px}nav{gap:7px}p{margin:10px 0}
+article{padding:clamp(10px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin:15px 0}
+.help{color:var(--sub);font-size:.92rem}
+#story{font-size:1.03rem;max-width:53em;margin:14px 0}
+.seek{display:flex;align-items:center;gap:10px}input{min-width:30px;flex:1;accent-color:var(--teal);cursor:pointer}
+.seek button{padding:4px 11px}output{font-weight:760;color:var(--teal);min-width:86px}
+.legend{padding:10px 0 2px;gap:6px 14px}.legend span:before{display:inline-block;content:"";width:.72em;height:.72em;border-radius:2px;background:var(--swatch);margin-right:.42em}
+
+[hidden]{display:none!important}
+body{background:#f5f4ef}
+article{margin:0;min-width:0}
+h1{margin:22px 0 10px}
+h2,h3{margin:0}
+h2{font-size:1.2rem}
+h3{font-size:1rem}
+header{margin-bottom:8px}
+footer{margin-top:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(368px,1fr);gap:15px;margin-top:16px}
+.sides{display:flex;flex-direction:column;gap:12px}
+#board{display:block;margin:3px auto 0;width:100%;max-height:60vh}
+#tabs{margin:14px 0 0}
+#tabs button{padding:7px 17px}
+#layer,#spot,#flip,#cost{font-weight:720}
+#layer{font-size:.98rem}
+#spot{color:#506171;font-size:.9rem;min-height:1.46em;text-align:center}
+#flip{color:var(--teal);font-size:1.25rem;letter-spacing:.03em}
+#cost{color:var(--ochre)}
+#count{color:var(--teal);font-size:1.13rem;white-space:normal}
+select{font-size:.94rem}
+#legend{min-height:2.4em;font-size:.86rem}
+.switch{display:flex;gap:8px;margin-top:12px}
+.switch button{flex:1}
+button:disabled:hover{background:inherit;color:inherit}
+#choices .line{justify-content:flex-start;gap:8px;margin-top:10px}
+#choices b{background:#f8e4ad;color:#714509;border-radius:50%;width:1.8em;text-align:center;line-height:1.8}
+#choices button{flex:1;padding:5px 4px}
+#routes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:10px 0 16px}
+#routes button{font-size:.95rem}
+#stats{background:#e6f3ef;border-radius:8px;padding:12px;margin-top:11px;color:#124139}
+#stats p,#read p{margin:3px 0}
+#marks{display:flex;align-items:end;gap:1px;height:35px;margin-bottom:6px}
+#marks span{flex:1;min-width:0;background:#bacdc8}
+#marks span.multi{background:#cb701a}
+#marks span.now{background:#162f39;min-width:3px;box-shadow:0 0 0 1px #162f39}
+#download{font-size:.87rem;padding:5px 8px}
+#compare{overflow-wrap:anywhere}
+#heading{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+#heading strong{color:var(--teal)}
+#log{max-height:155px;overflow:auto;font-size:.91rem;margin-top:7px}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:12px}
+summary{cursor:pointer;font-size:.95rem}
+@media(max-width:850px){
+ main{max-width:680px;padding-top:13px}
+ .grid{grid-template-columns:minmax(0,1fr);gap:12px}
+ #board{max-height:none}
+ header{font-size:.8rem}
+ h1{font-size:1.65rem;margin:14px 0 10px}
+ button,select{font-size:.91rem;padding:6px 7px}
+ #tabs button{padding:5px 9px}
+ #spot{font-size:.8rem}
+ #legend{font-size:.8rem;gap:4px 9px}
+ #routes button{font-size:.88rem}
+ #choices .line{margin-top:6px}
+ article{padding:13px}
+ #heading{gap:7px}
+}
+</style>
+<main>
+<header><strong>糰子大家族 · 101</strong><nav><a href="../proofs.md#leap">讀證明</a> · <a href="../gate/gate.html">一次一格</a> · <a href="../../frontiers/ember/ember.html">取盤</a></nav></header>
+<h1>換一張盤，非得同時改 67 格嗎？</h1>
+<p>起點和終點都是 67 新、33 舊。起點第 31 回合走到 P，終點第 35 回合才到。試試改變途中能用的盤。</p>
+<nav id="tabs" aria-label="選擇實驗"><button id="one">八種跨法</button><button id="many">借道其他組</button></nav>
+<div class="grid">
+<article>
+ <div class="line">
+  <span id="layer"></span>
+  <select id="view" aria-label="格子顯示方式"><option>開關變化</option><option>82 格加減分</option><option>79 格觀察區</option></select>
+ </div>
+ <svg id="board" role="img" aria-label="斜框裡的盤面。上緣數字是 j，左側數字是 i。" viewBox="0 0 426 334"></svg>
+ <div id="spot">點格子看座標和抵達回合</div>
+ <div class="legend" id="legend"></div>
+ <div class="line"><span id="turn"></span><button id="download">下載這張盤</button></div>
+</article>
+<section class="sides">
+ <article id="direct">
+  <div class="line"><h2>64 格固定，三格任選</h2><span id="which"></span></div>
+  <div id="choices"></div>
+  <p class="help">每列選一格打開。示範從末層 13 走到末層 49。</p>
+  <div class="switch"><button id="before">改之前</button><button id="after">改之後</button></div>
+ </article>
+ <article id="detour" hidden>
+  <h2>途中還能用哪些盤？</h2>
+  <div id="routes"></div>
+  <div class="line"><b id="counter"></b><span id="cost"></span></div>
+  <div id="marks" aria-hidden="true"></div>
+  <div class="seek"><button id="prev" aria-label="上一步">←</button><input type="range" min="0" id="step" aria-label="選擇步數"><button id="next" aria-label="下一步">→</button></div>
+  <div class="switch"><button id="start">起點</button><button id="big">最大一步前</button><button id="end">終點</button></div>
+  <p class="help">每條路使用相同兩端。橙色表示同時改多格，深色表示下一步。</p>
+ </article>
+ <article id="read">
+  <div id="heading"><span id="flip"></span><strong id="pair"></strong></div>
+  <div id="stats"></div>
+  <div id="compare"></div>
+  <details><summary id="list"></summary><div id="log"></div></details>
+ </article>
+</section>
+</div>
+<footer>原點在上方。P 是 (16, 2)。每一步結束後，程式都從原點重走一次。下載的文字檔可用 tools/frame.py 驗算。</footer>
+</main>
+<script>
+"use strict";
+const book = {"bridges":[["152277222055477248",13,49,"0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6f9c7b6b3c5effdb0aa386fbae2828a6fdf63abac7fffe24f127fdfe0aea81fff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b583f8efbae6aa0af7bf63eeacdfffe64b12ffdfe0a6a81eff8"],["152277222055477248",13,49,"0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6f9c7b6b3c5effdb0aa386fbae2828a6fdf63abac7fffe24f127fdfe0aea81fff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b583f8efbae2aa0af7bf67eeacdfffe64b12ffdfe0a6a81eff8"],["913663332332863488",13,49,"0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6f9c7b6b3c5effdb0aa3877bae2828a6fdf63abac7fffe24f127fdfe0aea81fff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b683f8f7bae6aa0af7bf63eeacdfffe64b12ffdfe0a6a81eff8"],["913663332332863488",13,49,"0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6f9c7b6b3c5effdb0aa3877bae2828a6fdf63abac7fffe24f127fdfe0aea81fff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b683f8f7bae2aa0af7bf67eeacdfffe64b12ffdfe0a6a81eff8"],["152277222055477248",13,49,"0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6f9c7b6b3c5effdb0aa386fbae2828a6fdf63abac7fffe24f127fdfe0aea81fff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b583f8efbae6aa0af7bf63eeacdfffe64b12ffdfe0a6a81eff8"],["152277222055477248",13,49,"0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6f9c7b6b3c5effdb0aa386fbae2828a6fdf63abac7fffe24f127fdfe0aea81fff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b583f8efbae2aa0af7bf67eeacdfffe64b12ffdfe0a6a81eff8"],["913663332332863488",13,49,"0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6f9c7b6b3c5effdb0aa3877bae2828a6fdf63abac7fffe24f127fdfe0aea81fff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b683f8f7bae6aa0af7bf63eeacdfffe64b12ffdfe0a6a81eff8"],["913663332332863488",13,49,"0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6f9c7b6b3c5effdb0aa3877bae2828a6fdf63abac7fffe24f127fdfe0aea81fff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b683f8f7bae2aa0af7bf67eeacdfffe64b12ffdfe0a6a81eff8"]],"paths":[[67,[[67,13],[67,49]],[[[1,13],[1,15],[2,14],[3,13],[3,15],[4,10],[4,12],[5,17],[5,19],[6,10],[6,18],[7,17],[7,19],[8,2],[8,6],[8,10],[8,16],[9,17],[9,19],[10,18],[11,13],[12,12],[12,14],[12,18],[14,10],[15,17],[16,6],[16,8],[16,10],[16,12],[16,14],[17,5],[17,7],[18,4],[18,6],[18,10],[18,16],[18,18],[19,-5],[19,-1],[20,-6],[20,-4],[20,-2],[20,4],[20,8],[20,16],[20,18],[21,19],[22,-4],[22,4],[22,8],[23,-1],[23,1],[23,11],[23,13],[23,19],[24,-2],[24,2],[24,10],[24,18],[25,15],[25,19],[26,2],[26,18],[27,19],[28,4],[29,5]]]],[51,[[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49]],[[[1,3]],[[1,7]],[[1,9]],[[6,16]],[[8,18]],[[9,7]],[[11,7]],[[13,13]],[[16,16]],[[12,12]],[[18,8]],[[17,9]],[[15,9]],[[15,11]],[[17,13]],[[19,1]],[[19,13]],[[19,11]],[[21,1]],[[21,-1]],[[26,-4]],[[24,-4]],[[24,16]],[[25,-3]],[[26,0]],[[26,4]],[[28,-2]],[[28,0]],[[27,1]],[[1,13],[1,15],[2,8],[2,14],[3,5],[3,13],[3,15],[3,17],[3,19],[4,12],[4,18],[5,5],[6,10],[7,15],[8,10],[8,14],[8,16],[10,14],[10,18],[12,6],[12,8],[12,10],[12,14],[12,16],[12,18],[13,15],[14,8],[14,12],[15,15],[16,12]],[[3,3]],[[4,6]],[[4,10]],[[6,18]],[[9,9]],[[9,11]],[[17,15]],[[16,14]],[[14,14]],[[13,13]],[[13,11]],[[14,18]],[[7,11],[8,12],[8,14],[8,16]],[[9,9]],[[10,8]],[[9,11],[11,9],[14,14]],[[9,13]],[[10,12]],[[14,12]],[[15,11]],[[15,13]],[[16,12]],[[16,14]],[[17,13]],[[19,1]],[[21,-1]],[[21,1]],[[21,11]],[[21,13]],[[24,-4]],[[26,-4]],[[25,-3]],[[26,0]],[[26,4]],[[27,1]],[[28,0]],[[28,-2]],[[16,10],[16,14],[18,4],[18,6],[18,8],[19,-5],[19,-1],[19,9],[20,-6],[20,-4],[20,-2],[20,4],[20,10],[20,12],[22,-4],[22,4],[23,-1],[23,1],[24,-2],[24,2],[26,2],[28,4],[29,5]],[[18,-4]],[[18,-2]],[[19,-3]],[[17,-3]],[[15,-3]],[[14,-4]],[[14,-6]],[[16,4]],[[15,5]],[[13,5]],[[12,6]],[[10,6]],[[9,13]],[[10,12]],[[11,13]],[[18,14]],[[18,16]],[[18,12]],[[21,7]],[[24,4]],[[7,11],[8,12],[8,14],[8,16],[11,9],[11,11]],[[4,6]],[[9,7]],[[10,6]],[[10,8]],[[12,6]],[[13,5]],[[15,5]],[[11,3]],[[13,11]],[[15,9]],[[15,17]],[[17,7]],[[19,11]],[[21,7]],[[24,16]],[[2,8],[3,17],[3,19],[4,18],[5,5],[5,17],[5,19],[6,16],[7,15],[7,17],[7,19],[8,6],[8,14],[8,18],[9,17],[9,19],[10,14],[11,5],[11,11],[12,6],[12,8],[12,16],[13,15],[14,8],[14,10],[15,13],[15,15],[16,6],[16,8],[16,12],[17,5],[18,10],[18,12],[18,14],[18,18],[20,8],[20,10],[20,12],[20,16],[20,18],[21,19],[22,8],[23,11],[23,13],[23,19],[24,10],[24,18],[25,15],[25,19],[26,18],[27,19]],[[1,3]],[[1,7]],[[1,9]],[[1,11]],[[7,5]],[[8,4]],[[8,2]],[[6,4]],[[6,2]],[[7,1]],[[7,-1]],[[5,1]],[[5,-1]],[[6,-2]],[[6,-4]],[[5,-5]],[[3,-5]],[[3,3]],[[10,12]],[[16,16]],[[19,9]],[[17,9]],[[17,11]],[[19,7]],[[19,13]],[[21,13]],[[21,15]],[[25,13]],[[21,11]],[[23,17]],[[26,8]],[[24,8]],[[25,9]],[[3,5],[8,4],[11,5]],[[1,11]],[[3,-5]],[[5,-5]],[[6,-4]],[[6,-2]],[[5,-1]],[[5,1]],[[7,-1]],[[7,1]],[[6,2]],[[6,4]],[[7,5]],[[14,-6]],[[14,-4]],[[15,-3]],[[17,-3]],[[19,-3]],[[18,-2]],[[18,-4]],[[11,3]],[[11,7]],[[10,12]],[[12,10]],[[14,18]],[[16,4]],[[17,15]],[[17,11]],[[19,7]],[[21,15]],[[25,13]],[[23,17]],[[24,4]],[[24,8]],[[26,8]],[[25,9]]]],[64,[[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,9],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[67,141],[67,141],[67,141],[67,141],[67,141],[67,141],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49]],[[[15,15]],[[13,15]],[[17,19]],[[19,13]],[[19,11]],[[24,16]],[[26,8]],[[1,13],[1,15],[2,14],[3,13],[3,15],[4,10],[4,12],[5,17],[5,19],[6,10],[6,18],[7,17],[7,19],[8,2],[8,6],[8,10],[8,16],[9,17],[9,19],[10,18],[11,13],[12,12],[12,14],[12,18],[13,17],[14,10],[15,17],[16,6],[16,8],[16,10],[16,12],[16,14],[17,5],[17,7],[17,15],[18,4],[18,6],[18,10],[19,-5],[19,-1],[20,-6],[20,-4],[20,-2],[20,4],[20,8],[22,-4],[22,4],[22,8],[23,-1],[23,1],[23,13],[24,-2],[24,2],[24,10],[26,2],[26,14],[28,4],[28,8],[28,12],[29,5],[29,7],[29,9],[29,11],[29,13]],[[1,11]],[[7,5]],[[6,4]],[[6,2]],[[7,1]],[[7,-1]],[[5,1]],[[5,-1]],[[6,-2]],[[6,-4]],[[5,-5]],[[3,-5]],[[18,-4]],[[18,-2]],[[19,-3]],[[17,-3]],[[15,-3]],[[14,-4]],[[14,-6]],[[11,3]],[[11,7]],[[10,12]],[[12,10]],[[15,13]],[[15,19]],[[16,4]],[[19,7]],[[24,4]],[[24,8]],[[24,12]],[[25,11]],[[25,13]],[[3,5],[8,4],[11,5]],[[1,5]],[[2,4]],[[2,6]],[[3,-15]],[[3,-13]],[[3,-5]],[[5,-5]],[[6,-6]],[[3,3]],[[3,-17],[4,-16],[4,-12],[5,-17],[5,-11],[5,-7],[6,-16],[6,-8],[7,-17],[7,-9]],[[3,-11]],[[3,-3]],[[7,-5]],[[7,-3]],[[8,-4]],[[8,-6]],[[6,-2]],[[13,15]],[[15,13]],[[15,19]],[[17,19]],[[24,16]],[[25,13]],[[5,-7],[6,-8],[7,-9],[13,17],[15,15],[18,16],[18,18],[20,16],[20,18],[21,15],[21,19],[22,14],[23,19],[24,14],[24,18],[25,19],[26,18],[27,19]],[[14,18]],[[21,11]],[[23,17]],[[25,11]],[[26,16]],[[5,-7],[6,-8],[7,-9],[19,11],[21,13],[23,11],[24,12],[25,13],[28,8],[28,12],[29,7],[29,9],[29,11],[29,13]],[[3,-11]],[[3,-3]],[[6,-2]],[[7,-3]],[[8,-6]],[[8,-4]],[[7,-5]],[[17,11]],[[19,13]],[[26,16]],[[26,14]],[[25,15]],[[24,14]],[[22,14]],[[21,13]],[[21,11]],[[25,9]],[[3,-17],[4,-16],[4,-12],[5,-17],[5,-11],[5,-7],[6,-16],[6,-8],[7,-17],[7,-9]],[[2,4]],[[2,6]],[[1,5]],[[3,-15]],[[3,-13]],[[6,-6]],[[5,-5]],[[3,-5]],[[3,3]],[[3,5],[8,4],[11,5]],[[1,11]],[[3,-5]],[[5,-5]],[[6,-4]],[[6,-2]],[[5,-1]],[[5,1]],[[7,-1]],[[7,1]],[[6,2]],[[6,4]],[[7,5]],[[14,-6]],[[14,-4]],[[15,-3]],[[17,-3]],[[19,-3]],[[18,-2]],[[18,-4]],[[11,3]],[[11,7]],[[10,12]],[[12,10]],[[14,18]],[[16,4]],[[17,15]],[[17,11]],[[19,7]],[[21,15]],[[25,13]],[[23,17]],[[24,4]],[[24,8]],[[26,8]],[[25,9]]]],[44,[[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[67,13],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,65],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,13],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,22],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[64,74],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,1],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[69,13],[67,141],[67,141],[67,141],[67,141],[67,141],[67,141],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,73],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,25],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49],[67,49]],[[[1,3]],[[1,7]],[[1,9]],[[6,16]],[[8,18]],[[9,7]],[[11,7]],[[13,13]],[[16,16]],[[12,12]],[[18,8]],[[17,9]],[[15,9]],[[15,11]],[[17,13]],[[19,1]],[[19,13]],[[19,11]],[[21,1]],[[21,-1]],[[26,-4]],[[24,-4]],[[24,16]],[[25,-3]],[[26,0]],[[26,4]],[[28,-2]],[[28,0]],[[27,1]],[[1,13],[1,15],[2,8],[2,14],[3,5],[3,13],[3,15],[3,17],[3,19],[4,12],[4,18],[5,5],[6,10],[7,15],[8,10],[8,14],[8,16],[10,14],[10,18],[12,6],[12,8],[12,10],[12,14],[12,16],[12,18],[13,15],[14,8],[14,12],[15,15],[16,12]],[[3,3]],[[4,6]],[[4,10]],[[6,18]],[[9,9]],[[9,11]],[[17,15]],[[16,14]],[[14,14]],[[13,13]],[[13,11]],[[14,18]],[[7,11],[8,12],[8,14],[8,16]],[[9,9]],[[10,8]],[[9,11],[11,9],[14,14]],[[9,13]],[[10,12]],[[14,12]],[[15,11]],[[15,13]],[[16,12]],[[16,14]],[[17,13]],[[19,1]],[[21,-1]],[[21,1]],[[21,11]],[[21,13]],[[24,-4]],[[26,-4]],[[25,-3]],[[26,0]],[[26,4]],[[27,1]],[[28,0]],[[28,-2]],[[16,10],[16,14],[18,4],[18,6],[18,8],[19,-5],[19,-1],[19,9],[20,-6],[20,-4],[20,-2],[20,4],[20,10],[20,12],[22,-4],[22,4],[23,-1],[23,1],[24,-2],[24,2],[26,2],[28,4],[29,5]],[[18,-4]],[[18,-2]],[[19,-3]],[[17,-3]],[[15,-3]],[[14,-4]],[[14,-6]],[[16,4]],[[15,5]],[[13,5]],[[12,6]],[[10,6]],[[9,13]],[[10,12]],[[11,13]],[[18,14]],[[18,16]],[[18,12]],[[21,7]],[[24,4]],[[7,11],[8,12],[8,14],[8,16],[11,9],[11,11]],[[4,6]],[[9,7]],[[10,6]],[[10,8]],[[12,6]],[[13,5]],[[15,5]],[[11,3]],[[13,11]],[[14,18]],[[15,9]],[[15,17]],[[17,7]],[[18,12]],[[18,16]],[[18,14]],[[21,7]],[[26,8]],[[2,8],[3,17],[3,19],[4,18],[5,5],[5,17],[5,19],[6,16],[7,15],[7,17],[7,19],[8,6],[8,14],[8,18],[9,17],[9,19],[10,14],[11,5],[11,11],[12,6],[12,8],[12,16],[13,17],[14,8],[14,10],[16,6],[16,8],[16,12],[16,16],[17,5],[18,10],[20,8],[20,10],[20,12],[22,8],[23,13],[24,10],[26,14],[28,8],[28,12],[29,7],[29,9],[29,11],[29,13]],[[1,3]],[[1,5]],[[2,4]],[[2,6]],[[1,7]],[[1,9]],[[1,11]],[[3,-15]],[[3,-13]],[[7,5]],[[8,4]],[[8,2]],[[6,4]],[[6,2]],[[7,1]],[[7,-1]],[[5,1]],[[5,-1]],[[6,-6]],[[6,-2]],[[6,-4]],[[10,12]],[[15,19]],[[19,9]],[[17,9]],[[17,19]],[[19,7]],[[21,13]],[[21,11]],[[24,8]],[[24,12]],[[25,11]],[[25,13]],[[3,-17],[4,-16],[4,-12],[5,-17],[5,-11],[5,-7],[6,-16],[6,-8],[7,-17],[7,-9]],[[3,-11]],[[3,-3]],[[7,-5]],[[7,-3]],[[8,-4]],[[8,-6]],[[6,-2]],[[13,15]],[[15,13]],[[15,19]],[[17,19]],[[24,16]],[[25,13]],[[5,-7],[6,-8],[7,-9],[13,17],[15,15],[18,16],[18,18],[20,16],[20,18],[21,15],[21,19],[22,14],[23,19],[24,14],[24,18],[25,19],[26,18],[27,19]],[[14,18]],[[21,11]],[[23,17]],[[25,11]],[[26,16]],[[5,-7],[6,-8],[7,-9],[19,11],[21,13],[23,11],[24,12],[25,13],[28,8],[28,12],[29,7],[29,9],[29,11],[29,13]],[[3,-11]],[[3,-3]],[[6,-2]],[[7,-3]],[[8,-6]],[[8,-4]],[[7,-5]],[[17,11]],[[19,13]],[[26,16]],[[26,14]],[[25,15]],[[24,14]],[[22,14]],[[21,13]],[[21,11]],[[25,9]],[[3,-17],[4,-16],[4,-12],[5,-17],[5,-11],[5,-7],[6,-16],[6,-8],[7,-17],[7,-9]],[[2,4]],[[2,6]],[[1,5]],[[3,-15]],[[3,-13]],[[6,-6]],[[5,-5]],[[3,-5]],[[3,3]],[[3,5],[8,4],[11,5]],[[1,11]],[[3,-5]],[[5,-5]],[[6,-4]],[[6,-2]],[[5,-1]],[[5,1]],[[7,-1]],[[7,1]],[[6,2]],[[6,4]],[[7,5]],[[14,-6]],[[14,-4]],[[15,-3]],[[17,-3]],[[19,-3]],[[18,-2]],[[18,-4]],[[11,3]],[[11,7]],[[10,12]],[[12,10]],[[14,18]],[[16,4]],[[17,15]],[[17,11]],[[19,7]],[[21,15]],[[25,13]],[[23,17]],[[24,4]],[[24,8]],[[26,8]],[[25,9]]]]],"choices":[[[12,12],[13,13]],[[20,14],[20,16]],[[22,18],[24,18]]],"selected":3,"plus":"00000000000000004000c400041000c000024400c00004000000000100000000000000000000e00001000610000028002800200000008008400181002000020400000000a80011000","minus":"30000140003100008000080000400000000010000000000000100004800010000040004000011000020000480000000701c0800004280090200444008000040000800000000000000","visible":"3000014000390000c000c000044000c000025400c00004000010000580001000004000400001f000030006580000280729c0a0000428809860054500a000058400800000280003000","mandatory":"3000010000300000c000c000044000c000025400c00004000010000580001000004000400001f000030006580000280729c080000428809860044500a000040400800000080001000"};
+const $=id=>document.getElementById(id);
+const sites=[[0,0]],rows=[],index=new Map([["0,0",0]]);
+for(let i=1;i<=29;i++){
+ const row=[];
+ for(let j=-18-(i%2);j<20;j+=2){
+   index.set(i+","+j,sites.length);row.push(sites.length);sites.push([i,j]);
+ }
+ rows.push(row);
+}
+const nbr=sites.map(([i,j])=>[[-1,-1],[1,1],[-1,1],[1,-1]].map(([a,b])=>index.get((i+a)+","+(j+b))).filter(q=>q!==undefined));
+const cell=q=>index.get(q.join(","));
+function unpack(s){
+ const p=new Set([0]);
+ rows.forEach((row,r)=>{
+   const bits=parseInt(s.slice(5*r,5*r+5),16);
+   row.forEach((v,i)=>{if((bits>>i)&1)p.add(v)});
+ });
+ return p;
+}
+function txt(p){return rows.map(row=>row.map(v=>p.has(v)?"#":".").join("")).join("\n")+"\n"}
+function toggle(p,keys){
+ const out=new Set(p);
+ for(const v of keys)if(out.has(v))out.delete(v);else out.add(v);
+ return out;
+}
+function bfs(p){
+ const d=new Int16Array(sites.length).fill(-1),q=[0];d[0]=0;
+ for(let i=0;i<q.length;i++){
+    const v=q[i];
+    for(const u of nbr[v])if(d[u]===-1&&p.has(u)){q.push(u);d[u]=d[v]+1}
+ }
+ return d;
+}
+
+const P=cell([16,2]),choices=book.choices.map(row=>row.map(cell));
+const variable=choices.flat();
+const [plus,minus,visible,mandatory]=["plus","minus","visible","mandatory"].map(k=>{
+ const p=unpack(book[k]);p.delete(0);return p;
+});
+function common(x,y){return [...x].filter(v=>y.has(v)).length}
+function board(p,m,k){
+ const d=bfs(p),turn=d[P]+1;
+ const n=d.filter(x=>x===37).length;
+ const score=common(p,plus)-common(p,minus);
+ if(Math.max(...d)!==37||[...p].some(v=>d[v]<0)||n!==({64:106,67:100,68:99,69:94})[m])throw Error("無效盤面");
+ if(m===67&&(turn===31?score<38:turn!==35||score>-29))throw Error("分數超出界線");
+ return {p,m,k,d,turn,score,n};
+}
+const diff=(p,q)=>[...new Set([...p,...q])].filter(v=>p.has(v)!==q.has(v));
+const pairs=book.bridges.map(([n,k,l,a,b])=>{
+ const x=board(unpack(a),67,k),y=board(unpack(b),67,l);
+ const keys=diff(x.p,y.p);
+ if(keys.length!==67||!keys.every(v=>mandatory.has(v))||x.score-y.score!==67)throw Error("跨法不符");
+ return {n,keys,boards:[x,y]};
+});
+const [src,dst]=pairs[book.selected].boards;
+const paths=book.paths.map(([bound,labels,changes])=>{
+ const moves=changes.map(s=>s.map(cell)),states=[src];
+ let p=src.p;
+ for(let i=0;i<changes.length;i++){
+   p=toggle(p,moves[i]);states.push(board(p,...labels[i+1]));
+ }
+ const maxAt=moves.findIndex(a=>a.length===bound);
+ if(diff(p,dst.p).length||Math.max(...moves.map(s=>s.length))!==bound)throw Error("路徑不符");
+ return {moves,states,bound,maxAt};
+});
+let via=false,choice=book.selected,side=0,job=3,step=paths[3].maxAt,spot=null;
+const current=()=>via?paths[job].states[step]:pairs[choice].boards[side];
+const fmt=i=>`(${sites[i].join(", ")})`;
+function describe(v){
+ const {p,d}=current(),label=p.has(v)?`第 ${d[v]+1} 回合`:"牆";
+ const mark=$("view").selectedIndex;
+ const detail=mark===0?variable.includes(v)?" · 可選的格子":v===P?" · P":"":
+              mark===1?plus.has(v)?" · 開格加一":minus.has(v)?" · 開格減一":" · 不計分":
+              mandatory.has(v)?" · 必留":visible.has(v)?" · 補看的九格之一":" · 沒有觀察";
+ $("spot").textContent=`${fmt(v)}　${label}${detail}`;
+}
+function draw(keys,focus){
+ const {p,d}=current(),mode=$("view").selectedIndex;
+ let s="",fg="";
+ sites.forEach(([i,j],v)=>{
+    const x=23+(j+19)*10,y=26+i*10;
+    const hit=keys.includes(v),idx=variable.indexOf(v);
+    const plusHere=plus.has(v),mark=plusHere||minus.has(v);
+    const diffColor=focus.has(v)?"#b33843":"#00685b";
+    const fill=mode===1&&mark?(plusHere?"#006759":"#a93140"):
+      mode===2&&visible.has(v)?(mandatory.has(v)?"#235598":"#a84d07"):
+      !mode&&hit?diffColor:!mode&&d[v]===37?"#365fa4":p.has(v)?"#c4d9d5":"#f5f5f2";
+    const shape=`M${x} ${y-9.4}l9.4 9.4 -9.4 9.4 -9.4 -9.4Z`;
+    s+=`<path data-v="${v}" d="${shape}" fill="${fill}" stroke="#c5d6d2" stroke-width=".6"/>`;
+    if(!mode&&hit||mode===1&&mark){
+       const add=mode===1?plusHere:!focus.has(v);
+       fg+=`<path d="M${x-3.6} ${y}h7.2${add?"m-3.6 -3.6v7.2":""}" stroke="white" stroke-width="1.9"/>`;
+    }
+    if(mode>0&&p.has(v)&&(mode===1?mark:visible.has(v)))fg+=`<path d="${shape}" fill="none" stroke="#0b282f" stroke-width="1.6"/>`;
+    if(!via&&!mode&&idx>=0){
+      fg+=`<path d="${shape}" fill="none" stroke="#cc8100" stroke-width="2"/>`;
+      if(hit)fg+=`<circle cx="${x+6.6}" cy="${y-6.6}" r="5.4" fill="#ffd366"/><text x="${x+6.6}" y="${y-3.6}" text-anchor="middle" fill="#372700" font-size="8" font-weight="800">${"ABC"[idx>>1]}</text>`;
+    }
+    if(v===P)fg+=`<circle cx="${x}" cy="${y}" r="7.2" fill="#253347"/><text x="${x}" y="${y+3.6}" font-size="10" font-weight="700" text-anchor="middle" fill="white">P</text>`;
+    if(!v)fg+=`<circle cx="${x}" cy="${y}" r="4.5" fill="#163343"/>`;
+    if(v===spot)fg+=`<circle cx="${x}" cy="${y}" r="11" stroke="#1e353a" stroke-width="1.8" fill="none" stroke-dasharray="3 3"/>`;
+ });
+ for(const i of [0,5,10,15,20,25,29])s+=`<text x="8" y="${i*10+29}">${i}</text>`;
+ for(let j=-15;j<=15;j+=5)s+=`<text x="${(j+19)*10+23}" y="11">${j}</text>`;
+ $("board").innerHTML=`<g font-size="10.5" fill="#405d65" text-anchor="middle">${s}</g><g pointer-events="none">${fg}</g>`;
+ const legends=[
+   [["#365fa4","第 38 回合"],["#b33843",!via&&side?"已關 −":"要關 −"],["#00685b",!via&&side?"已開 ＋":"要開 ＋"],...(!via?[["#cc8100","三對選項"]]:[])],
+   [["#006759","加一"],["#a93140","減一"],["#0b282f","深框是開格"]],
+   [["#235598","必留 70 格"],["#a84d07","補看 9 格"],["#0b282f","深框是開格"]]
+ ];
+ $("legend").innerHTML=legends[mode].map(([c,t])=>`<span style="--swatch:${c}">${t}</span>`).join("");
+ if(spot!=null)describe(spot);
+}
+function press(el,val){el.setAttribute("aria-pressed",String(val))}
+function paint(){
+ const {p,m,k,n,turn,score}=current(),{moves,states,bound}=paths[job],pair=pairs[choice];
+ const last=step===moves.length;
+ const keys=via?moves[step]||[]:pair.keys,focus=via?p:pair.boards[0].p;
+ $("direct").hidden=via;$("detour").hidden=!via;
+ press($("one"),!via);press($("many"),via);
+ $("layer").textContent=`${m} 新、${n-m} 舊 · 第 ${k} 種`;
+ $("turn").textContent=`第 ${turn} 回合到 P · 共開 ${p.size} 格`;
+ const closed=keys.filter(i=>focus.has(i)).length;
+ $("flip").textContent=keys.length?`關 ${closed} 格，開 ${keys.length-closed} 格`:"已到終點";
+ $("pair").textContent=via&&!last?`→ ${states[step+1].m} 新 · 第 ${states[step+1].k} 種`:via?"":`共 ${keys.length} 格`;
+ $("list").textContent=via?last?"這條路的大步驟":"下一步要改的格子":"這種跨法的 67 格";
+ $("log").textContent=keys.length?["關","開"].map((name,b)=>keys.filter(i=>focus.has(i)!==!!b).sort((x,y)=>x-y).map(v=>name+fmt(v)).join("、")).filter(Boolean).join("。"):
+    moves.flatMap((a,i)=>a.length>1?[`第 ${i+1} 步改 ${a.length} 格`]:[]).join("、");
+ if(!via){
+    $("which").textContent=`第 ${choice+1} / 8 種`;
+    [...$("choices").querySelectorAll("button")].forEach((e,i)=>press(e,keys.includes(variable[i])));
+    press($("before"),!side);press($("after"),!!side);
+ }else{
+    [...$("routes").children].forEach((e,i)=>press(e,i===job));
+    $("step").max=moves.length;$("step").value=step;
+    $("prev").disabled=$("start").disabled=!step;
+    $("next").disabled=$("end").disabled=last;
+    $("counter").textContent=`走完 ${step} / ${moves.length} 步`;
+    $("cost").textContent=`最大一步 ${bound} 格`;
+    $("marks").innerHTML=moves.map((s,i)=>`<span class="${i===step?"now":s.length>1?"multi":""}" style="height:${i===step?35:s.length===1?5:9+20*s.length/bound}px"></span>`).join("");
+ }
+ const view=$("view").selectedIndex;
+ const seen=common(new Set(keys),visible);
+ if(view===1){
+    $("stats").innerHTML=`<strong>這張盤得 ${score} 分</strong><p>加分格開 ${common(p,plus)} 格，減分格開 ${common(p,minus)} 格。</p>`;
+    $("compare").innerHTML=`<p>限 67 新、33 舊時，第 31 回合到 P 至少得 38 分，第 35 回合到 P 至多得 −29 分。每改一格最多相差一分。</p>`;
+ }else if(view===2){
+    $("stats").innerHTML=`<strong>79 格裡開了 ${common(p,visible)} 格</strong><p>${keys.length?`這一步的 ${keys.length} 格變化，看得見 ${seen} 格。`:"已到終點。"}</p>`;
+    $("compare").innerHTML="<p>限 67 新、33 舊，兩側任意一對盤單看這裡就至少有 67 格不同。</p>";
+ }else if(via){
+    $("stats").innerHTML=`<strong>${["留在 67 新","借道 64 新","借道 69 新","借道 64 新與 69 新"][job]}</strong><p>${["兩側直接相接。","從 64 新回到 67 新時，要改 51 格。","從 67 新進入 69 新時，要改 64 格。","從 64 新走到 69 新時，要改 44 格。"][job]}</p>`;
+    $("compare").innerHTML="<p>這條路讓最大一步盡可能小。步數還有可能縮短。</p>";
+ }else{
+    $("stats").innerHTML=`<strong id="count">${BigInt(pair.n).toLocaleString("en-US")} 對</strong><p>所有末層中，剛好照這種改法跨過去的盤面對數。</p>`;
+    $("compare").innerHTML="<p>B 選 (20, 16) 時，對數恰好是選 (20, 14) 的六倍。A、C 的選擇都不影響對數。</p>";
+ }
+ draw(keys,focus);
+}
+$("one").onclick=()=>{via=false;paint()};
+$("many").onclick=()=>{via=true;paint()};
+$("before").onclick=()=>{side=0;paint()};
+$("after").onclick=()=>{side=1;paint()};
+$("view").onchange=paint;
+function choose(v){
+ const row=choices.find(r=>r.includes(v));
+ if(!row)return;
+ const current=pairs[choice].keys;
+ choice=pairs.findIndex(({keys})=>keys.includes(v)&&variable.every(w=>row.includes(w)||keys.includes(w)===current.includes(w)));
+ paint();
+}
+choices.forEach((row,i)=>{
+ const line=document.createElement("div");line.className="line";
+ line.innerHTML=`<b>${"ABC"[i]}</b>`;
+ for(const v of row){
+   const b=document.createElement("button");b.textContent=fmt(v);
+   b.onclick=()=>choose(v);line.append(b);
+ }
+ $("choices").append(line);
+});
+["只用 67 新","加 64 新","加 69 新","加 64 和 69 新"].forEach((s,i)=>{
+ const b=document.createElement("button");b.textContent=s;
+ b.onclick=()=>{job=i;step=paths[i].maxAt;paint()};$("routes").append(b);
+});
+$("board").onpointerover=e=>{if(e.target.dataset.v!=null)describe(+e.target.dataset.v)};
+$("board").onpointerleave=()=>{if(spot!=null)describe(spot);else $("spot").textContent="點格子看座標和抵達回合"};
+$("board").onclick=e=>{
+ if(e.target.dataset.v==null)return;
+ spot=+e.target.dataset.v;
+ if(!via&&variable.includes(spot))choose(spot);
+ else paint();
+};
+$("start").onclick=()=>{step=0;paint()};
+$("big").onclick=()=>{step=paths[job].maxAt;paint()};
+$("end").onclick=()=>{step=paths[job].moves.length;paint()};
+$("prev").onclick=()=>{step--;paint()};
+$("next").onclick=()=>{step++;paint()};
+$("step").oninput=e=>{step=+e.target.value;paint()};
+$("download").onclick=()=>{
+ const a=document.createElement("a"),{p,m,k}=current();
+ a.href=URL.createObjectURL(new Blob([txt(p)],{type:"text/plain;charset=utf-8"}));
+ a.download=`leap-${m}-${k}-${via?"route"+job+"-"+step:"pair"+(choice+1)+"-"+side}.txt`;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);
+};
+paint();
+</script>
+</html>

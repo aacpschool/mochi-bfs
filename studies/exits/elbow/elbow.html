@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 102｜兩個開關，八種延遲法</title>
+<style>
+:root{--ink:#132e38;--sub:#48636c;--paper:#f5f4ed;--line:#d0dbd8;--teal:#006052;--blue:#1853a0;--ochre:#a94c00}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:24px clamp(10px,3vw,36px) 56px;margin:auto}
+header,nav,.line,.legend,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}header,.line{justify-content:space-between}
+header,footer,.legend{color:var(--sub);font-size:.9rem}a,header strong{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.7rem,4.1vw,2.45rem);line-height:1.2;margin:20px 0 12px}button,select{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #9eb5b5;border-radius:8px;background:white;padding:6px 12px}
+button{font-weight:650}button[aria-pressed=true],button:hover{color:white;background:var(--teal);border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #b55111;outline-offset:3px}nav{gap:7px}p{margin:10px 0}
+article{padding:clamp(10px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin:15px 0}
+.help{color:var(--sub);font-size:.92rem}
+#story{font-size:1.03rem;max-width:53em;margin:14px 0}
+.seek{display:flex;align-items:center;gap:10px}input{min-width:30px;flex:1;accent-color:var(--teal);cursor:pointer}
+.seek button{padding:4px 11px}output{font-weight:760;color:var(--teal);min-width:86px}
+.legend{padding:10px 0 2px;gap:6px 14px}.legend span:before{display:inline-block;content:"";width:.72em;height:.72em;border-radius:2px;background:var(--swatch);margin-right:.42em}
+
+h2{margin:0;font-size:1.18rem}a{white-space:nowrap}h3{font-weight:560;font-size:1rem;margin:0}
+.pair{display:grid;grid-template-columns:1.06fr 1fr;gap:18px}.pair article{min-width:0;margin-bottom:0;padding:clamp(12px,2vw,22px)}
+#combos{display:grid;gap:4px;margin:17px 0;align-items:stretch}
+#combos button,.guide{padding:9px 3px;line-height:1.15;text-align:center;font-size:clamp(.82rem,1.2vw,1rem);font-weight:650}
+#combos button small{display:block;font-size:.79em;font-weight:500;margin:4px 0 0}
+#combos button[aria-pressed=false][data-result=late]:not(:hover){background:#e1f1ec;color:#004d41;border-color:#8fbab0}
+#combos button[aria-pressed=false][data-result=lost]:not(:hover){background:#f8eaea;color:#91313f;border-color:#daabab}
+#combos button[aria-pressed=true]{background:#113754;border-color:#113754;color:white}
+.guide{border-radius:6px;color:var(--sub);background:#f0f2ed}
+.stats{background:#f7f6ef;margin:15px 0 0;padding:12px;border-radius:10px;display:flex;gap:10px;text-align:center}
+.stats div{flex:1;color:var(--sub);font-size:.94rem}.stats b{display:block;font-size:1.75rem;color:var(--ink);line-height:1.2}
+#fast{color:var(--blue)}#slow{color:var(--teal)}#lost{color:#943147}
+#ports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:16px}
+#ports div{border:1px solid #cddbd7;border-radius:8px;padding:7px 10px;font-size:.93rem}
+#ports b{float:right}
+#message{font-weight:620}
+#plot{width:100%;display:block;aspect-ratio:66/46;margin:8px 0 4px}
+#summary{color:var(--teal);font-weight:680;margin:8px 0 6px}
+footer{margin-top:14px}
+@media(max-width:930px){.pair{grid-template-columns:1fr}.pair article{margin-top:9px}}
+@media(max-width:590px){main{padding:14px 8px 34px}button{padding:6px 9px}.pair{gap:3px}.pair article{padding:13px 8px}
+#combos{gap:3px}#combos button,.guide{font-size:clamp(.66rem,3.2vw,.84rem);padding:10px 0;white-space:nowrap}#ports div{font-size:.86rem}#ports b{display:block;float:none}}
+</style>
+<body>
+<main>
+<header><strong>糰子大家族　102 · elbow</strong><nav><a href="../proofs.md#elbow">看證明</a><a href="../ash/ash.html">試換位</a><a href="../../../index.html">圖集</a></nav></header>
+<h1>關兩格，讓 281 顆晚兩步</h1>
+<p>先把一顆目標從 (17,5) 移到 (15,7)。右邊多了一條繞路，能選的開關配對從四種變成八種。</p>
+<div class="line"><nav aria-label="比較兩張圖"><button id="bend">換一顆後</button><button id="base">原來的位置</button></nav>
+<nav><button id="reset">全開</button><button id="success">試一對</button><button id="block">試斷路</button></nav></div>
+<div class="pair">
+<article>
+<h2 id="title">選一組開關</h2>
+<p class="help">每一列選左邊要關的格，每一欄選右邊要關的格。點表格內的任一格，看這張圖會發生什麼事。</p>
+<div id="combos" role="group" aria-label="選擇關掉的位置"></div>
+<div class="stats" aria-live="polite">
+<div>第 53 步<b id="fast"></b></div><div>第 55 步<b id="slow"></b></div><div>走不到<b id="lost"></b></div>
+</div>
+<p id="message" aria-live="polite"></p>
+<p class="help">數字只追蹤指定的 281 顆。配對表依這張實盤的最短距離重算。</p>
+</article>
+<article>
+<div class="line"><h2>兩批目標</h2><span class="help" id="stamp"></span></div>
+<canvas id="plot" width="1320" height="920" role="img" aria-label="281 個目標，用顏色標示抵達時間，中央方框為關掉的格"></canvas>
+<div class="legend"><span style="--swatch:var(--blue)">53 步</span><span style="--swatch:var(--teal)">55 步</span><span style="--swatch:#943147">走不到</span><span style="--swatch:#b1c9c5">路格</span><span style="--swatch:#e68a15">關掉</span></div>
+<div id="ports"></div>
+<div id="summary"></div>
+<p class="help" id="hint">點圖查看格子的座標和抵達步數。上方黑點是起點。</p>
+</article>
+</div>
+<footer>固定入口在 (0,0)，起點算第 0 步。左、右各最多關一格。每個配對都從同一張快圖開始。<a href="../../assembly/maple/maple.html">看原來的十一格</a></footer>
+</main>
+<script>
+"use strict";
+const data={"base":["17fff0002fddffffbffffefd66c7fffdffff366ad57ffdef7f7ead4205ebff77ffd042dfc3ebfb77b8eed7117de5dfbaf48eaeafd5defdefead4f59f7ffbeffcd7302ffffefebffe83fe01fefd0bfc07e0177fe83fdfffa07eb1ffbffef7cd7b3577fdfef6ffabdea17bebebd5f44ad1f7ff1fbdde1fc07087d77f1d7d82da36f7fdebd5fd5cf5cfefffbf5f1b366b3ffffffffddeb73bfffffeff",[[18,0],[19,-1]],[[17,1],[18,2],[19,3]]],"bend":["17fff0002fddffffbffffefd66c7fffdffff366ad57ffdef7f7ead4205ebff77ffd042dfc3ebfb77b8eed7117de5dfbaf48ea6afd5defdefead4759f7ffdeffcd7382ffffedebffe83fe01fefd8bfc07e0177fe83fdfffa07eb1ffbffef7cd7b3577fdfef6ffabdea17bebebd5f44ad1f7ff1fbdde1fc07087d77f1d7d82da36f7fdebd5fd5cf5cfefffbf5f1b366b3ffffffffddeb73bfffffeff",[[18,0],[19,-1]],[[17,1],[18,2],[17,3],[18,4],[19,5]]]}, $=id=>document.getElementById(id);
+const points=[];
+for(let i=1;i<42;i++)for(let j=-29;j<=31;j++)if((i-j)%2===0)points.push(i+","+j);
+let mode="bend",grid,cells,targets,current;
+function dist(closed){
+  const d=new Map([["0,0",0]]),q=["0,0"];
+  for(const u of q){
+    const [i,j]=u.split(",").map(Number);
+    for(const a of [-1,1])for(const b of [-1,1]){
+      const p=(i+a)+","+(j+b);
+      if(cells.has(p)&&!d.has(p)&&!closed.includes(p)){d.set(p,d.get(u)+1);q.push(p)}
+    }
+  }
+  return d;
+}
+function reset(kind){
+  mode=kind;
+  for(const key of ["base","bend"])$(key).setAttribute("aria-pressed",String(key===kind));
+  const [hex,left,right]=data[kind],s=BigInt("0x"+hex).toString(2).padStart(points.length,"0");
+  cells=new Set(points.filter((_,i)=>s[i]==="1"));
+  const start=dist([]);
+  targets=[...cells].filter(v=>start.get(v)===53);
+  if(targets.length!==281||start.size!==cells.size+1)throw Error("載入盤面失敗");
+  grid=[];
+  const box=$("combos"),row=["",...left.map(String)],col=["",...right.map(String)];
+  box.replaceChildren();
+  box.style.gridTemplateColumns="repeat("+(col.length+1)+",minmax(0,1fr))";
+  function label(x){const div=document.createElement("div");div.className="guide";div.textContent=x;box.append(div)}
+  label("左＼右");
+  const name=c=>c?"("+c+")":"不關";
+  for(const c of col)label(name(c));
+  let win=0;
+  for(const r of row){
+    label(name(r));
+    for(const c of col){
+      const closed=[r,c].filter(Boolean),d=dist(closed);
+      const fast=targets.filter(v=>d.get(v)===53).length,slow=targets.filter(v=>d.get(v)===55).length,lost=targets.filter(v=>!d.has(v)).length;
+      const b=document.createElement("button");
+      const label=lost?"斷路":slow===281?"55 步":fast===281?"53 步":slow+" 顆";
+      if(!lost&&slow===281)win++;
+      b.innerHTML=label+"<small>"+(lost?"0 顆":slow===281||fast===281?"同步":"晚到")+"</small>";
+      b.dataset.result=lost?"lost":slow===281?"late":"mix";
+      b.setAttribute("aria-label","左邊"+name(r)+"，右邊"+name(c)+"，"+label);
+      const v={b,d,closed,fast,slow,lost};
+      grid.push(v);b.onclick=()=>show(v);box.append(b)
+    }
+  }
+  $("title").textContent="關兩格的 "+left.length*right.length+" 種配對中，有 "+win+" 種成功";
+  show(grid[0]);
+}
+function show(v){
+  current=v;
+  for(const a of grid)a.b.setAttribute("aria-pressed",String(v===a));
+  const {closed,d,fast,slow,lost}=v;
+  for(const [x,y] of Object.entries({fast,slow,lost}))$(x).textContent=y;
+  $("message").textContent=(closed.length?"關掉 "+closed.map(u=>"("+u+")").join("、"):"兩邊都不關")+"。"+(lost?"兩條出路都斷了，起點走不到任何一個目標。":slow===281?"兩邊都繞遠了兩步，281 顆再次同步。":fast===281?"兩邊都走近路，281 顆準時到。":slow+" 顆繞路，另外 "+fast+" 顆仍走近路。");
+  $("ports").replaceChildren();
+  for(const [name,p]of [["中間","16,0"],["左門","20,-2"],["原右門","20,4"],["右側","20,6"]]){
+    const box=document.createElement("div");box.innerHTML=name+" ("+p+")<b>"+(d.has(p)?d.get(p)+" 步":"走不到")+"</b>";$("ports").append(box)
+  }
+  const a=closed.includes("18,0")?"關":"開",b=closed.includes("19,-1")?"關":"開";
+  $("summary").textContent="(18,0) "+a+"，(19,−1) "+b+"。"+(lost||fast&&slow?"這次沒有同步。":"兩格"+(fast?"都開，同步在第 53 步。":"有一格關上，同步在第 55 步。"));
+  $("stamp").textContent=d.size+" 格可到達，含起點";
+  $("hint").textContent="點圖查看格子的座標和抵達步數。上方黑點是起點。";
+  const ctx=$("plot").getContext("2d");
+  ctx.setTransform(20,0,0,20,0,0);ctx.clearRect(0,0,66,46);
+  function point(p,r,c){
+    const [i,j]=p.split(",").map(Number);
+    ctx.fillStyle=c;ctx.beginPath();ctx.arc(32+j,i+1.3,r,0,Math.PI*2);ctx.fill();
+  }
+  point("0,0",1,"#122f3c");
+  for(const p of cells)if(!closed.includes(p))point(p,.52,d.has(p)?"#b1c9c5":"#e5e7e4");
+  for(const p of targets)point(p,.68,d.get(p)===53?"#1853a0":d.get(p)===55?"#006052":"#943147");
+  for(const p of closed){
+    const [i,j]=p.split(",").map(Number);
+    ctx.fillStyle="#8c4306";ctx.fillRect(31+j,i+.3,2,2);ctx.fillStyle="#ffd27e";ctx.fillRect(31.25+j,i+.55,1.5,1.5);
+  }
+}
+$("plot").onclick=e=>{
+  const r=e.target.getBoundingClientRect(),x=46*(e.clientY-r.top)/r.height-1.3,y=66*(e.clientX-r.left)/r.width-32;
+  let best=1.2,chosen;
+  for(const p of ["0,0",...points]){
+    const [i,j]=p.split(",").map(Number),s=(x-i)**2+(y-j)**2;
+    if(s<best){best=s;chosen=p}
+  }
+  if(chosen)$("hint").textContent="("+chosen+")　"+(current.closed.includes(chosen)?"這次關掉了。":current.d.has(chosen)?"第 "+current.d.get(chosen)+" 步抵達。":cells.has(chosen)?"走不到。":"空格。")
+};
+$("base").onclick=()=>reset("base");$("bend").onclick=()=>reset("bend");
+$("reset").onclick=()=>show(grid[0]);$("success").onclick=()=>show(grid[grid.length-1]);$("block").onclick=()=>show(grid.find(x=>x.lost));
+reset("bend");
+</script>
+</body>
+</html>

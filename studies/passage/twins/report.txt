@@ -1,0 +1,5 @@
+gaps 1296 vertices 1002672
+folds 1290 ports 79773 vertices 2883642
+ports 56 pairs 368 largest 41 vertices 1641011 edges 1640955 goals 24304
+tiles 56 pairs 368 largest 41 vertices 1835443 edges 1932603 goals 72912
+limited 56 pairs 368 largest 41 vertices 1531908 edges 1590204 goals 43764

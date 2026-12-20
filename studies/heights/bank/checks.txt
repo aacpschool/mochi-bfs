@@ -1,0 +1,14 @@
+ladders 99
+width 31 taps 3 goals 7
+width 256 taps 7 goals 15
+width 1024 taps 10 goals 21
+width 8192 taps 14 goals 29
+width 65536 taps 18 goals 37
+drawings 259
+boards 16880
+late tails 32
+one exit 48
+repeated cuts 10873
+translated points 187411
+two exits 4
+with high edges 107

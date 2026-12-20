@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 106｜共用等待路，保住五分之六</title>
+<style>
+:root{--paper:#f6f6ee;--ink:#172f3a;--line:#d2ddd8;--sub:#4f6470;--blue:#1746a1;--orange:#ac4118;--teal:#006459;--light:#e4f2e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:26px clamp(12px,4vw,42px) 54px}
+header,nav,.choose,.bar,.legend,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+header,.line{justify-content:space-between}
+header,small,p.note,.legend{font-size:.91rem;color:var(--sub)}
+header{font-weight:650}header strong,output,a{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{text-wrap:balance;font-size:clamp(1.8rem,4vw,2.55rem);line-height:1.2;margin:25px 0 10px;letter-spacing:.015em}
+h2{font-size:1.16rem;margin:0 0 6px}p{margin:.5em 0 1em}p:last-child{margin-bottom:0}
+article{background:white;border-radius:16px;border:1px solid var(--line);padding:clamp(12px,2.25vw,24px);margin:18px 0}
+button{font:inherit;font-size:.96rem;background:white;color:var(--ink);font-weight:650;cursor:pointer;border:1px solid #adc3c3;border-radius:9px;padding:6px 13px}
+button[aria-pressed=true],button:hover{background:var(--teal);border-color:var(--teal);color:white}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #e8a441;outline-offset:4px}
+nav{gap:6px}.choose{justify-content:space-between}.bar{gap:10px 22px;margin:18px 0 16px}
+#axis{flex:1;min-width:175px;font-weight:650}input{display:block;width:100%;accent-color:var(--teal);cursor:pointer;margin:9px 0 0}
+output{font-size:1.25rem}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.stats div{background:#f3f6f8;border-radius:10px;padding:10px 15px;font-size:.93rem}
+.stats b{display:block;font-size:clamp(1.07rem,2.4vw,1.48rem);letter-spacing:-.012em}
+.stats div:nth-child(1){background:var(--light);color:var(--teal)}
+.stats div:nth-child(2){background:#fcf0e5;color:var(--orange)}
+.stats div:nth-child(3){background:#edf2fc;color:var(--blue)}
+svg{display:block;width:100%;overflow:visible;cursor:crosshair;touch-action:pan-y;user-select:none}
+.legend{justify-content:center;gap:6px 22px}.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:24px;border-top:3px solid var(--teal)}.legend .new{border-color:var(--orange)}.legend .old{border-color:var(--blue);border-top-style:dashed}
+.msg{margin:16px 0 0;padding:12px 15px;background:#f0f5f4;border-radius:10px;font-weight:650}
+.meter{height:18px;background:#ebefe9;border-radius:6px;position:relative;margin:12px 0}
+#guarantee{height:100%;border-radius:6px;background:var(--teal)}.meter i{position:absolute;top:-3px;height:24px;left:83.45%;width:2px;background:#c37313}
+#share{font-size:1.5rem;color:var(--teal)}
+details{border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+summary{cursor:pointer;color:var(--teal);font-weight:700}dl{display:grid;grid-template-columns:1fr auto;gap:6px 10px;font-size:.96rem}dd{margin:0;text-align:right}
+@media(max-width:685px){main{padding-top:14px}.choose{gap:10px}.stats{grid-template-columns:1fr}.stats div{display:flex;align-items:center;justify-content:space-between;padding:8px 10px;gap:8px}.stats b{font-size:1.08rem}.legend{gap:6px 12px;font-size:.86rem}.legend i{width:15px}.bar{margin:12px 0}nav{gap:4px}button{font-size:.9rem;padding:6px 10px}.line{gap:4px 8px}dl{grid-template-columns:1fr;gap:0}dd{text-align:left;margin-bottom:5px}}
+@media(max-width:380px){.stats div{flex-wrap:wrap;gap:0 6px}.stats b{font-size:1rem}button{padding:6px 8px}.legend{font-size:.8rem}}
+</style>
+<main>
+<header><strong>糰子大家族　·　106</strong><nav><a href="../proofs.md#weir">證明</a><a href="report.txt">驗算紀錄</a><a href="../../../index.html">互動圖集</a></nav></header>
+<h1>共用等待路，<wbr>保住五分之六</h1>
+<p>寬度愈來愈大，高度約是寬度自然對數的 <b>c</b> 倍。從角落出發，<a href="../../passage/twins/twins.html">兩支共用一段等待路</a>的構造已能保住最佳值的 <strong>83.45%</strong> 以上。試著把高度係數從 1 拉到 3，看看哪一條上限比較緊。</p>
+<article>
+<div class="choose">
+<nav id="mode" aria-label="縱軸"><button value="1">全盤密度</button><button value="4">保留比例</button></nav>
+<nav id="scale" aria-label="刻度"><button value="0">等距</button><button value="1">對數</button></nav>
+</div>
+<nav id="compare" aria-label="對照上限" style="margin-top:12px"><span>對照哪個上限？</span><button value="0">扣路</button><button value="1">分岔</button></nav>
+<div class="bar">
+<label id="axis"><span class="line">高度係數 c <output id="c" for="index"></output></span>
+<input type="range" id="index" min="0" max="38" value="5" step="1" aria-label="高度係數"></label>
+<nav id="pick" aria-label="選高度係數"><button value="0">0.5</button><button value="5">1</button><button value="15">2</button><button value="25">3</button><button value="35">4</button></nav>
+</div>
+<div class="stats" aria-live="polite">
+<div>構造下限<b id="lo"></b></div><div>隔牆上限<b id="hi"></b></div><div><span><span class="baseline">扣路</span> 上限</span><b id="old"></b></div>
+</div>
+<svg id="plot" role="img" aria-label="各高度係數的密度與上下界"></svg>
+<div class="legend"><span><i></i>共用構造</span><span><i class="new"></i>隔牆上限</span><span><i class="old"></i><span class="baseline">扣路</span> 上限</span></div>
+<p class="msg" id="msg"></p>
+<p class="note" id="definition"></p>
+<details><summary>展開目前的驗算值</summary><dl id="values"></dl></details>
+</article>
+<article>
+<div class="line"><h2>構造至少保住最佳值的幾成？</h2><b id="share"></b></div>
+<div class="meter"><div id="guarantee"></div><i></i></div>
+<p>細橘線是對每個固定 c &gt; 0 都成立的 83.45%。綠色還會用這一列的保留比例下限，除以三個保留比例上限中最小的一個。因為兩端共用同一個正方形極限，它在這一步可以消掉。</p>
+<p class="note">比較的是密度下極限與上極限。有限尺寸的單張圖可能超出這些數字。折線連接 39 個已驗算的取樣點，只供看趨勢。</p>
+</article>
+<p class="note"><a href="../chord/chord.html">試走三種速度</a>。可拖動滑桿、用方向鍵或在曲線上選一點。很低的比例請切到對數刻度。<a href="../ribbon/ribbon.html">如何扣掉橫穿路？</a></p>
+</main>
+<script>
+const stats=`0.5 0.000000004160 0.000000005255 0.269326 0.000000020420 0.000000024428 1.173988 0.000000005383 0.000000025152
+0.6 0.000132872426 0.000167578902 0.604596 0.000652194812 0.000779043471 2.639430 0.000171519860 0.000801484452
+0.7 0.009512491405 0.011976729495 1.078743 0.046691384380 0.055677611252 4.719514 0.012246980259 0.057228150023
+0.8 0.083668143955 0.105154364904 1.661837 0.410679106363 0.488843290094 7.289871 0.107423834115 0.501974132803
+0.9 0.298370547571 0.374331010866 2.318580 1.464530513639 1.740195978582 10.201280 0.382055433957 1.785283002823
+1.0 0.676395959467 0.847171476472 3.017331 3.320041237329 3.938344282819 13.318159 0.863904511938 4.036885499188
+1.1 1.189713749216 1.487756712575 3.733254 5.839624930831 6.916307153774 16.532415 1.515946041843 7.083769686695
+1.2 1.793404480019 2.239449730890 4.448364 8.802797748181 10.410789656234 19.764212 2.280252168062 10.655248102699
+1.3 2.446332503424 3.050741632990 5.150381 12.007648298176 14.182336400987 22.957652 3.104330045799 14.506030207512
+1.4 3.117493584246 3.883044453647 5.831379 15.301994507716 18.051559039314 26.075369 3.948974832562 18.452918138445
+1.5 3.785756486071 4.710236788220 6.486582 18.582115212730 21.897023968357 29.093658 4.787727202751 22.372271763570
+1.6 4.437687401650 5.515848480462 7.113421 21.782071530207 25.642164462847 31.998578 5.603967308175 26.186429231102
+1.7 5.065313257379 6.290192277225 7.710836 24.862728198051 29.241946265722 34.783017 6.387996311763 29.850069450351
+1.8 5.664346354802 7.028207714220 8.278773 27.803039354755 32.672844209818 37.444549 7.134746533050 33.339511973423
+1.9 6.232907309565 7.727701760723 8.817827 30.593780176501 35.924663298892 39.983896 7.842148486438 36.645086430166
+2.0 6.770648496872 8.388475388375 9.329002 33.233244371816 38.996478286737 42.403851 8.510018660987 39.765935303763
+2.1 7.278167351741 9.011410705832 9.813541 35.724364407799 41.892389934155 44.708509 9.139320698341 42.706561535134
+2.2 7.756619686056 9.598005893150 10.272809 38.072813504502 44.619363004500 46.902743 9.731682284414 45.474571036240
+2.3 8.207467801782 10.150217294094 10.708219 40.285769266626 47.186492179898 48.991836 10.289083181211 48.079214913451
+2.4 8.632318342225 10.670107933142 11.121182 42.371117788050 49.603368081473 50.981230 10.813656419349 50.530460472469
+2.5 9.032819487735 11.159780440566 11.513075 44.336949044256 51.879765450394 52.876365 11.307563809878 52.838409505279
+2.6 9.410597227762 11.621287904156 11.885217 46.191244088274 54.025228713957 54.682559 11.772920034547 55.012943576303
+2.7 9.767217261391 12.056599188037 12.238863 47.941688042197 56.048910759131 56.404944 12.211724232863 57.063404339832
+2.8 10.104163619220 12.467384694984 12.575195 49.595565164172 57.958576981002 58.048423 12.625078733116 58.994942796965
+2.9 10.422828108506 12.854961730267 12.895322 51.159707040681 59.760351289336 59.617643 13.014521253521 60.814744455208
+3.0 10.724506675948 13.220987944045 13.200278 52.640474733491 61.461939794650 61.116990 13.381884391838 62.531372746315
+3.1 11.010400103207 13.567063459183 13.491027 54.043762193589 63.070781173660 62.550587 13.728848472049 64.152679551392
+3.2 11.281617327662 13.894512682206 13.768465 55.375012560864 64.592348606765 63.922296 14.056950485267 65.685846980328
+3.3 11.539180265027 14.203414993519 14.033423 56.639241835580 66.023679881783 65.235732 14.367594361547 67.137435370294
+3.4 11.784029400139 14.495068121214 14.286672 57.841066320365 67.370815199447 66.494272 14.662061653190 68.513433207080
+3.5 12.017029672468 14.770888175732 14.528929 58.984731508804 68.640971356101 67.701069 14.941197642304 69.817790356726
+3.6 12.238976356670 15.032100187341 14.760856 60.074140949718 69.840563281830 68.859063 15.205649570689 71.053531275055
+3.7 12.450600754357 15.279855682369 14.983069 61.112884184818 70.975312400763 69.970999 15.456500074926 72.225714947002
+3.8 12.652575590150 15.515071437619 15.196138 62.104263234837 72.050337881857 71.039435 15.694737987046 73.338962024086
+3.9 12.845520055751 15.738744672861 15.400594 63.051317358011 73.070233851101 72.066759 15.921262970185 74.397476486046
+4.0 13.030004478780 15.951443765095 15.596929 63.956845966704 74.039135021882 73.055199 16.136894644015 75.405088282515
+4.1 13.206554614185 16.153767291854 15.785600 64.823429691509 74.960772720918 74.006834 16.342380750191 76.365291488820
+4.2 13.375655569136 16.346456364958 15.967031 65.653449646318 75.838522910476 74.923608 16.538404435592 77.281278339401
+4.3 13.537755380030 16.530183155592 16.141620 66.449104985768 76.675447509822 75.807336 16.725590746876 78.155969575789`.split('\n').map(line=>line.split(' '));
+const $=id=>document.getElementById(id);
+let index=5, mode=1, scale=0, compare=1, columns=[],data=[];
+const colors=['#006459','#ac4118','#1746a1'];
+function buttons(id,x){
+ for(const b of $(id).children)b.setAttribute('aria-pressed',String(+b.value===x));
+}
+function graph(){
+ const el=$('plot'), w=Math.max(215,el.clientWidth), small=w<460,h=small?255:306;
+ el.setAttribute('viewBox',`0 0 ${w} ${h}`);
+ const top=28,bottom=h-32,left=scale?57:38,right=w-12;
+ const xs=i=>left+(right-left)*i/38;
+ const maximum=mode===1?20:80;
+ const ticks=scale?[-9,-6,-3,0,2]:[0,1,2,3,4].map(v=>v*maximum/4);
+ const y=v=>bottom-(bottom-top)*(scale?(Math.log10(v)+9)/11:v/maximum);
+ columns=data.map((_,i)=>xs(i));
+ let s=`<title>${mode===1?'全盤密度':'保留比例'}，高度係數 ${data[index][0]}</title>`;
+ const text=(x,y,t,a='middle',c='#51646e')=>`<text x="${x}" y="${y}" text-anchor="${a}" font-family="system-ui,sans-serif" font-size="12" fill="${c}">${t}</text>`;
+ for(const t of ticks){
+    const py=y(scale?10**t:t);
+    s+=`<path d="M${left} ${py}H${right}" stroke="#dfe6e3"/>`;
+    s+=text(left-6,py+4,(scale&&t<0?'1e'+t:scale?10**t:t)+'%','end');
+ }
+ for(const i of small?[0,15,25,35]:[0,5,10,15,20,25,30,35]){
+    s+=text(xs(i),bottom+21,String(+data[i][0]));
+ }
+ s+=text(right,bottom+21,'c','end');
+ const points=j=>data.map((r,i)=>[xs(i),y(+r[j])].join(','));
+ const lower=points(mode),upper=data.map((r,i)=>[xs(i),y(Math.min(+r[mode+1],+r[mode+2]))].join(','));
+ s+=`<polygon points="${lower.concat(upper.reverse()).join(' ')}" fill="#e1f0e7"/>`;
+ const x=xs(index), row=data[index];
+ s+=`<path d="M${x} ${top-4}V${bottom}" stroke="#5d7177" stroke-dasharray="3 3" stroke-width="1.5"/>`;
+ s+=text(Math.max(left+15,Math.min(right-16,x)),top-10,'c '+row[0],'middle','#173946');
+ for(const j of [2,1,0]){
+    s+=`<polyline points="${points(mode+j).join(' ')}" fill="none" stroke="${colors[j]}" stroke-linejoin="round" stroke-width="${j===2?2:2.5}" ${j===2?'stroke-dasharray="6 4"':''}/>`;
+    s+=`<circle cx="${x}" cy="${y(+row[mode+j])}" r="4.5" stroke="white" stroke-width="1.6" fill="${colors[j]}"/>`;
+ }
+ el.innerHTML=s;
+ el.setAttribute('aria-label',`${mode===1?'全盤密度':'保留比例'}隨高度上升，淡綠色區域為上下界之間。當 c 為 ${row[0]} 時，下限 ${row[mode]}%，較緊的上限 ${Math.min(+row[mode+1],+row[mode+2])}%。`);
+}
+function slide(i){
+ index=i;
+ const prev=compare?'分岔':'扣路';
+ data=stats.map(r=>[r[0],r[1],r[2],compare?r[7]:r[3],r[4],r[5],compare?r[8]:r[6]]);
+ document.querySelectorAll('.baseline').forEach(el=>el.textContent=prev);
+ const r=data[i], val=(j)=>r[j]+'%';
+ $('index').value=i;
+ $('index').setAttribute('aria-valuetext','c '+r[0]);
+ $('c').textContent=r[0];
+ for(const [j,id] of ['lo','hi','old'].entries())$(id).textContent=val(mode+j);
+ const newBest=+r[mode+1]<=+r[mode+2];
+ const winner=newBest?'隔牆':prev;
+ const msg= i===5&&mode===1?'這個高度下，任選起點也吃不到全盤的 0.85%。':i<3&&!scale?'切到對數刻度，可以看清底部的兩條線。':'淡綠色是兩端之間還沒有確定的範圍。';
+ $('msg').textContent=`c = ${r[0]} 時，用${winner}估計的上限在圖中較緊。${msg}`;
+ $('definition').textContent=(mode===1?'全盤密度把同一回合的格數除以全盤面積，空地也算。':'保留比例把長廊密度除以正方形極限。')+'下限取自 104C 的共用等待路，上限允許任選起點。';
+ const t=['全盤密度下限','全盤密度上限（隔牆）','全盤密度上限（'+prev+'）','保留比例下限','保留比例上限（隔牆）','保留比例上限（'+prev+'）'];
+ $('values').innerHTML=t.map((a,j)=>`<dt>${a}</dt><dd>${val(j+1)}</dd>`).join('');
+ const ratio=Math.max(83.45,Math.floor(10000*+r[4]/Math.min(+r[5],+stats[i][6],+stats[i][8]))/100);
+ $('share').textContent=ratio.toFixed(2)+'%';$('guarantee').style.width=ratio+'%';
+ buttons('compare',compare);buttons('pick',index);buttons('mode',mode);buttons('scale',scale);graph();
+}
+for(const group of ['pick','mode','scale','compare'])for(const b of $(group).children)b.onclick=()=>{
+ if(group==='compare')compare=+b.value;
+ if(group==='mode')mode=+b.value;
+ if(group==='scale')scale=+b.value;
+ slide(group==='pick'?+b.value:index);
+};
+$('index').oninput=e=>slide(+e.target.value);
+function fromPoint(e){
+ const x=e.clientX-$('plot').getBoundingClientRect().left;
+ slide(Math.max(0,Math.min(38,Math.round((x-columns[0])*38/(columns[38]-columns[0])))));
+}
+$('plot').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);fromPoint(e);};
+$('plot').onpointermove=e=>{if(e.buttons)fromPoint(e);};
+new ResizeObserver(graph).observe($('plot'));
+slide(index);
+</script>
+</html>

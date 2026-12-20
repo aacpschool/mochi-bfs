@@ -26,8 +26,11 @@ TOPICS = {
     "09": "補充構造",
     "10": "固定目標的同步路網與模組",
 }
-BADGES = {"diamond": "突破五分之一", "flex": "原賽大盤", "crest": "目前下界",
-          "nook": "目前上界", "latch": "第 131 顆", "plume": "三問找中線"}
+BADGES = {
+    "diamond/explore.html": "突破五分之一", "flex/explore.html": "原賽大盤",
+    "assembly/acorn/acorn.html": "目前下界", "panes/sieve.html": "目前上界",
+    "latch/choices.html": "第 131 顆", "plume/plume.html": "三問找中線",
+}
 
 
 @dataclass(frozen=True)
@@ -97,6 +100,20 @@ def timeline(studies):
     return "\n".join(lines) + "\n"
 
 
+def demos(study):
+    """Use the article title for a single demo and each page's own title for a collection."""
+    paths = sorted(study.folder.rglob("*.html"))
+    for path in paths:
+        title = study.title
+        if len(paths) > 1:
+            match = re.search(r"<title>(.*?)</title>", path.read_text(), re.S)
+            if not match:
+                raise ValueError(f"Missing demo title in {path}")
+            title = re.sub(r"^糰子大家族(?: \d+)?｜|｜糰子大家族 \d+$| · \d+ [a-z]+$", "",
+                           match[1].strip())
+        yield path, title
+
+
 def index(items):
     extras = sum(s.topic == "09" for s in items)
     lines = ["# 糰子大家族研究索引", "",
@@ -110,8 +127,12 @@ def index(items):
             if s.topic != key:
                 continue
             base = f"studies/{s.slug}"
-            files = [f"[{label}]({base}/{path.name})" for ext, label in (("pdf", "圖解"), ("html", "互動圖"))
-                     for path in sorted(s.folder.glob("*." + ext))]
+            files = [f"[圖解]({base}/{path.name})" for path in sorted(s.folder.glob("*.pdf"))]
+            pages = list(demos(s))
+            if len(pages) == 1:
+                files.append(f"[互動圖]({pages[0][0].relative_to(ROOT).as_posix()})")
+            elif pages:
+                files.append(f"[{len(pages)} 張互動圖](index.html#{s.slug})")
             lines.append(f"| [{s.number}](studies/00-timeline/README.md#s{s.number}) | "
                          f"[{s.title}]({base}/README.md) | [{s.slug}]({base}/) | {' · '.join(files) or '—'} |")
     return "\n".join(lines) + "\n"
@@ -157,11 +178,21 @@ def gallery(items):
         for s in items:
             if s.topic != key:
                 continue
-            for path in sorted(s.folder.glob("*.html")):
+            pages = list(demos(s))
+            # Reuse the proof headings so the gallery follows the article's order.
+            proof = s.folder / "proofs.md"
+            parts = {}
+            if len(pages) > 1 and proof.exists():
+                parts = dict(re.findall(r'<a id="([^"]+)"></a>\s+## ([A-Z])　', proof.read_text()))
+                pages.sort(key=lambda item: parts.get(item[0].parent.name, "~"))
+            for i, (path, title) in enumerate(pages):
+                part = parts.get(path.parent.name, "")
+                label = f"{s.number}{part} {s.slug}"
                 url = escape(path.relative_to(ROOT).as_posix())
-                badge = BADGES.get(s.slug, "")
-                cards.append(f'<a class="card" href="{url}"><span class="tag">{s.label}'
-                             f'<span>{badge} ↗</span></span><strong>{escape(s.title)}</strong></a>')
+                badge = BADGES.get(path.relative_to(DATA).as_posix(), "")
+                anchor = f' id="{s.slug}"' if len(pages) > 1 and i == 0 else ""
+                cards.append(f'<a class="card"{anchor} href="{url}"><span class="tag">{label}'
+                             f'<span>{badge} ↗</span></span><strong>{escape(title)}</strong></a>')
         if cards:
             lines += [f"<section><h2>{name}</h2>", '<div class="grid">', *cards, "</div></section>"]
             count += len(cards)

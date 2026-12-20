@@ -1,0 +1,17 @@
+case rows parity vertices inequalities max_pi
+edge 8 -1 1115 9241 12
+path 12 -1 26473 390135 16
+path 13 -1 61922 1156262 15
+path 14 -1 144837 3426911 16
+path 15 -1 338781 10156577 17
+fork 10 0 14222 109414 225
+fork 10 1 16068 137450 179
+fork 11 -1 42868 475804 27
+fork 12 -1 118886 1667854 27
+fork 13 -1 329369 5836413 25
+Verified 23366061 integer inequalities.
+H=12   121 trees   (m,zL,zR)=(17,60,67)+n*(116,626,626) for (5n,7n)
+Cylinders s=6..600   one circuit   winding 1
+1295 additional trees   103 rows at most   all increments matched
+H=2k+1   a=9/8   q=-15/128   r=-45/1024   0.979473498930 <= A <= 0.979473498931
+H=2k+2   a=5/8   q=9/128   r=-1/1024   2.366942168286 <= A <= 2.366942168287

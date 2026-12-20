@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 106｜一欄走兩次</title>
+<style>
+:root{--ink:#132e38;--sub:#48636c;--paper:#f5f4ed;--line:#d0dbd8;--teal:#006052;--blue:#1853a0;--ochre:#a94c00}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:24px clamp(10px,3vw,36px) 56px;margin:auto}
+header,nav,.line,.legend,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}header,.line{justify-content:space-between}
+header,footer,.legend{color:var(--sub);font-size:.9rem}a,header strong{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.7rem,4.1vw,2.45rem);line-height:1.2;margin:20px 0 12px}button,select{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #9eb5b5;border-radius:8px;background:white;padding:6px 12px}
+button{font-weight:650}button[aria-pressed=true],button:hover{color:white;background:var(--teal);border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #b55111;outline-offset:3px}nav{gap:7px}p{margin:10px 0}
+article{padding:clamp(10px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin:15px 0}
+.help{color:var(--sub);font-size:.92rem}
+#story{font-size:1.03rem;max-width:53em;margin:14px 0}
+.seek{display:flex;align-items:center;gap:10px}input{min-width:30px;flex:1;accent-color:var(--teal);cursor:pointer}
+.seek button{padding:4px 11px}output{font-weight:760;color:var(--teal);min-width:86px}
+.legend{padding:10px 0 2px;gap:6px 14px}.legend span:before{display:inline-block;content:"";width:.72em;height:.72em;border-radius:2px;background:var(--swatch);margin-right:.42em}
+
+h2{font-size:1.2rem;margin:0 0 12px}.cards{display:grid;grid-template-columns:1.25fr 1fr;gap:24px}
+nav button,button.prev{font-size:.93rem}h1{letter-spacing:.01em}header{align-items:center}
+.eyebrow{font-size:.84rem;font-weight:750;color:var(--teal);letter-spacing:.065em;margin:0 0 3px}
+svg{width:100%;display:block;font-family:system-ui,sans-serif}#routes{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}
+#paper{border-radius:12px;background:#f2f7f5;padding:9px 2px}
+#paper svg{cursor:pointer;user-select:none}
+.racks{display:flex;gap:6px;margin-top:12px;flex-wrap:wrap}.racks span{min-width:74px;flex:1;padding:8px 10px;border-radius:8px;background:#f0f4f2;font-size:.85rem;color:var(--sub)}
+.racks b{font-size:1.32rem;color:var(--ink);display:block}
+.answer{background:#fff1da;border-radius:9px;padding:12px 14px;color:#67340e;margin:14px 0;min-height:78px}
+#time{font-weight:650}#bill{font-weight:750;margin:14px 0 0}#rule{font-size:.91rem;color:var(--sub);margin:7px 0 2px}
+#cols{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px}
+#cols button{padding:4px 0;border-radius:5px;font-size:.83rem}
+.chart{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,.82fr);gap:28px;align-items:center}
+#values{display:grid;gap:12px}
+.reading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:0 6px;font-size:.92rem}
+.reading b{font-size:1.2rem}
+.bar{display:block;position:relative;margin-top:3px;border-radius:4px;height:10px;background:#edf1f1}
+.bar i{display:block;background:currentColor;height:100%;border-radius:4px}
+#delta{font-size:.93rem;color:var(--sub);line-height:1.55}
+sup{line-height:1}.side{padding:3px 0}footer{justify-content:space-between}
+@media(max-width:800px){.cards,.chart{grid-template-columns:1fr;gap:18px}.racks b{font-size:1.2rem}.answer{min-height:0}.cards h2{margin-bottom:8px}main{padding-top:14px}h1{font-size:1.65rem}}
+@media(max-width:430px){nav button{padding:6px 8px}.seek button{padding:4px 8px}main{padding:12px 8px 32px}.racks span{padding:7px 6px}.seek{gap:6px}#routes button{font-size:.85rem}}
+</style>
+<main>
+<header><strong>糰子大家族　106</strong><nav><a href="../../../index.html">互動圖集</a> · <a href="../proofs.md#fern">證明</a> · <a href="report.txt">驗算表</a></nav></header>
+<h1>一欄走兩次，能多算多少空間？</h1>
+<p id="story">路要從左邊走到右邊。挑一欄，找找路線第一次、最後一次踩到那欄的地方。兩個位置不同，這一欄就能多算一格。</p>
+<article class="cards">
+<section>
+<nav id="routes" aria-label="選擇橫穿路"><button>折回再前進</button><button>階梯</button><button>一直走</button></nav>
+<div id="paper"><svg id="map" viewBox="0 0 522 338" role="img" aria-label="選中的橫穿路，數字為步數"></svg></div>
+<div class="legend"><span style="--swatch:var(--teal)">首次</span><span style="--swatch:var(--ochre)">末次</span><span style="--swatch:var(--blue)">只有一次</span>　數字為步數</div>
+</section>
+<section class="side">
+<p class="eyebrow">01　選一欄</p><h2 id="colname"></h2>
+<div id="cols" role="group" aria-label="欄號"></div>
+<div class="answer" aria-live="polite"><div id="time"></div><div id="what"></div></div>
+<p>路格本身占一格，另外向兩側各借四分之一格。若整欄只走一次，這裡一定是水平直行，可以再向上下各借四分之一格。</p>
+<div class="racks"><span>路格數<b id="v"></b></span><span>走過多次的欄<b id="twice"></b></span><span>橫穿費用<b id="occupied"></b></span></div>
+<p id="bill"></p><p id="rule">把路的兩端想成繼續向外直走。橫穿費用每欄只看首次和末次。連其餘路格也要算時，改用下方的全部費用。</p>
+<p id="whole"></p>
+</section>
+</article>
+<article>
+<p class="eyebrow">02　把整條長廊拉高或壓低</p>
+<h2>高約為寬度自然對數的幾倍？</h2>
+<div class="chart">
+<div>
+<div class="seek"><button id="back" aria-label="降低係數">−</button><input type="range" id="height" aria-label="高度係數" min="5" max="43" value="10"><button id="next" aria-label="提高係數">＋</button><output for="height" id="coef"></output></div>
+<svg id="plot" viewBox="0 0 510 245" role="img" aria-label="高度係數對全盤密度的影響"></svg>
+</div>
+<div><div id="values" aria-live="polite"></div><p id="delta"></p></div>
+</div>
+<p class="help">三條線均以全部格子為分母，橫軸是高度係數。點與點之間只連線示意。上下界引用不同的正方形估計，不能直接相除來算 85.29%。第一張圖幫你了解計費，切換路線不影響全體盤面的界。</p>
+</article>
+<footer><a href="../weir/weir.html">比較單次橫穿的估計</a><a href="../../passage/twins/twins.html">自己排一對共用等待路</a></footer>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), svgNS="http://www.w3.org/2000/svg";
+function draw(parent,type,attrs,content){
+  const el=document.createElementNS(svgNS,type);
+  for(const [k,v] of Object.entries(attrs))el.setAttribute(k,v);
+  if(content!==undefined)el.textContent=content;
+  parent.appendChild(el);return el;
+}
+const paths=[
+  [[0,2],[1,2],[2,2],[3,2],[4,2],[5,2],[5,1],[6,1],[6,0],[7,0],[8,0],[8,1],[8,2],[7,2],[7,3],[6,3],[6,4],[6,5],[7,5],[8,5],[8,4],[9,4]],
+  [[0,0],[1,0],[1,1],[2,1],[2,2],[3,2],[3,3],[4,3],[4,4],[5,4],[5,5],[6,5],[7,5],[8,5],[9,5]],
+  Array.from({length:10},(_,j)=>[j,2])
+];
+let route=0,col=6;
+const teal="#006052",blue="#1853a0",ochre="#a94c00",ink="#15333a",pale="#d9e8e6";
+function buttonGroup(group,i){
+  [...group.children].forEach((b,j)=>b.setAttribute("aria-pressed",String(i===j)));
+}
+
+function showPath(){
+  const points=paths[route],map=$("map");
+  map.replaceChildren();
+  buttonGroup($("routes"),route);buttonGroup($("cols"),col);
+  const X=x=>54+46*x,Y=y=>37+46*y;
+  const visits=Array.from({length:10},()=>[]);
+  points.forEach(([x,y],i)=>visits[x].push(i));
+  const sel=visits[col],f=sel[0],l=sel.at(-1),both=f!==l;
+  const D=visits.filter(b=>b.length>1).length;
+  for(let i=0;i<10;i++){
+    if(i===col)draw(map,"rect",{x:X(i)-22,y:4,width:44,height:322,fill:"#ffe4a6",rx:9});
+    for(let j=0;j<6;j++)draw(map,"rect",{x:X(i)-20,y:Y(j)-20,width:40,height:40,rx:6,fill:i===col?"#fff6df":"white",stroke:i===col?"#d4a34d":pale});
+    draw(map,"text",{x:X(i),y:312,"font-size":17,"text-anchor":"middle","font-weight":i===col?800:500,fill:i===col?"#703b04":"#4d696f"},i+1);
+  }
+  const track=[[ -1,points[0][1]],...points,[10,points.at(-1)[1]]];
+  draw(map,"polyline",{points:track.map(([x,y])=>X(x)+","+Y(y)).join(" "),stroke:"#5e8788","stroke-width":9,"stroke-linejoin":"round","stroke-linecap":"round",fill:"none"});
+  const cy=Y(points.at(-1)[1]);
+  draw(map,"path",{d:`M504 ${cy-9}l14 9 -14 9Z`,fill:"#5e8788"});
+  points.forEach(([x,y],i)=>{
+    const on=i===f||i===l;
+    const color=on?both?(i===f?teal:ochre):blue:"#ccdfdf";
+    draw(map,"rect",{x:X(x)-18,y:Y(y)-18,rx:9,width:36,height:36,fill:color});
+    draw(map,"text",{x:X(x),y:Y(y)+6,fill:on?"white":ink,"font-weight":700,"font-size":17,"text-anchor":"middle"},i+1);
+  });
+  $("colname").textContent=`第 ${col+1} 欄 · 走過 ${sel.length} 格`;
+  $("time").textContent=both?`第一次在第 ${f+1} 步，最後在第 ${l+1} 步。`:`第 ${f+1} 步穿過，之後不再走回來。`;
+  $("what").textContent=both?"兩點各收 1.5 格，橫穿費用為 3 格。":"只過一次，橫穿費用為 2 格。";
+  $("v").textContent=points.length;
+  $("twice").textContent=D;
+  $("occupied").textContent=20+D;
+  $("bill").textContent=`橫穿　2 × ${10-D} ＋ 3 × ${D} ＝ ${20+D} 格`;
+  $("whole").textContent=`全部　1.5 × ${points.length} ＋ 0.5 × ${10-D} ＝ ${1.5*points.length+.5*(10-D)} 格`;
+}
+function pick(j){col=Math.max(0,Math.min(9,j));showPath()}
+for(let i=0;i<10;i++){
+  const b=document.createElement("button");b.textContent=i+1;b.onclick=()=>pick(i);$("cols").appendChild(b);
+}
+$("map").onclick=e=>{
+ const p=new DOMPoint(e.clientX,e.clientY).matrixTransform($("map").getScreenCTM().inverse());
+ pick(Math.floor((p.x-31)/46));
+};
+[...$("routes").children].forEach((b,j)=>b.onclick=()=>{route=j;if(j===1)col=3;else if(j===0)col=6;showPath()});
+$("cols").onkeydown=e=>{
+ if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+   e.preventDefault();const focus=[...$("cols").children].indexOf(e.target);
+   pick((focus<0?col:focus)+(e.key==="ArrowRight"?1:-1));$("cols").children[col].focus();
+ }
+};
+const series=[
+["0.5","0.000000004161","0.000000005090","0.000000005255"],
+["0.6","0.000132925349","0.000162319734","0.000167578902"],
+["0.7","0.009516280188","0.011600878932","0.011976729495"],
+["0.8","0.083701468604","0.101854468826","0.105154364904"],
+["0.9","0.298489387234","0.362584792943","0.374331010866"],
+["1.0","0.676665364970","0.820588369167","0.847171476472"],
+["1.1","1.190187606914","1.441077734162","1.487756712575"],
+["1.2","1.794118785051","2.169198679466","2.239449730890"],
+["1.3","2.447306866785","2.955080883517","3.050741632990"],
+["1.4","3.118735268082","3.761368989980","3.883044453647"],
+["1.5","3.787264336050","4.562783661172","4.710236788220"],
+["1.6","4.439454912814","5.343372997024","5.515848480462"],
+["1.7","5.067330749132","6.093795836535","6.290192277225"],
+["1.8","5.666602438775","6.809094085753","7.028207714220"],
+["1.9","6.235389848839","7.487224639998","7.727701760723"],
+["2.0","6.773345216070","8.127918518310","8.388475388375"],
+["2.1","7.281066213443","8.732009726932","9.011410705832"],
+["2.2","7.759709113196","9.301023177521","9.598005893150"],
+["2.3","8.210736799721","9.836754845702","10.150217294094"],
+["2.4","8.635756556246","10.341229885915","10.670107933142"],
+["2.5","9.036417219582","10.816469599951","11.159780440566"],
+["2.6","9.414345426803","11.264469364682","11.621287904156"],
+["2.7","9.771107500607","11.687114215482","12.056599188037"],
+["2.8","10.108188062672","12.086236823887","12.467384694984"],
+["2.9","10.426979474608","12.463494807801","12.854961730267"],
+["3.0","10.728778199282","12.820490137083","13.220987944045"],
+["3.1","11.014785496622","13.158626700188","13.567063459183"],
+["3.2","11.286110745692","13.479285261612","13.894512682206"],
+["3.3","11.543776269229","13.783654263672","14.203414993519"],
+["3.4","11.788722926664","14.072896816747","14.495068121214"],
+["3.5","12.021816001966","14.348022581492","14.770888175732"],
+["3.6","12.243851086546","14.610009592612","15.032100187341"],
+["3.7","12.455559773289","14.859667693005","15.279855682369"],
+["3.8","12.657615054761","15.097853290108","15.515071437619"],
+["3.9","12.850636369286","15.325288997601","15.738744672861"],
+["4.0","13.035194271640","15.542665659722","15.951443765095"],
+["4.1","13.211814726179","15.750590614020","16.153767291854"],
+["4.2","13.380983033289","15.949692955432","16.346456364958"],
+["4.3","13.543147407817","16.140508592528","16.530183155592"]
+];
+function display(raw,up){
+  const digits=+raw>=0.001?6:12;
+  const v=BigInt(raw.replace(".","")),m=10n**BigInt(12-digits);
+  const s=((v+(up?m-1n:0n))/m).toString().padStart(digits+1,"0");
+  return s.slice(0,-digits)+"."+s.slice(-digits)+"%";
+}
+function chart(){
+  const k=+$("height").value-5,row=series[k],g=$("plot");
+  g.replaceChildren();
+  $("coef").textContent="c = "+row[0];
+  $("back").disabled=k===0;$("next").disabled=k===38;
+  const X=i=>54+i*443/38,Y=v=>209-v*10;
+  for(let j=0;j<=4;j++){
+    const y=Y(j*5);
+    draw(g,"line",{x1:51,y1:y,x2:499,y2:y,stroke:"#d8e3e2"});
+    draw(g,"text",{x:45,y:y+5,"text-anchor":"end","font-size":15,fill:ink},j*5+"%");
+  }
+  for(const i of [0,5,15,25,35]){
+    draw(g,"text",{x:X(i),y:234,"text-anchor":"middle","font-size":15,fill:ink},series[i][0]);
+  }
+  draw(g,"line",{x1:X(k),x2:X(k),y1:8,y2:210,stroke:"#746942","stroke-dasharray":"4 3"});
+  $("values").replaceChildren();
+  for(const [j,label,color] of [[3,"單次橫穿上界",ochre],[2,"兩次橫穿上界",blue],[1,"共用構造下界",teal]]){
+    draw(g,"polyline",{points:series.map((q,i)=>X(i)+","+Y(q[j])).join(" "),fill:"none",stroke:color,"stroke-width":j===3?2:3,"stroke-dasharray":j===3?"5 3":"none"});
+    draw(g,"circle",{cx:X(k),cy:Y(row[j]),r:4,fill:color,stroke:"white","stroke-width":1});
+    const slot=document.createElement("div");
+    slot.style.color=color;
+    slot.innerHTML=`<div class="reading">${label}<b>${display(row[j],j!==1)}</b></div><div class="bar"><i style="width:${100*row[j]/row[3]}%"></i></div>`;
+    $("values").appendChild(slot);
+  }
+  const decrease=100*(1-row[2]/row[3]);
+  $("delta").textContent=`計入第二次橫穿後，上界降低約 ${decrease.toFixed(2)}%。橫條以單次橫穿的上界為滿格。`;
+}
+$("height").oninput=chart;
+$("back").onclick=()=>{$("height").stepDown();chart()};
+$("next").onclick=()=>{$("height").stepUp();chart()};
+showPath();chart();
+</script>
+</html>

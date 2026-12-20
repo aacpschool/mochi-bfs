@@ -31,15 +31,15 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
 </head>
 <body>
 <header>
-<div><small>MOCHI BFS　 /　42 份離線互動圖</small>
+<div><small>MOCHI BFS　 /　90 份離線互動圖</small>
 <h1>糰子大家族</h1>
 <p>選一張圖，看看從同一個起點出發的路徑，如何讓遠方的糰子同時出現。</p></div>
 <svg viewBox="0 0 100 156" role="img" aria-label="範例盤面有三個距離層，格數依序為一、三、五">
 <circle cx="20" cy="18" r="12" fill="#80b49b"/><circle cx="50" cy="18" r="4" fill="#e4e4da"/><circle cx="80" cy="18" r="4" fill="#e4e4da"/><circle cx="20" cy="48" r="12" fill="#156756"/><circle cx="50" cy="48" r="12" fill="#80b49b"/><circle cx="80" cy="48" r="4" fill="#e4e4da"/><circle cx="20" cy="78" r="12" fill="#b45124"/><circle cx="50" cy="78" r="12" fill="#156756"/><circle cx="80" cy="78" r="12" fill="#80b49b"/><circle cx="20" cy="108" r="12" fill="#156756"/><circle cx="50" cy="108" r="12" fill="#80b49b"/><circle cx="80" cy="108" r="4" fill="#e4e4da"/><circle cx="20" cy="138" r="12" fill="#80b49b"/><circle cx="50" cy="138" r="4" fill="#e4e4da"/><circle cx="80" cy="138" r="4" fill="#e4e4da"/>
 </svg></header>
 <nav aria-label="篩選互動圖"><label for="q">搜尋</label>
-<input id="q" type="search" placeholder="輸入編號、題名、目錄或關鍵字" autocomplete="off">
-<button id="clear">清除</button><output id="count" aria-live="polite">42 / 42</output></nav>
+<input id="q" type="search" placeholder="輸入篇號、段號、目錄或關鍵字" autocomplete="off">
+<button id="clear">清除</button><output id="count" aria-live="polite">90 / 90</output></nav>
 <main>
 <section><h2>極限、長寬與指定回合</h2>
 <div class="grid">
@@ -48,6 +48,27 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
 <a class="card" href="studies/crossings/explore.html"><span class="tag">013 crossings<span> ↗</span></span><strong>短邊要多長，角落起點才能達到最佳密度？</strong></a>
 <a class="card" href="studies/late/explore.html"><span class="tag">031 late<span> ↗</span></span><strong>等到面積的一半那麼多步，還能同時吃到多少顆？</strong></a>
 <a class="card" href="studies/branches/explore.html"><span class="tag">032 branches<span> ↗</span></span><strong>可以指定最長的每一條路嗎？</strong></a>
+<a class="card" id="branching" href="studies/branching/grove/grove.html"><span class="tag">103B branching<span> ↗</span></span><strong>八百格跑去哪裡了？</strong></a>
+<a class="card" href="studies/branching/fir/fir.html"><span class="tag">103C branching<span> ↗</span></span><strong>從葉子接回樹根</strong></a>
+<a class="card" href="studies/branching/chime/chime.html"><span class="tag">103D branching<span> ↗</span></span><strong>重疊的十六格給誰？</strong></a>
+<a class="card" href="studies/branching/turn/turn.html"><span class="tag">103E branching<span> ↗</span></span><strong>走到底，還是折返？</strong></a>
+<a class="card" id="passage" href="studies/passage/horizon/horizon.html"><span class="tag">104A passage<span> ↗</span></span><strong>長廊裡能放多少糰子？</strong></a>
+<a class="card" href="studies/passage/twins/twins.html"><span class="tag">104C passage<span> ↗</span></span><strong>分開前一起等</strong></a>
+<a class="card" href="studies/passage/valley/valley.html"><span class="tag">104D passage<span> ↗</span></span><strong>一段路，兩側空隙</strong></a>
+<a class="card" id="heights" href="studies/heights/bank/bank.html"><span class="tag">105A heights<span> ↗</span></span><strong>四排的回頭路</strong></a>
+<a class="card" href="studies/heights/loom/loom.html"><span class="tag">105B heights<span> ↗</span></span><strong>一段路，兩個晚到的出口</strong></a>
+<a class="card" href="studies/heights/hem/hem.html"><span class="tag">105C heights<span> ↗</span></span><strong>每六欄多繞兩步</strong></a>
+<a class="card" href="studies/heights/shade/shade.html"><span class="tag">105D heights<span> ↗</span></span><strong>拆掉這面牆，會早到幾步？</strong></a>
+<a class="card" href="studies/heights/snake/snake.html"><span class="tag">105E heights<span> ↗</span></span><strong>最後一顆，可以等多久？</strong></a>
+<a class="card" href="studies/heights/frost/frost.html"><span class="tag">105F heights<span> ↗</span></span><strong>只比最晚提前幾步，能吃到幾顆？</strong></a>
+<a class="card" href="studies/heights/harp/harp.html"><span class="tag">105G heights<span> ↗</span></span><strong>窄長廊的最後一顆</strong></a>
+<a class="card" href="studies/heights/haze/haze.html"><span class="tag">105H heights<span> ↗</span></span><strong>繞過兩頭，再一起出發</strong></a>
+<a class="card" href="studies/heights/sand/sand.html"><span class="tag">105I heights<span> ↗</span></span><strong>每多開一格，兩頭多等多久？</strong></a>
+<a class="card" id="logarithm" href="studies/logarithm/ribbon/ribbon.html"><span class="tag">106A logarithm<span> ↗</span></span><strong>路格不算面積，能換到更高的密度嗎？</strong></a>
+<a class="card" href="studies/logarithm/veil/veil.html"><span class="tag">106C logarithm<span> ↗</span></span><strong>長廊裡還能進步多少？</strong></a>
+<a class="card" href="studies/logarithm/chord/chord.html"><span class="tag">106D logarithm<span> ↗</span></span><strong>一棵樹的三種速度</strong></a>
+<a class="card" href="studies/logarithm/weir/weir.html"><span class="tag">106E logarithm<span> ↗</span></span><strong>共用等待路，保住五分之六</strong></a>
+<a class="card" href="studies/logarithm/fern/fern.html"><span class="tag">106I logarithm<span> ↗</span></span><strong>一欄走兩次</strong></a>
 </div></section>
 <section><h2>構造與下界</h2>
 <div class="grid">
@@ -58,7 +79,20 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
 <a class="card" href="studies/flex/explore.html"><span class="tag">038 flex<span>原賽大盤 ↗</span></span><strong>原賽限制內突破五分之一</strong></a>
 <a class="card" href="studies/seam/one-more.html"><span class="tag">040 seam<span> ↗</span></span><strong>多一顆，突破 20.27%</strong></a>
 <a class="card" href="studies/summit/compare.html"><span class="tag">076 summit<span> ↗</span></span><strong>同樣 79 顆，快兩回合有什麼用？</strong></a>
-<a class="card" href="studies/crest/crest.html"><span class="tag">091 crest<span>目前下界 ↗</span></span><strong>從多 4 顆開始，557 次刷新紀錄</strong></a>
+<a class="card" href="studies/crest/crest.html"><span class="tag">091 crest<span> ↗</span></span><strong>從多 4 顆開始，557 次刷新紀錄</strong></a>
+<a class="card" id="assembly" href="studies/assembly/braid/braid.html"><span class="tag">099A assembly<span> ↗</span></span><strong>第 256 回合的兩個分岔</strong></a>
+<a class="card" href="studies/assembly/ridge/ridge.html"><span class="tag">099B assembly<span> ↗</span></span><strong>寬 20 的八組滿分條件</strong></a>
+<a class="card" href="studies/assembly/shift/shift.html"><span class="tag">099C assembly<span> ↗</span></span><strong>第 271 顆藏在哪裡？</strong></a>
+<a class="card" href="studies/assembly/twenty/twenty.html"><span class="tag">099D assembly<span> ↗</span></span><strong>第 20 格要開在哪裡？</strong></a>
+<a class="card" href="studies/assembly/maple/maple.html"><span class="tag">099F assembly<span> ↗</span></span><strong>同一批糰子，能晚兩步吃嗎？</strong></a>
+<a class="card" href="studies/assembly/acorn/acorn.html"><span class="tag">099G assembly<span>目前下界 ↗</span></span><strong>第 152 兆顆在哪裡？</strong></a>
+<a class="card" id="exits" href="studies/exits/ash/ash.html"><span class="tag">102A exits<span> ↗</span></span><strong>換幾顆才走得出去？</strong></a>
+<a class="card" href="studies/exits/elbow/elbow.html"><span class="tag">102B exits<span> ↗</span></span><strong>兩個開關，八種延遲法</strong></a>
+<a class="card" href="studies/exits/ports/ports.html"><span class="tag">102C exits<span> ↗</span></span><strong>多開一個出口，能多幾顆？</strong></a>
+<a class="card" href="studies/exits/spur/spur.html"><span class="tag">102D exits<span> ↗</span></span><strong>前一步有 81 種，下一步只剩一種</strong></a>
+<a class="card" href="studies/exits/dial/dial.html"><span class="tag">102E exits<span> ↗</span></span><strong>末層的圈，開局的鐘</strong></a>
+<a class="card" href="studies/exits/nectar/nectar.html"><span class="tag">102F exits<span> ↗</span></span><strong>多走一步，鏡射還管用嗎？</strong></a>
+<a class="card" href="studies/exits/quilt/quilt.html"><span class="tag">102G exits<span> ↗</span></span><strong>剪下 100 格，換掉整張盤的時間</strong></a>
 </div></section>
 <section><h2>上界的局部限制與分支</h2>
 <div class="grid">
@@ -67,7 +101,10 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
 <section><h2>上界的整數驗證</h2>
 <div class="grid">
 <a class="card" href="studies/cycles/cycles.html"><span class="tag">043 cycles<span> ↗</span></span><strong>第二條路算幾次？</strong></a>
-<a class="card" href="studies/nook/nook.html"><span class="tag">090 nook<span>目前上界 ↗</span></span><strong>缺一角，還能算幾分？</strong></a>
+<a class="card" href="studies/nook/nook.html"><span class="tag">090 nook<span> ↗</span></span><strong>缺一角，還能算幾分？</strong></a>
+<a class="card" id="panes" href="studies/panes/lock.html"><span class="tag">098 panes<span> ↗</span></span><strong>為什麼只吃得到七顆？</strong></a>
+<a class="card" href="studies/panes/ripple.html"><span class="tag">098 panes<span> ↗</span></span><strong>最近的兩個角</strong></a>
+<a class="card" href="studies/panes/sieve.html"><span class="tag">098 panes<span>目前上界 ↗</span></span><strong>六顆糰子，四個入口</strong></a>
 </div></section>
 <section><h2>接縫與倒數幾步</h2>
 <div class="grid">
@@ -102,6 +139,17 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding-top:14px;font-si
 <a class="card" href="studies/wharf/wharf.html"><span class="tag">092 wharf<span> ↗</span></span><strong>多讓 31 格，換到 35 個新位置</strong></a>
 <a class="card" href="studies/lantern/lantern.html"><span class="tag">093 lantern<span> ↗</span></span><strong>少一個指定位置，最後少幾顆？</strong></a>
 <a class="card" href="studies/ford/ford.html"><span class="tag">094 ford<span> ↗</span></span><strong>69 顆新糰子，兩條相反的路</strong></a>
+<a class="card" id="frontiers" href="studies/frontiers/mosaic/mosaic.html"><span class="tag">100B frontiers<span> ↗</span></span><strong>改一格，還能吃到 64 顆嗎？</strong></a>
+<a class="card" href="studies/frontiers/pier/pier.html"><span class="tag">100C frontiers<span> ↗</span></span><strong>同樣 69 新，為什麼差兩顆？</strong></a>
+<a class="card" href="studies/frontiers/dusk/dusk.html"><span class="tag">100D frontiers<span> ↗</span></span><strong>第 99 顆從哪裡來？</strong></a>
+<a class="card" href="studies/frontiers/mist/mist.html"><span class="tag">100E frontiers<span> ↗</span></span><strong>新位置和舊位置，能怎麼配？</strong></a>
+<a class="card" href="studies/frontiers/bloom/bloom.html"><span class="tag">100F frontiers<span> ↗</span></span><strong>同樣 100 顆，有幾種末層？</strong></a>
+<a class="card" href="studies/frontiers/ember/ember.html"><span class="tag">100G frontiers<span> ↗</span></span><strong>從末層找到每一張盤</strong></a>
+<a class="card" id="rewire" href="studies/rewire/gate/gate.html"><span class="tag">101A rewire<span> ↗</span></span><strong>一次一格，能走到另一張盤嗎？</strong></a>
+<a class="card" href="studies/rewire/leap/leap.html"><span class="tag">101B rewire<span> ↗</span></span><strong>跨過 67 格</strong></a>
+<a class="card" href="studies/rewire/stem/stem.html"><span class="tag">101C rewire<span> ↗</span></span><strong>四張、九張、十二張</strong></a>
+<a class="card" href="studies/rewire/willow/willow.html"><span class="tag">101D rewire<span> ↗</span></span><strong>少留一顆，少改五格</strong></a>
+<a class="card" href="studies/rewire/marsh/marsh.html"><span class="tag">101E rewire<span> ↗</span></span><strong>四種路標，六條捷徑</strong></a>
 </div></section>
 <section><h2>固定目標的同步路網與模組</h2>
 <div class="grid">
@@ -119,7 +167,8 @@ function filter(){
     const before=n;
     const heading=group.querySelector('h2').textContent;
     for(const card of group.querySelectorAll('.card')){
-      card.hidden=!(heading+' '+card.textContent).toLowerCase().includes(query);
+      const text = [heading, card.textContent, card.getAttribute('href')].join(' ');
+      card.hidden = !text.toLowerCase().includes(query);
       if(!card.hidden)n++;
     }
     group.hidden=before===n;

@@ -1,0 +1,10 @@
+height accepted tight shared-shortfall fails-without-extension
+1 1 0 0 0
+2 2 0 0 0
+3 20 0 0 0
+4 171 0 0 0
+5 1505 0 1 0
+6 13109 0 8 0
+7 113515 0 82 16
+8 977499 0 790 264
+9 8377257 0 7419 3257

@@ -2,7 +2,7 @@
 
 [首頁](README.md) · [研究年表](studies/00-timeline/README.md) · [待解問題](OPEN_PROBLEMS.md) · [重現方式](REPRODUCE.md) · [離線互動圖集](index.html)
 
-共 95 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
+共 104 篇研究紀錄及 2 份補充構造。各主題內依年表排序。點編號回到年表，點篇名讀原文，點目錄找程式與資料。文章中的「目前」指該篇寫作時的進度。
 
 ## 01 極限、長寬與指定回合
 
@@ -22,6 +22,10 @@
 | [030](studies/00-timeline/README.md#s030) | [相鄰時間差多兩步，外框就從對數厚度變成線性厚度](studies/relay/README.md) | [relay](studies/relay/) | — |
 | [031](studies/00-timeline/README.md#s031) | [等到面積的一半那麼多步，還能同時吃到多少顆？](studies/late/README.md) | [late](studies/late/) | [互動圖](studies/late/explore.html) |
 | [032](studies/00-timeline/README.md#s032) | [可以指定最長的每一條路嗎？](studies/branches/README.md) | [branches](studies/branches/) | [互動圖](studies/branches/explore.html) |
+| [103](studies/00-timeline/README.md#s103) | [同時抵達一批目標，分岔要花多少路？](studies/branching/README.md) | [branching](studies/branching/) | [4 張互動圖](index.html#branching) |
+| [104](studies/00-timeline/README.md#s104) | [兩個出口共用一條路，極窄長廊還能吃多少？](studies/passage/README.md) | [passage](studies/passage/) | [3 張互動圖](index.html#passage) |
+| [105](studies/00-timeline/README.md#s105) | [固定高度的峰值，從最佳回合到最後一顆](studies/heights/README.md) | [heights](studies/heights/) | [9 張互動圖](index.html#heights) |
+| [106](studies/00-timeline/README.md#s106) | [高度跟著對數長，接線還能省多少？](studies/logarithm/README.md) | [logarithm](studies/logarithm/) | [5 張互動圖](index.html#logarithm) |
 
 ## 02 構造與下界
 
@@ -43,6 +47,8 @@
 | [041](studies/00-timeline/README.md#s041) | [第 54 顆在哪裡？](studies/pivot/README.md) | [pivot](studies/pivot/) | — |
 | [076](studies/00-timeline/README.md#s076) | [同樣 79 顆，快兩回合有什麼用？](studies/summit/README.md) | [summit](studies/summit/) | [互動圖](studies/summit/compare.html) |
 | [091](studies/00-timeline/README.md#s091) | [從多 4 顆開始，557 次刷新紀錄](studies/crest/README.md) | [crest](studies/crest/) | [互動圖](studies/crest/crest.html) |
+| [099](studies/00-timeline/README.md#s099) | [接縫錯開兩格，從第 281 顆到第 152 兆顆](studies/assembly/README.md) | [assembly](studies/assembly/) | [6 張互動圖](index.html#assembly) |
+| [102](studies/00-timeline/README.md#s102) | [四個出口，兩種時間，296 種滿分末層](studies/exits/README.md) | [exits](studies/exits/) | [7 張互動圖](index.html#exits) |
 
 ## 03 上界的局部限制與分支
 
@@ -80,6 +86,7 @@
 | [055](studies/00-timeline/README.md#s055) | [倒數第 21 步，怎麼看見較遠的路？](studies/stone/README.md) | [stone](studies/stone/) | — |
 | [088](studies/00-timeline/README.md#s088) | [把高分的窗再拼兩次](studies/loft/README.md) | [loft](studies/loft/) | — |
 | [090](studies/00-timeline/README.md#s090) | [缺一角，還能算幾分？](studies/nook/README.md) | [nook](studies/nook/) | [互動圖](studies/nook/nook.html) |
+| [098](studies/00-timeline/README.md#s098) | [最短路的最後三步，把全域上界壓到 22.97% 以下](studies/panes/README.md) | [panes](studies/panes/) | [3 張互動圖](index.html#panes) |
 
 ## 05 接縫與倒數幾步
 
@@ -130,6 +137,8 @@
 | [092](studies/00-timeline/README.md#s092) | [多讓 31 格，換到 35 個新位置](studies/wharf/README.md) | [wharf](studies/wharf/) | [互動圖](studies/wharf/wharf.html) |
 | [093](studies/00-timeline/README.md#s093) | [少一個指定位置，最後少幾顆？](studies/lantern/README.md) | [lantern](studies/lantern/) | [互動圖](studies/lantern/lantern.html) |
 | [094](studies/00-timeline/README.md#s094) | [69 顆新糰子，兩條相反的路](studies/ford/README.md) | [ford](studies/ford/) | [互動圖](studies/ford/ford.html) |
+| [100](studies/00-timeline/README.md#s100) | [第 38 回合的完整得分表](studies/frontiers/README.md) | [frontiers](studies/frontiers/) | [6 張互動圖](index.html#frontiers) |
+| [101](studies/00-timeline/README.md#s101) | [滿分迷宮之間，最難的一步要改幾格？](studies/rewire/README.md) | [rewire](studies/rewire/) | [5 張互動圖](index.html#rewire) |
 
 ## 08 研究紀錄
 

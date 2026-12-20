@@ -1,0 +1,5 @@
+reduced boards 821 deleted 57805 real terminals 5781 virtual terminals 16598
+non-root windows 108150 small diagrams 432600
+large windows 91508
+full 87348 exact 56571 certificate 0 partial 349392
+seven full 85545 partial 513270 exact 373061 rejected 11

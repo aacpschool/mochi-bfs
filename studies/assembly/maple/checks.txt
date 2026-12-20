@@ -1,0 +1,34 @@
+inputs twenty 7 crest 2519 6
+mask 2046 original at 53 281 at 55 0 all at 53 281
+mask 2030 original at 53 150 at 55 131 all at 53 199
+mask 1982 original at 53 131 at 55 150 all at 53 188
+mask 1966 original at 53 0 at 55 281 all at 53 106
+targets 281 high 171 common 53 55 57
+conflict 57 (11, -3) (17, 9) 5 10
+fixed 244 extra [((21, 1), 27), ((41, 15), None)]
+distance 53 gates 16 20 20 targets 131 150
+conflict 55 (11, -3) (25, -11) 1 1
+fixed 243 extra [((17, 3), 33), ((41, 15), None)]
+distance 55 gates 16 22 22 targets 131 150
+masks 281 [(53, 64), (55, 22)]
+switch [(2, 14), (3, 91), (4, 253), (5, 391), (6, 365), (7, 209), (8, 71), (9, 13), (10, 1)] from 94 cost 6 best 749 998 1466
+targets 272 high 164 common 55 57
+conflict 57 (11, -3) (13, 11) 1 1
+conflict 55 (11, -3) (25, -11) 1 1
+fixed 236 extra [((1, 3), None)]
+distance 55 gates 16 22 22 targets 131 141
+masks 272 [(55, 9)]
+leaves 21 copies 524288 selected 134471 143712 103685
+search 21 leaves 16 steps 11018 8132 19079 146067138
+maple replay
+W 11018 B 8132 nodes 330
+0 w 11018 b 8132 c 8132 cells 60694971 D 19079 F 18262302
+1 w 11016 b 8132 c 8132 cells 60678492 D 19079 F 18258976
+2 w 11018 b 8130 c 8132 cells 60690149 D 19079 F 18260049
+3 w 11016 b 8130 c 8132 cells 60674116 D 19079 F 18256740
+4 w 11018 b 8132 c 8130 cells 60690175 D 19079 F 18260049
+5 w 11016 b 8132 c 8130 cells 60673771 D 19079 F 18256735
+6 w 11018 b 8130 c 8130 cells 60686100 D 19079 F 18257797
+7 w 11016 b 8130 c 8130 cells 60669466 D 19079 F 18254490
+total 146067138 area 716787008
+lower 10433367/51199072

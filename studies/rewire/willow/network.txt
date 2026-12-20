@@ -1,0 +1,28 @@
+pieces 31 1624
+groups 31 1 40 16
+groups 31 2 8 8
+groups 31 3 4 4
+groups 31 4 4 4
+groups 31 5 2 2
+groups 31 6 2 2
+groups 31 7 1 1
+pieces 35 8252
+groups 35 1 1290 18
+groups 35 2 460 16
+groups 35 3 43 8
+groups 35 4 39 6
+groups 35 5 35 6
+groups 35 6 28 5
+groups 35 7 21 2
+groups 35 8 16 2
+groups 35 9 16 2
+groups 35 10 8 2
+groups 35 11 6 2
+groups 35 12 4 1
+groups 35 13 3 1
+groups 35 14 2 1
+groups 35 20 1 1
+last 6011 5069 424041811896434688
+last 6012 5070 141347270632144896
+last 6013 5126 1272125435689304064
+last 6014 5127 424041811896434688

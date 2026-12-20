@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糰子大家族 105｜拆掉這面牆，會早到幾步？</title>
+<style>
+:root{--ink:#1c3444;--teal:#02685d;--gold:#9a431c;--mute:#4a6375;--light:#e9f2ef;--stroke:#cfdbda;--purple:#56418f}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.65 system-ui,"PingFang TC",sans-serif;background:#f6f7f0;font-variant-numeric:tabular-nums}
+main{max-width:1050px;margin:auto;padding:28px clamp(12px,4vw,40px) 54px}
+header,.controls,nav,.legend{display:flex;align-items:center;flex-wrap:wrap;gap:8px 14px}
+header{justify-content:space-between;font-size:.91rem;color:var(--teal);font-weight:650}
+h1{font-size:clamp(1.75rem,4.25vw,2.7rem);margin:26px 0 12px;line-height:1.2;letter-spacing:.015em}
+h2{font-size:1.2rem;margin:0 0 6px}p{margin:.6em 0 1em}p:last-child{margin-bottom:0}
+article{border-radius:16px;border:1px solid var(--stroke);background:#fff;margin:20px 0;padding:clamp(12px,2.2vw,25px)}
+a,output,strong{color:var(--teal);font-weight:700;text-underline-offset:4px}
+label{flex:1;min-width:150px;font-weight:650}label span{display:flex;justify-content:space-between}
+input{display:block;width:100%;accent-color:var(--teal);margin:8px 0;cursor:pointer}
+button{font:inherit;font-weight:650;padding:6px 12px;color:var(--ink);background:#fff;border:1px solid #b8cbcb;border-radius:9px;cursor:pointer}
+button[aria-pressed=true],button:hover{background:var(--teal);border-color:var(--teal);color:white}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #d97b0b;outline-offset:3px}
+nav{gap:6px}.controls{margin:16px 0;gap:12px 24px}
+.legend,.note{font-size:.91rem;color:var(--mute)}.legend i{display:inline-block;width:.78em;height:.78em;border-radius:3px;margin-right:.4em;background:var(--tone)}
+svg{display:block;margin:0 auto;width:100%;height:auto}.diagram{overflow:auto;padding:8px 0 12px}
+.banner{background:var(--light);color:var(--teal);border-radius:10px;padding:10px 14px;font-weight:650;margin-top:12px}
+#grid [data-wall]{cursor:pointer}.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:14px 0 5px}.stats div{font-size:.9rem;color:var(--mute);background:#f1f5f4;border-radius:10px;padding:10px 14px}
+b{display:block;color:var(--ink);font-size:clamp(1.1rem,2.5vw,1.45rem)}.stats div:nth-child(2) b{color:var(--gold)}.stats div:last-child b{color:var(--teal)}
+@media(max-width:620px){main{padding-top:14px}label{flex-basis:100%}nav{gap:5px}button{padding:5px 10px;font-size:.92rem}.legend{gap:5px 11px}.stats{grid-template-columns:1fr}.stats div{display:flex;justify-content:space-between;align-items:center;padding:7px 10px}.diagram{padding:6px 0 10px}.controls{gap:8px}.legend{font-size:.83rem}}
+</style>
+<main>
+<header><span>糰子大家族　105</span><a href="../proofs.md#shade">回到面積上界的證明</a></header>
+<h1>拆掉這面牆，會早到幾步？</h1>
+<p>從 S 出發，沿上排走到右端，往下兩步再折回來。G 上方兩格有個看似也能得分的空位。試著開通橘框那格，看看最後幾步會發生什麼。</p>
+<article>
+<h2>一格牆同時靠著兩段路</h2>
+<div class="controls">
+<nav aria-label="切換牆壁"><button id="closed" aria-pressed="true">保留牆壁</button><button id="open" aria-pressed="false">開通橘框</button></nav>
+<label><span>右端離轉角幾欄 <output id="length"></output></span><input type="range" id="width" min="5" max="20" value="10"></label>
+</div>
+<div class="legend"><span><i style="--tone:#00685e"></i>最短路</span><span><i style="--tone:#56418f"></i>原本的倒數 1</span><span><i style="--tone:#a8491a"></i>牆的兩個早期鄰格</span><span>數字為從 S 走來的步數。寬圖可左右捲動</span></div>
+<div class="diagram" id="view"><svg id="grid" role="img" aria-label="從起點到 G 的折返盤面"></svg></div>
+<div id="result" aria-live="polite" class="banner"></div>
+<p id="why"></p>
+<p class="note">每次切換都重新跑四鄰 BFS。這張小圖示範證明第三節的局部情況，下面的密度曲線用於邊長趨近無限的正方形。</p>
+</article>
+<article>
+<h2>指定很晚的回合，還能同時吃幾顆？</h2>
+<p>把步數 D 除以全盤面積 N。橫軸越往右，接線花掉的空間越大。每條曲線都把空地算進分母。</p>
+<div class="controls">
+<label><span>步數占面積的比例 <output id="rate"></output></span><input id="alpha" type="range" min="1" max="400" value="300"></label>
+<nav aria-label="步數占比"><button data-n="60">1/10</button><button data-n="150">1/4</button><button data-n="300">1/2</button><button data-n="400">2/3</button></nav>
+</div>
+<div class="stats" aria-live="polite"><div>已知構造下限<b id="lo"></b></div><div>舊密度上限<b id="old"></b></div><div>新密度上限<b id="hi"></b></div></div>
+<svg id="chart" role="img" aria-label="指定距離的密度上下界比較"></svg>
+<div id="change" class="banner"></div>
+<p class="note">下限用 031 和 099D。舊上限用 033 和 098，新上限再加入 105D。圖中數值四捨五入，嚴格取整見<a href="checks.txt">驗證紀錄</a>。未知區間中哪一點是真正的極限，還沒有定論。</p>
+</article>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const teal="#00685e",rust="#a8491a",violet="#56418f",ink="#1c3444";
+let opened=false;
+function solve(w,gap){
+  const W=w+2, K=4*W, wall=W+2, goal=3*W+2, S=W;
+  const cells=new Set([S,W+1,2*W-1,goal]);
+  for(let x=1;x<W;x++)cells.add(x);
+  for(let x=2;x<W;x++)cells.add(2*W+x);
+  if(gap)cells.add(wall);
+  const dist=Array(K).fill(-1),parent=Array(K).fill(-1),queue=[S];
+  dist[S]=0;
+  for(const i of queue)for(const j of [i-1,i+1,i-W,i+W]){
+    if(!cells.has(j)||dist[j]>=0||Math.abs(i%W-j%W)>1)continue;
+    queue.push(j);dist[j]=1+dist[i];parent[j]=i;
+  }
+  const route=new Set();
+  for(let i=goal;i>=0;i=parent[i])route.add(i);
+  return {dist,route,W,wall,goal,S};
+}
+function text(x,y,t,fill=ink,size=15,weight=600,anchor="middle"){
+  return `<text x="${x}" y="${y}" fill="${fill}" text-anchor="${anchor}" font-size="${size}" font-weight="${weight}" dominant-baseline="central">${t}</text>`;
+}
+function draw(){
+  const w=+$("width").value,{dist,route,W,wall,goal,S}=solve(w,opened),s=46;
+  $("closed").setAttribute("aria-pressed",!opened);$("open").setAttribute("aria-pressed",opened);
+  $("length").textContent=w;
+  const svg=$("grid");
+  svg.setAttribute("viewBox",`0 0 ${W*s} ${4*s}`);
+  svg.style.minWidth=`${W*26}px`;svg.style.maxWidth=`${W*56}px`;
+  let html="";
+  dist.forEach((d,i)=>{
+    const x=i%W*s,y=Math.floor(i/W)*s,here=i===wall;
+    const fill=here?(opened?"#ffdf9d":"#fff3df"):d<0?"#f0f3f3":i===wall+W?violet:(i===2||i===wall-1)?rust:route.has(i)?teal:"#d8e5e5";
+    const content=here&&!opened?"牆":i===S?"S":i===goal?"G":d<0?"":d;
+    const color=here?rust:route.has(i)||i===wall+W||i===2||i===wall-1?"white":ink;
+    html+=`<g ${here?'data-wall="1"':''}><rect x="${x+2}" y="${y+2}" width="42" height="42" rx="7" fill="${fill}" stroke="${here?rust:"none"}" stroke-width="3"/>${text(x+23,y+23,content,color,19,700)}</g>`;
+  });
+  svg.innerHTML=html;
+  svg.querySelector("[data-wall]").onclick=()=>{opened=!opened;draw()};
+  const t=2*w+4;
+  $("result").textContent=opened?`G 只要走 ${dist[goal]} 步，比原本早到 ${t-dist[goal]} 步。橘框本身第 ${dist[wall]} 步就會走到。`:`沿著整條折返路，走 ${t} 步才到 G。紫格只差一步就到 G。`;
+  $("why").textContent=opened?"橘框左邊的格子第一步就走得到，下一步可直接進入橘框。紫格也跟著提前，所以原本第 D 步的 G 消失了。":"若只看最後幾步，紫格可以再走一步到 G，也可以走到橘框。橘框同時接到上面和左邊的早期格。要把 G 保留到最後，就得把這個虛擬目標扣掉。";
+}
+function bounds(t){
+  const a=t/600,U=163299142742/653427113213,B=80215354091/54279252040+.5/U;
+  const x=(400-t)/400,old=Math.min(5880083169/25600000000,U*(1-a),x/B);
+  return [18215557/89409760*x,old,Math.min(old,834000/3336011*x)];
+}
+function plot(){
+  const t=+$("alpha").value,chart=$("chart"),vals=bounds(t);
+  const narrow=innerWidth<600,W=narrow?360:830,H=narrow?245:275;
+  const X=i=>46+(W-70)*i/400,Y=r=>H-30-(H-47)*r/.25;
+  chart.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  $("rate").textContent=(t/6).toFixed(3)+"%";
+  document.querySelectorAll("[data-n]").forEach(el=>el.setAttribute("aria-pressed",+el.dataset.n===t));
+  ["lo","old","hi"].forEach((id,i)=>$(id).textContent=(100*vals[i]).toFixed(6)+"%");
+  let h="";
+  for(let k=0;k<=25;k+=5)h+=`<path d="M46 ${Y(k/100)}H${W-24}" stroke="#dfe5e5"/>`+text(39,Y(k/100),k+"%",ink,13,500,"end");
+  for(let i=0;i<=4;i++)h+=text(X(100*i),H-11,["0","1/6","1/3","1/2","2/3"][i],ink,13);
+  const shades=[ink,rust,teal];
+  for(const j of [0,2,1]){
+    const path=Array.from({length:401},(_,i)=>`${i?"L":"M"}${X(i)} ${Y(bounds(i)[j])}`).join("");
+    h+=`<path d="${path}" stroke="${shades[j]}" fill="none" stroke-width="${j===2?3:2}" ${j===1?'stroke-dasharray="5 4"':''}/>`;
+  }
+  h+=`<path d="M${X(t)} 14V${Y(0)}" stroke="#597381" stroke-dasharray="3 3"/>`;
+  vals.forEach((r,j)=>{h+=`<circle cx="${X(t)}" cy="${Y(r)}" fill="${shades[j]}" r="4" stroke="white"/>`});
+  chart.innerHTML=h;
+  $("change").textContent=vals[1]===vals[2]?"這個步數占比下，兩個上限相同。":`加入共用牆的限制後，密度上限下降 ${((vals[1]-vals[2])*100).toFixed(6)} 個百分點。`;
+}
+$("width").oninput=draw;$("closed").onclick=()=>{opened=false;draw()};$("open").onclick=()=>{opened=true;draw()};
+$("alpha").oninput=plot;document.querySelectorAll("[data-n]").forEach(el=>el.onclick=()=>{$("alpha").value=el.dataset.n;plot()});
+addEventListener("resize",plot);draw();plot();
+</script>
+</html>

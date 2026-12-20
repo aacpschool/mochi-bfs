@@ -1,0 +1,13 @@
+Verified the two cuts, old sites, arm costs, domains and 10 allowed path suffixes.
+BFS: 27 distinct boards, all 34 attainable losses at M=68.
+Reading stored summaries from 094 and 099.
+Pairs at O+d >=35: 9
+Pairs at O+d_R >=33: 7
+cut0 size 170608 best 31 peak 25749732 curves 93113 visits 209758131
+Right: 0 0 old for >=36, >=37 11 -1 peak 2518670 visits 19260027
+Right: 0 1 old for >=36, >=37 12 -1 peak 2518670 visits 19279757
+cut1 size 197775 best 30 peak 19831696 curves 130328 visits 176879804
+Right: 1 0 old for >=36, >=37 15 9 peak 2857390 visits 24753042
+Right: 1 1 old for >=36, >=37 16 10 peak 2857390 visits 24789902
+Right maxima with and without (12,6): 17, 13.
+At M=68: O<=31, F<=99. Equality: 14+17 old, 32+36 new, ends [(3, 0, 1), (3, 2, 0), (3, 2, 1)]

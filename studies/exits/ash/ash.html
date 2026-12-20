@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 102｜換幾顆才走得出去？</title>
+<style>
+:root{--ink:#132e38;--sub:#48636c;--paper:#f5f4ed;--line:#d0dbd8;--teal:#006052;--blue:#1853a0;--ochre:#a94c00}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:24px clamp(10px,3vw,36px) 56px;margin:auto}
+header,nav,.line,.legend,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}header,.line{justify-content:space-between}
+header,footer,.legend{color:var(--sub);font-size:.9rem}a,header strong{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.7rem,4.1vw,2.45rem);line-height:1.2;margin:20px 0 12px}button,select{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #9eb5b5;border-radius:8px;background:white;padding:6px 12px}
+button{font-weight:650}button[aria-pressed=true],button:hover{color:white;background:var(--teal);border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #b55111;outline-offset:3px}nav{gap:7px}p{margin:10px 0}
+article{padding:clamp(10px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin:15px 0}
+.help{color:var(--sub);font-size:.92rem}
+#story{font-size:1.03rem;max-width:53em;margin:14px 0}
+.seek{display:flex;align-items:center;gap:10px}input{min-width:30px;flex:1;accent-color:var(--teal);cursor:pointer}
+.seek button{padding:4px 11px}output{font-weight:760;color:var(--teal);min-width:86px}
+.legend{padding:10px 0 2px;gap:6px 14px}.legend span:before{display:inline-block;content:"";width:.72em;height:.72em;border-radius:2px;background:var(--swatch);margin-right:.42em}
+
+h2{font-size:1.18rem;margin:0 0 4px}button{font-size:.96rem}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.layout article{margin:0;min-width:0}
+#path{display:grid;gap:4px;margin:14px 0 4px;position:relative}
+#path button{padding:0;min-width:0;height:clamp(27px,3vw,39px);font-weight:760;border-radius:5px;font-size:.92rem;font-variant-numeric:tabular-nums}
+#path button:not(:hover){border-color:#8abbb5;background:#eef7f4;color:#12423b}
+#path button[data-route]:not(:hover){color:#fff;background:#146157;border-color:#146157}
+#path button[aria-current=step]:not(:hover){background:#ffda94;color:#4e2e00;border-color:#9b4c00}
+#path button[data-unreachable]:not(:hover){background:#f3f3ef;color:#526165;border-color:#c6cec5}
+#path button[data-end]{box-shadow:inset 0 0 0 2px var(--blue)}
+#path button[data-end][data-route]{box-shadow:inset 0 0 0 2px #89caff}
+#path button[data-start]{outline:2px solid #974b03;outline-offset:0}
+#path button[data-edge]{margin-left:5px}
+#path button:focus-visible{outline:3px solid #9d2954;outline-offset:1px}
+#status{font-size:1.08rem;font-weight:700;color:var(--teal)}
+#choices,#states{margin:10px 0 6px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+#states button{flex:1;font-size:.96rem;padding:6px 4px}
+#log{font-size:.95rem;margin-top:12px;display:flex;flex-wrap:wrap;gap:7px}
+#log button{display:flex;align-items:center;justify-content:space-between;width:100%;gap:5px;text-align:left;font-weight:590;min-height:34px;font-size:.91rem}
+#log button span{font-size:.84rem}
+#log b{font-family:ui-monospace,monospace;letter-spacing:.12em}
+#out{font-size:1.04rem;font-weight:760}
+canvas{display:block;width:100%;margin-top:8px;aspect-ratio:66/46}
+footer{margin-top:14px}
+.note{padding:10px 12px;background:#f7f6ee;border-radius:6px;color:#334d53;font-size:.94rem;margin-top:12px}
+#inspect{min-height:1.65em;margin-top:5px;color:#385966}
+#changes{min-height:3em;margin:8px 0}
+#exit{border-color:#ad5a1b;color:#8d440c}
+#exit[aria-pressed=true],#exit:hover{background:#8d440c;color:#fff}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr)}#path{gap:3px}#path button{height:34px;font-size:.85rem}}
+@media(max-width:540px){#path button{height:30px;font-size:.78rem}#path{gap:3px 2px}#path button[data-edge]{margin-left:2px}#path button[data-start]{outline-width:1px}main{padding-top:16px}button{padding:6px 8px}#states button,#log button{font-size:.88rem}#log button span{font-size:.78rem}.legend{font-size:.83rem}article{padding:12px 10px}}
+</style>
+<body>
+<main>
+<header><strong>糰子大家族　102 · ash</strong><nav><a href="../proofs.md#ash">看證明</a><a href="../../assembly/maple/maple.html">延遲開關</a><a href="../../../index.html">圖集</a></nav></header>
+<h1>換幾顆才走得出去？</h1>
+<p id="story">每次可以重畫整張圖，只算有幾顆退出原來的目標集合。守住分數，一次換三顆仍走不出下表。換四顆就有新去處。</p>
+<div class="line">
+<nav aria-label="選斜框" id="sizes"><button data-n="281">281 顆</button><button data-n="272">272 顆</button></nav>
+<nav aria-label="每次換幾顆" id="limit">每次最多 <button data-k="1">1 顆</button><button data-k="2">2 顆</button><button data-k="3">3 顆</button></nav>
+</div>
+<article>
+<div class="line"><h2 id="total">所有目標集合</h2><nav><button id="home">從原圖出發</button><button id="far">相距最遠</button></nav></div>
+<div id="path" role="group" aria-label="可選的目標集合"></div>
+<div class="line" id="choices"><nav><button id="pickA">點表格選起點</button><button id="pickB">選終點</button><button id="reverse">交換起終點</button></nav><span id="keys" class="help"></span></div>
+<div id="status" aria-live="polite"></div>
+<details class="help" style="margin-top:7px"><summary style="cursor:pointer">表格和 0、1 編號怎麼對應？</summary><p id="rule"></p></details>
+</article>
+<div class="layout">
+<article>
+<h2>一條最短換法</h2>
+<div id="log"></div>
+<div class="note" id="changes"></div>
+<div id="states"><button id="early">第 53 步</button><button id="late">第 55 步</button><button id="exit">另換四顆</button></div>
+<p id="note" class="help"></p>
+</article>
+<article>
+<div class="line"><h2 id="out"></h2><span id="size" class="help"></span></div>
+<canvas id="grid" width="1320" height="920" role="img" aria-label="斜框盤面，標出這一步換掉的目標"></canvas>
+<div class="legend"><span style="--swatch:#006052">目標</span><span style="--swatch:#e38a00">加入</span><span style="--swatch:#b5254b">退出</span><span style="--swatch:#afc5c2">路格</span><span style="--swatch:#17459b">起點</span></div>
+<div id="inspect" class="help">點圖看座標與最短距離。往下是 i，往右是 j。</div>
+</article>
+</div>
+<footer>每張圖都從上方的藍點開始走，第 0 步是起點。表格只看目標位置，抵達時間另選。<a href="patches.txt">18 行換圖表</a></footer>
+</main>
+<script>
+"use strict";
+const data={"rows":["00009fff00027bbffff7ffffbf5763fffeffbf366babfffbdbfdfab5706f5ffb75fd0423f87d7f71fe3bb548bef2eebef48ebd5fabbdf7ffab57acfbff7effcd7205ffffcfdfffa0ff80ff7e05fc07e017ffd07fbffe81facffdfff77cd7b356ffbfdeffeaf7a8ddf5f5d7f44ad1e7fe3f7f787f01c5febbf9f7d82da246ffbd7fff573d75f7ffdfff1b366c7ffffffff77adddffffffff","00017fff0002fddffffbffffefd66c7fffdffff366ad57ffdef7f7ead4205ebff77ffd042dfc3ebfb77b8eed7117de5dfbaf48eaeafd5defdefead4f59f7febeffcd7302ffffebebffe827e01fef80bfc07e0177fe83fdfffa07eb1ffbffef7cd7b3577fdfef6ffabdea17bebebd5f44ad1f7ff1fbdde1fc07087d77f1d7d82da36f7fdebd5fd5cf5cfefffbf5f1b366b3ffffffffddeb73bfffffeff","00017fff0002fddffffbffffefd66c7fffdffff366ad57ffdef7f7ead4205ebff77ffd042dfc3ebfb77b8eed7117de5dfbaf48eaeafd5defdefead4f59f7febeffcd7202ffffe7ebffe83fe01fefc0bfc07e0177fe83fdfffa07eb1ffbffef7cd7b3577fdfef6ffabdea17bebebd5f44ad1f7ff1fbdde1fc07087d77f1d7d82da36f7fdebd5fd5cf5cfefffbf5f1b366b3ffffffffddeb73bfffffeff"],"patches":{"281":{"abc":{"000":[],"001":[[14,8],[16,6],[17,5]],"010":[[14,6],[16,4],[17,3]],"110":[[6,6],[7,7],[8,4],[8,6],[10,4],[10,6],[12,6],[14,6],[16,4],[17,3]]},"de":{"00":[],"01":[[26,28],[27,27],[30,26],[30,28],[30,30],[32,26],[32,30],[35,27]],"10":[[28,26],[28,28],[30,26],[32,26],[32,30],[34,28],[34,30],[36,28]],"11":[[28,28],[28,30],[32,28],[34,26],[34,28],[36,28]]},"fghi":{"0000":[],"1000":[[38,18],[40,16],[41,15]],"1100":[[38,18],[38,20],[38,22],[38,24],[38,26],[40,16],[40,22],[40,24],[41,15]],"1101":[[38,18],[38,20],[38,22],[38,24],[38,26],[38,28],[40,16],[40,22],[40,24],[40,30],[41,15],[41,31]],"1111":[[36,28],[38,18],[38,20],[38,22],[38,24],[38,26],[38,28],[38,30],[39,31],[40,16],[40,22],[40,24],[40,30],[41,15],[41,31]]}},"272":{"ab":{"00":[],"01":[[1,3],[2,4],[4,6]],"10":[[1,5],[2,6],[4,8]]},"cde":{"000":[],"001":[[28,24],[28,28],[29,23],[30,24],[32,24],[34,24]],"011":[[28,24],[28,28],[29,15],[29,21],[30,22],[31,21],[32,20],[32,22],[32,24],[34,18],[34,24],[35,19]],"100":[[28,24],[28,26],[29,23],[30,24],[32,24],[32,26],[32,28],[34,26],[34,28],[35,25],[36,26]],"101":[[26,26],[27,25],[28,24],[28,26],[30,26],[30,28],[34,26]],"110":[[28,24],[28,26],[29,15],[29,21],[30,22],[31,21],[32,20],[32,22],[32,24],[32,26],[32,28],[34,18],[34,26],[34,28],[35,19],[35,25],[36,26]],"111":[[26,26],[27,25],[28,24],[28,26],[29,15],[29,21],[30,22],[30,26],[30,28],[31,21],[32,20],[32,22],[32,24],[34,18],[34,26],[35,19]]}}},"exit":[[34,-20],[36,-20],[36,-18],[36,-16],[36,-14],[36,-12],[36,-10],[37,-21],[38,-20],[38,-16],[38,-10],[40,-16],[40,-14],[40,-8]]};
+const $=s=>document.getElementById(s), press=(el,on)=>el.setAttribute("aria-pressed",String(on));
+let n=281,k=2,start,end,mode,layer,escaped,V,path,index,model,cache;
+function flip(p,a){for(const v of a){const key=v.join(",");if(!p.delete(key))p.add(key)}}
+function board(x,d,extra){
+  const key=x+"-"+d+"-"+extra;
+  if(cache.has(key))return cache.get(key);
+  const C=n===281?32:30,p=new Set(),pixels=[];
+  for(let i=1;i<42;i++)for(let j=-29;j<C;j++)if((i+j)%2===0)pixels.push(i+","+j);
+  const h=data.rows[n===272?0:d===53?1:2],s=BigInt("0x"+h).toString(2).padStart(pixels.length,"0");
+  pixels.forEach((v,i)=>{if(s[i]==="1")p.add(v)});
+  for(const [group,patches] of Object.entries(data.patches[n])){
+    flip(p,patches[Array.from(group,t=>x[t.charCodeAt(0)-97]).join("")]);
+  }
+  if(extra)flip(p,data.exit);
+  const queue=["0,0"],dist=new Map([["0,0",0]]),z=new Set();
+  for(const u of queue){
+    const [i,j]=u.split(",").map(Number),t=dist.get(u);
+    if(t===d)z.add(u);
+    for(const a of [-1,1])for(const b of [-1,1]){
+      const v=(i+a)+","+(j+b);
+      if(p.has(v)&&!dist.has(v)){dist.set(v,t+1);queue.push(v)}
+    }
+  }
+  if(queue.length!==p.size+1||z.size!==n||dist.get(queue[queue.length-1])!==d)throw Error("距離核對失敗");
+  const out={dist,z};
+  cache.set(key,out);return out;
+}
+const diff=(a,b)=>[...a].filter(v=>!b.has(v)), gap=(a,b)=>diff(a.z,b.z).length;
+function states(){
+  cache=new Map();V=[];
+  const upper=n===281?["001","000","010","110"]:["10","00","01"];
+  const lower=[];
+  if(n===281){
+    for(const de of ["00","01","11","10"])for(const fg of ["0000","1000","1100","1101","1111"]){
+      if(de[0]==="1"&&fg[3]==="1"||fg[2]==="1"&&de[1]==="0")continue;
+      lower.push(de+fg);
+    }
+  }else lower.push("000","001","011","101","111","100","110");
+  $("path").style.gridTemplateColumns="repeat("+lower.length+",minmax(0,1fr))";
+  $("path").replaceChildren();
+  for(const u of upper)for(const v of lower){
+    const x=u+v,num=V.length,btn=document.createElement("button"),y={x,num,btn,z:board(x,55,false).z};
+    btn.setAttribute("aria-label","選擇 "+x);btn.title=x;
+    if(n===281&&["010000","110000","100000"].includes(v))btn.dataset.edge="";
+    btn.onclick=()=>{if(mode==="from"){start=y;mode="to"}else end=y;plan()};
+    $("path").append(btn);V.push(y);
+  }
+  home();
+}
+function home(){
+  start=V.find(a=>!a.x.includes("1"));
+  end=V.reduce((a,b)=>gap(start,a)>=gap(start,b)?a:b);
+  mode="to";plan();
+}
+function far(){
+  let m=-1;
+  for(const a of V)for(const b of V)if(gap(a,b)>m){m=gap(a,b);start=a;end=b}
+  mode="to";plan();
+}
+function plan(){
+  const prev=new Map([[start,null]]),q=[start];
+  for(const a of q)for(const b of V)if(!prev.has(b)&&gap(a,b)<=k){prev.set(b,a);q.push(b)}
+  path=[];const reachable=prev.has(end);
+  for(let p=reachable?end:start;p;p=prev.get(p))path.unshift(p);
+  for(const a of V){
+    const t=path.indexOf(a),b=a.btn;
+    b.toggleAttribute("data-start",a===start);
+    b.toggleAttribute("data-end",a===end);
+    b.toggleAttribute("data-route",t>=0);
+    b.toggleAttribute("data-unreachable",!prev.has(a));
+    b.textContent=t>=0?String(t):a===end?"終":prev.has(a)?"·":"×";
+    b.title=a.x+"　"+(prev.has(a)?"可達":"不同群");
+  }
+  $("total").textContent=V.length+" 種位置，從起點能到 "+q.length+" 種";
+  $("keys").textContent="橘框是起點，藍框是終點。數字標換法順序，× 表示走不到。";
+  $("status").textContent=reachable?"相差 "+gap(start,end)+" 顆，最少換 "+(path.length-1)+" 次。":"每次換一顆，起終點位在不同群。改成兩顆就能走到。";
+  $("log").replaceChildren();
+  path.forEach((a,i)=>{
+    const b=document.createElement("button"),count=i?gap(path[i-1],a):0;
+    b.innerHTML=`<span>${i}　${i?"換 "+count+" 顆":"起點"}</span><b>${a.x}</b><span>${a.x[1]==="0"&&n===281?"53 或 55 步":"55 步"}</span>`;
+    b.onclick=()=>show(i);$("log").append(b)
+  });
+  for(const b of $("sizes").querySelectorAll("button"))press(b,+b.dataset.n===n);
+  for(const b of $("limit").querySelectorAll("button"))press(b,+b.dataset.k===k);
+  pick(mode);layer=55;show(Math.min(1,path.length-1));
+}
+function pick(s){mode=s;press($("pickA"),s==="from");press($("pickB"),s==="to")}
+function show(t){index=t;escaped=false;render()}
+function render(){
+  const a=path[index],can=n===281&&a.x[1]==="0";
+  if(!can)layer=55;
+  model=board(a.x,layer,escaped);
+  const before=escaped?a.z:path[Math.max(0,index-1)].z;
+  const lost=diff(before,model.z),added=diff(model.z,before);
+  for(const y of V)if(y===a)y.btn.setAttribute("aria-current","step");else y.btn.removeAttribute("aria-current");
+  [...$("log").children].forEach((b,i)=>press(b,i===index));
+  $("early").disabled=!can;
+  press($("early"),layer===53);press($("late"),layer===55);press($("exit"),escaped);
+  $("exit").textContent=escaped?"撤回四顆":"另換四顆";
+  $("out").textContent=(escaped?"表外新圖":"第 "+index+" 次換完")+"　"+model.z.size+" 顆";
+  if(!index&&!escaped)$("out").textContent="起始排法　"+model.z.size+" 顆";
+  $("size").textContent="第 "+layer+" 步　入口 h = 0";
+  const coords=p=>p.map(u=>"("+u+")").join("、");
+  $("changes").textContent=lost.length?((escaped?"相對表內這張圖":"和上一步相比")+"，"+coords(lost)+" 退出，"+coords(added)+" 加入。"):"這是換位的起點。點換法中的其他行，看哪些糰子出入。";
+  $("note").textContent=escaped?"左下角關 8 格、開 6 格，分數和抵達時間不變。新圖比表內每一種都少了至少四個共同位置。":can?"這組位置有兩種抵達時間。上面選一種，圖上的路也會跟著改。":"這組位置只能在第 55 步抵達。另換四顆可以跳出表格。";
+  $("inspect").textContent="點圖看座標與最短距離。往下是 i，往右是 j。";
+  const ctx=$("grid").getContext("2d");
+  ctx.setTransform(20,0,0,20,0,0);ctx.clearRect(0,0,66,46);
+  ctx.fillStyle="#f3f6f3";ctx.fillRect(1,1,n===281?62:60,42);
+  ctx.strokeStyle="#b0c5c0";ctx.lineWidth=.1;
+  ctx.strokeRect(1,1,n===281?62:60,42);
+  function dot(p,r,fill){
+    const [i,j]=p.split(",").map(Number);
+    ctx.beginPath();ctx.arc(j+31,i+1,r,0,2*Math.PI);ctx.fillStyle=fill;ctx.fill()
+  }
+  for(const [p,t] of model.dist)dot(p,t===0?.99:t===layer?.65:.49,t===0?"#17459b":t===layer?"#006052":"#afc5c2");
+  for(const p of added){dot(p,1.2,"#5c3800");dot(p,.96,"#ffc451")}
+  for(const p of lost){
+    dot(p,1.15,"#b5254b");dot(p,.8,"#fff");
+    const [i,j]=p.split(",").map(Number);
+    ctx.strokeStyle="#b5254b";ctx.lineWidth=.32;ctx.beginPath();ctx.moveTo(j+30.32,i+1.68);ctx.lineTo(j+31.68,i+.32);ctx.stroke()
+  }
+}
+$("grid").onclick=e=>{
+  const box=e.target.getBoundingClientRect();
+  const x=46*(e.clientY-box.top)/box.height-1,y=66*(e.clientX-box.left)/box.width-31;
+  let best=2,found="";
+  for(let i=Math.floor(x)-1;i<=Math.ceil(x)+1;i++)for(let j=Math.floor(y)-1;j<=Math.ceil(y)+1;j++){
+    if((i+j)%2!==0||i<0||i>=42||j<=-30||j>=(n===281?32:30))continue;
+    const d=(x-i)**2+(y-j)**2;
+    if(d<best){best=d;found=i+","+j}
+  }
+  if(found)$("inspect").textContent="("+found+")　"+(model.dist.has(found)?"第 "+model.dist.get(found)+" 步抵達"+(model.z.has(found)?"，是目標。":"。"):"此格沒有開。");
+};
+for(const b of $("sizes").querySelectorAll("button"))b.onclick=()=>{n=+b.dataset.n;states()};
+for(const b of $("limit").querySelectorAll("button"))b.onclick=()=>{k=+b.dataset.k;plan()};
+$("pickA").onclick=()=>pick("from");$("pickB").onclick=()=>pick("to");
+$("home").onclick=home;$("far").onclick=far;
+$("reverse").onclick=()=>{[start,end]=[end,start];plan()};
+$("exit").onclick=()=>{escaped=!escaped;render()};
+$("early").onclick=()=>{layer=53;render()};$("late").onclick=()=>{layer=55;render()};
+states();
+</script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 105｜每六欄多繞兩步</title>
+<style>
+:root{--paper:#f6f6ee;--ink:#172f3a;--line:#d2ddd8;--sub:#4f6470;--blue:#1746a1;--orange:#ac4118;--teal:#006459;--light:#e4f2e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:auto;padding:26px clamp(12px,4vw,42px) 54px}
+header,nav,.choose,.bar,.legend,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+header,.line{justify-content:space-between}
+header,small,p.note,.legend{font-size:.91rem;color:var(--sub)}
+header{font-weight:650}header strong,output,a{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.8rem,4vw,2.55rem);line-height:1.2;margin:25px 0 10px;letter-spacing:.015em}
+h2{font-size:1.16rem;margin:0 0 6px}p{margin:.5em 0 1em}p:last-child{margin-bottom:0}
+article{background:white;border-radius:16px;border:1px solid var(--line);padding:clamp(12px,2.25vw,24px);margin:18px 0}
+button{font:inherit;font-size:.96rem;background:white;color:var(--ink);font-weight:650;cursor:pointer;border:1px solid #adc3c3;border-radius:9px;padding:6px 13px}
+button[aria-pressed=true],button:hover{background:var(--teal);border-color:var(--teal);color:white}
+
+:root{--left:#ac4118;--right:#234eb0;--shared:#006459;--main:#586579}
+button:disabled{opacity:.45;cursor:default}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #d49330;outline-offset:3px}
+input,select{font:inherit;accent-color:var(--teal)}select{background:white;border:1px solid #acc0be;border-radius:7px;padding:4px 9px}
+.controls{display:grid;grid-template-columns:1fr 1fr auto;gap:14px;align-items:center}
+.controls label{display:flex;align-items:center;justify-content:space-between;gap:9px;font-weight:650}
+.controls input{display:block;width:100%;margin:10px 0}
+.sum{display:grid;gap:10px;grid-template-columns:repeat(4,1fr);margin:15px 0 12px}
+.sum div{border-top:3px solid currentColor;background:#f6f7f5;padding:7px 12px;font-size:.9rem}
+.sum b{display:block;font-size:clamp(1.22rem,2vw,1.55rem)}
+.page{overflow:auto;background:#f8faf8;border:1px solid #dfe5dd;border-radius:8px}
+#map {display:block;width:100%}
+#map line,#map path{pointer-events:none}#map rect[data-i]{cursor:crosshair}
+#walk{flex:1;min-width:7rem}
+#where{font-size:.92rem;color:var(--sub);margin:4px 0}
+#zoom{font-size:.87rem}
+.line small{flex:1;min-width:180px}
+.legend span{font-weight:650}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:4px;background:currentColor;margin-right:5px}
+.page+.line{margin:8px 0}.compare{margin-top:12px;display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.compare p{margin:0;padding-left:13px;border-left:4px solid var(--teal)}
+.compare strong{display:block;font-size:1.15rem;color:var(--teal)}
+#hint{background:#eff7f2;border-radius:6px;padding:10px 14px}
+.inline{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+@media(max-width:680px){main{padding-top:14px}h1{margin-top:14px}.controls{grid-template-columns:1fr 1fr}.controls>button{grid-column:1/-1}.sum{gap:5px}.sum div{padding:6px}.compare{grid-template-columns:1fr}.bar button{padding:4px 9px}.line{gap:6px}#walk{order:3;flex-basis:100%}}
+@media(max-width:400px){.sum div{font-size:.8rem;padding:5px 3px}.controls{gap:8px}.controls label{font-size:.91rem;gap:2px}article{padding:10px}.legend{gap:6px}header{gap:4px}}
+</style>
+<main>
+<header><strong>糰子大家族　105</strong><a href="../proofs.md#hem">回到證明</a></header>
+<h1>每六欄多繞兩步</h1>
+<p>從左上沿灰線走到右上，接著走綠線，最後才分往左右。<span id="ask"></span></p>
+<article>
+<div class="line">
+<div class="inline">
+<label for="height"><b>高度</b></label><select id="height"></select>
+<small id="size"></small></div>
+<div class="inline"><button id="move">右移分岔點</button><button id="reverse">左移</button><button id="reset">重設</button></div>
+</div>
+<div class="sum">
+<div style="color:var(--main)">主路<b id="m"></b></div>
+<div style="color:var(--shared)">共用路<b id="s"></b></div>
+<div style="color:var(--left)">左支<b id="a"></b></div>
+<div style="color:var(--right)">右支<b id="b"></b></div>
+</div>
+<div class="page"><svg id="map" role="img" aria-label="由左上到右上的主路，接到共用路，然後分成兩支" xmlns="http://www.w3.org/2000/svg"></svg></div>
+<div class="line"><small id="where" aria-live="polite"></small><button id="zoom" aria-pressed="false">放大格子</button></div>
+<div class="bar">
+<label for="walk">已走 <output id="now"></output> 步</label>
+<input type="range" min="0" id="walk">
+<button id="fork">走到分岔</button>
+<button id="end">全圖</button>
+</div>
+<p class="note">按任一可走格，或拖動步數，查看從入口走到這裡需要多久。四個數字分別是各段的邊數。</p>
+<div class="controls">
+<div><label for="l">左區 <output id="lv"></output></label><input type="range" max="13" id="l"></div>
+<div><label for="r">右區 <output id="rv"></output></label><input type="range" max="13" id="r"></div>
+<button id="balance">配平增量</button>
+</div>
+<div class="compare">
+<p style="border-color:var(--left)">左出口比主出口多走<strong id="zl" style="color:var(--left)"></strong></p>
+<p style="border-color:var(--right)">右出口比主出口多走<strong id="zr" style="color:var(--right)"></strong></p>
+</div>
+<p id="hint"></p>
+</article>
+<article>
+<h2 id="target"></h2>
+<p id="why"></p>
+<div class="line"><small>距離由完整盤面重跑 BFS 算出。下載檔裡 # 代表可走格，點代表牆。入口在左上。</small><button id="save">下載棋盤</button></div>
+</article>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id), colors=["#586579","#006459","#ac4118","#234eb0"];
+const W1=[879,289,879,728,695,685,699,642,699,685,695,728],W2=[731,694,676,695,729,877,293,877];
+function field(s,x,y){
+ if(y>=s-2){x=-s-x;y=s-1-y}
+ return y<2?["..###.",".##.#."][y][(x%6+6)%6]==="#":(x+y)%3!==1
+}
+function crossing(s,n){
+ const queue=[],par=new Map();
+ for(let y=0;y<s;y++)if(field(s,0,y)){queue.push(y);par.set(y,-1)}
+ for(let i=0;i<queue.length;i++){
+  let p=queue[i],x=Math.floor(p/s),y=p%s;
+  if(x===n-1){
+   const line=[];
+   while(p>=0){line.push([Math.floor(p/s),p%s]);p=par.get(p)}
+   return line.reverse()
+  }
+  for(let [a,b] of [[x,y+1],[x,y-1],[x+1,y],[x-1,y]]){
+   const t=a*s+b;
+   if(a>=0&&a<n&&b>=0&&b<s&&!par.has(t)&&field(s,a,b)){queue.push(t);par.set(t,p)}
+  }
+ }
+ throw Error("No crossing")
+}
+function build(H,L,R){
+ let h=H-2,n=6*L,k=6*R,b=n+5,t=b+6,w=H===12?18+12*L+8*R:n+k+14;
+ const g=new Uint8Array(w*H);
+ const set=(x,y,value=1)=>g[(y+2)*w+x]=value;
+ function rect(x,u,y,v){for(let i=x;i<=u;i++)for(let j=y;j<=v;j++)set(i,j)}
+ function stripe(s,n,x,y,l,r){
+  let p=crossing(s,n),u=y+p[0][1],v=y+p.at(-1)[1];
+  for(let [i,j] of p)set(x+i,y+j);
+  rect(l,x,u,u);rect(x+n-1,r,v,v);
+  rect(l,l,0,u);rect(r,r,y?v:0,y?h-1:v);
+  for(let z of (y?[0,h-1]:[h-1])){
+   let inner=z?z-1:1;
+   for(let i=1;i<=n-4;i++)if([0,1,2].every(j=>!field(s,i+j,z?s-1:0))){
+    set(x+i+1,z,0);rect(x+i,x+i+2,inner,inner)
+   }
+  }
+ }
+ if(H===12){
+  const cols=[632,584,584,...Array(L).fill(W1).flat(),584,584,975,513,513,639,576,591,585,585,...Array(R).fill(W2).flat(),585,585,633,513,513];
+  cols.forEach((m,x)=>{for(let y=0;y<10;y++)if(m>>y&1)set(x,y)})
+ }else{
+  rect(0,b+3,0,0);rect(0,w-1,h-1,h-1);
+  stripe(h-4,n,3,2,0,b);stripe(h-2,k,t,0,b+3,w-1)
+ }
+ rect(0,w-1,-2,-2);set(w-1,-1);
+ const dist=new Int32Array(g.length).fill(-1),par=new Int32Array(g.length).fill(-1),q=[0];
+ let edges=0;dist[0]=0;
+ for(let i=0;i<q.length;i++){
+  const p=q[i];
+  for(const a of [p-w,p+w,...(p%w?[p-1]:[]),...(p%w===w-1?[]:[p+1])])if(g[a]){
+   edges++;if(dist[a]===-1){dist[a]=dist[p]+1;par[a]=p;q.push(a)}
+  }
+ }
+ if(edges!==2*q.length-2||q.length!==g.reduce((a,b)=>a+b))throw Error("Not a tree");
+ const kind=new Int8Array(g.length).fill(-1),left=(H-1)*w,right=g.length-1;
+ for(let p=left;p>=0;p=par[p])kind[p]=2;
+ let p=right;
+ while(kind[p]!==2){kind[p]=3;p=par[p]}
+ let fork=p;
+ while(p>=0){kind[p]=p<w?0:1;p=par[p]}
+ if(q.some(t=>kind[t]===-1))throw Error("Extra branch");
+ const m=w-1,s=dist[fork]-m,a=dist[left]-dist[fork],c=dist[right]-dist[fork];
+ return {g,H,w,m,s,a,b:c,fork,par,dist,q,kind,limit:dist[q.at(-1)]}
+}
+let state,zoom=false;
+function mark(step){
+ const {q,dist,w,kind,limit}=state;
+ $("walk").value=step;$("now").textContent=step;
+ const at=[];
+ for(const p of q){
+  $("p"+p).setAttribute("opacity",dist[p]<=step?"1":".18");
+  if(dist[p]===step)at.push(p)
+ }
+ $("ring").innerHTML=at.map(p=>`<circle cx="${p%w+.5}" cy="${Math.floor(p/w)+.5}" r=".4" stroke="#ffe485" stroke-width=".16" fill="#172f3a"/>`).join("");
+ $("where").textContent=at.map(p=>["主路","共用路","左支","右支"][kind[p]]+`（${p%w+1} 欄，第 ${Math.floor(p/w)+1} 排）`).join("、")
+}
+function draw(){
+ const H=+$("height").value,L=+$("l").value,R=+$("r").value,twelve=H===12;
+ state=build(H,L,R);
+ const {g,w,m,s,a,b,fork,par,dist,q,kind,limit}=state;
+ $("m").textContent=m;$("s").textContent=s;$("a").textContent=a;$("b").textContent=b;
+ $("zl").textContent=`${s+a} 步　比值 ${((s+a)/m).toFixed(3)}`;
+ $("zr").textContent=`${s+b} 步　比值 ${((s+b)/m).toFixed(3)}`;
+ $("lv").textContent=(L*(twelve?12:6))+" 欄";$("rv").textContent=(R*(twelve?8:6))+" 欄";
+ $("size").textContent=`${w} 欄 · ${q.length} 個可走格`;
+ $("map").setAttribute("viewBox",`-0.4 -0.4 ${w+.8} ${H+.8}`);
+ $("map").style.minWidth=zoom?w*21+"px":"0";
+ let html="";
+ for(const p of q){
+  let x=p%w,y=Math.floor(p/w),c=colors[kind[p]],a=par[p];
+  html+=`<g id="p${p}"><rect data-i="${p}" x="${x}" y="${y}" width="1" height="1" rx=".16" fill="${c}" fill-opacity=".15"><title>${x+1} 欄，第 ${y+1} 排 · ${dist[p]} 步</title></rect>`;
+  if(p)html+=`<line x1="${a%w+.5}" x2="${x+.5}" y1="${Math.floor(a/w)+.5}" y2="${y+.5}" stroke="${c}" stroke-width=".32" stroke-linecap="round"/>`;
+  if(!p||p===m||p===fork||y===H-1&&(x===0||x===m))html+=`<circle pointer-events="none" cx="${x+.5}" cy="${y+.5}" r=".42" fill="${c}"/>`;
+  html+="</g>"
+ }
+ $("map").innerHTML=html+'<g id="ring" pointer-events="none"></g>';
+ $("walk").max=limit;mark(limit);
+ $("move").disabled=L===13||R===+$("r").min;$("reverse").disabled=R===13||L===+$("l").min;
+ $("ask").textContent=twelve?"為什麼十二排的兩個區域用了不同的週期？":"把六欄從右邊移到左邊，哪一段路會變長？";
+ $("hint").textContent=twelve?"十二排是最後的例外。分岔右移一次，左區增加十二欄，右區減少八欄。配平時左區有五份，右區有七份。":`保持總寬，分岔右移六欄。共用路長度不變，左支增加八步，右支減少八步。兩區各再增加六欄，兩個出口就都會多等 ${8*(H-4)} 步。`;
+ let base=twelve?313:2*(H-4),div=twelve?58:3;
+ $("target").textContent=`兩邊一起延長時，最佳比值趨近 ${base%div===0?base/div:base+" / "+div}`;
+ $("why").textContent=(twelve?"左區加五份，右區加七份，一共 116 欄。綠線多走 556 步，左右各多走 70 步。":`斜紋邊緣每六欄有三個連續空位。沿邊的支路可以在這裡繞兩步。綠線每多六欄就多走 ${4*(H-5)} 步。`)+" 比值是出口比主路多走的步數除以主路長度。兩端的轉彎會影響短圖，所以畫面中的兩個比值可以不同。"
+}
+function reset(){
+ const H=+$("height").value;
+ for(let id of ["l","r"]){
+  $(id).min=H===12?0:Math.floor(H/6)-1;
+  $(id).value=H===12?(id==="l"?5:7):Math.max(3,Math.floor(H/6));
+ }
+ draw()
+}
+$("map").addEventListener("click",e=>{if(e.target.hasAttribute("data-i"))mark(state.dist[+e.target.dataset.i])});
+$("walk").oninput=()=>mark(+$("walk").value);
+$("fork").onclick=()=>mark(state.dist[state.fork]);
+$("end").onclick=()=>mark(state.limit);
+$("reset").onclick=reset;$("height").onchange=reset;
+$("balance").onclick=()=>{
+ if(state.H===12)return reset();
+ $("l").value=$("r").value=Math.round((+$("l").value + +$("r").value)/2);
+ draw()
+};
+for(let id of ["l","r"])$(id).oninput=draw;
+for(let [id,d] of [["move",1],["reverse",-1]])$(id).onclick=()=>{$("l").value=+$("l").value+d;$("r").value=+$("r").value-d;draw()};
+$("zoom").onclick=()=>{
+ zoom=!zoom;$("map").style.minWidth=zoom?state.w*21+"px":"0";
+ $("zoom").textContent=zoom?"看全寬":"放大格子";$("zoom").setAttribute("aria-pressed",String(zoom))
+};
+$("save").onclick=()=>{
+ const {g,H,w}=state;
+ let text="";
+ g.forEach((v,i)=>{text+=v?"#":".";if(i%w===w-1)text+="\n"});
+ const url=URL.createObjectURL(new Blob([text],{type:"text/plain"})),a=document.createElement("a");
+ a.href=url;a.download=`hem-${H}x${w}-${$("l").value}-${$("r").value}.txt`;a.click();
+ setTimeout(()=>URL.revokeObjectURL(url),1000)
+};
+for(let i=12;i<=30;i++)$("height").add(new Option(i+" 排",i));
+$("height").value=15;reset();
+</script>
+</html>

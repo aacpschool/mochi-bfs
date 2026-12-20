@@ -1,0 +1,13 @@
+3x4 all boards 24576 layers 82758 cuts 212176 tests 678672
+4x4 all boards 524288 layers 1996312 cuts 5743304 tests 18062828
+4x5 corner boards 524288 layers 2048047 cuts 6809853 tests 26582641
+pitch 4 trees 78 sites 2203410 ports 49152
+pitch 6 trees 45 sites 219462 ports 4608
+pitch 10 trees 28 sites 52174 ports 896
+with tiles 45 goals 13824
+depth 3 turns 1 retained ppm 750000
+depth 6 turns 2 retained ppm 500000
+depth 16 turns 10 retained ppm 940765
+depth 64 turns 42 retained ppm 997423
+depth 256 turns 154 retained ppm 999654
+depth 1024 turns 580 retained ppm 999992

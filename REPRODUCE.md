@@ -16,6 +16,22 @@ python3 tools/check.py
 
 這會在範例和 [895 × 1151 的盤面](studies/density/board.txt)上重跑 BFS，比對目前上下界的整數報告、研究資料的 SHA-256、索引和本機檔案連結。檔案指紋只能確認資料是否一致。要重建數學證明中的枚舉，請分別執行下列指令。
 
+## 按主題重跑
+
+以下指令從根目錄執行，列出每篇的一個入口。完整推導與其他重算指令可從篇名旁的連結查閱。請保留完整倉庫，跨篇共用的圖庫與係數表只存一份。長表若以 `.xz` 儲存，程式會自動解壓。要讀原始文字可用 `xz -dc 檔名`。
+
+| 主題 | 指令 | 核對範圍 |
+|---|---|---|
+| [098 七格窗的全域上界](studies/panes/README.md) | `python3 -B studies/panes/verify.py --quick` | 核對實盤和報告。省略 `--quick` 重建全部視窗，建議預留 6 GiB 記憶體。 |
+| [099 八圖合併的漸近下界](studies/assembly/README.md) · [推導](studies/assembly/proofs.md) | `python3 -B studies/assembly/acorn/verify.py` | 1,093 個節點，六組充分條件。另跑 [audit.py](studies/assembly/acorn/audit.py) 檢查小圖與合併骨架。 |
+| [100 第 38 回合的得分表](studies/frontiers/README.md) · [推導](studies/frontiers/proofs.md) | `python3 -B studies/frontiers/mist/verify.py --all` | 核對 6,259 組非零配對。`--full` 另重建五張表與三個上界。 |
+| [101 滿分盤的跨群距離](studies/rewire/README.md) · [推導](studies/rewire/proofs.md) | `python3 -B studies/rewire/marsh/verify.py` | 重組 109,966 種候選，核對 4,908 對實例。`--full` 重算分群，排除證明見[推導 E](studies/rewire/proofs.md#marsh)。 |
+| [102 四出口的分區表](studies/exits/README.md) · [推導](studies/exits/proofs.md) | `python3 -B studies/exits/quilt/verify.py` | 重建 416 組和 42 行分區表。`--scan` 另做兩次完整排除，預留 12 GiB。另見[提前兩步](studies/exits/proofs.md#earlier)、[五顆交換的排除證明](studies/exits/proofs.md#closure)和[換圖距離公式](studies/exits/proofs.md#distance)。 |
+| [103 分岔的路長](studies/branching/README.md) · [推導](studies/branching/proofs.md) | `python3 -B studies/branching/axis/verify.py` | 核對一維接線。方塊交疊、樹長與整數驗證另見推導 A 至 D。 |
+| [104 兩個出口共用等待路](studies/passage/README.md) · [推導](studies/passage/proofs.md) | `python3 -B studies/passage/twins/verify.py` | 重畫雙出口，核對構造的保留比例。 |
+| [105 固定高度與最晚回合](studies/heights/README.md) · [推導](studies/heights/proofs.md) | `python3 -B studies/heights/snake/verify.py` | 核對大長方形的週期和餘數表。指定回合與格數見推導 H、I。 |
+| [106 對數高度的統一保證](studies/logarithm/README.md) · [推導](studies/logarithm/proofs.md) | `python3 -B studies/logarithm/fern/bound.py` | 驗 2,938 個內點單價和 85.29% 保證。另跑 [audit.py](studies/logarithm/fern/audit.py) 核對橫穿路。 |
+
 ## 095 至 097　分岔、64 點與最小外框
 
 以下都從倉庫根目錄執行。[驗證程式](tools/verify_routes.py) 在暫存目錄逐項重建，結束時自動清理。三篇共用 [091](studies/crest/README.md) 的程式、圖庫或證書，請保留完整倉庫結構。
@@ -31,7 +47,7 @@ python3 -B tools/verify_routes.py
 
 ## 檢查自己畫的斜框
 
-針對[問題 Q1d 與 Q2b](OPEN_PROBLEMS.md)，可直接檢查一張盤面。把指令末尾的路徑換成你自己的檔案即可。
+針對[問題 Q1e 與 Q2b](OPEN_PROBLEMS.md)，可直接檢查一張盤面。把指令末尾的路徑換成你自己的檔案即可。
 
 ```bash
 python3 -B tools/frame.py studies/plume/six0.txt
@@ -60,10 +76,10 @@ python3 -B tools/frame.py --free-l18 studies/lantern/early.txt
 | 目標 | 指令 | 成功時要看到什麼 |
 |---|---|---|
 | [原賽大盤](studies/flex/README.md) | `(cd studies/flex && bash run.sh)` | 兩張盤面都超過 20%，佇列與位元模擬一致。 |
-| [漸近下界與分岔拼法的極限](studies/crest/README.md) | `(cd studies/crest && python3 -B verify.py)` | `candidate packs 21303 records 557` 和 `All checks passed.`。加 `--lower` 可只驗構造。 |
+| [舊分岔拼法的極限](studies/crest/README.md) | `(cd studies/crest && python3 -B verify.py)` | `candidate packs 21303 records 557` 和 `All checks passed.`。加 `--lower` 可只驗構造。 |
 | [第 96 層下界](studies/summit/README.md) | `(cd studies/summit && python3 -B verify.py)` | 兩種第 96 層構造得到相同分數，最後顯示 `All independent checks passed.` |
 | [逐層拼窗](studies/loft/README.md) | `(cd studies/loft && python3 -B verify.py)` | 重新解壓、編譯並枚舉，結果為 `588413/2560000`。 |
-| [全域上界](studies/nook/README.md) | `python3 -B studies/nook/verify.py` | 比對四份報告，得到 `58827/256000`。加 `--quick` 可只跑三色小圖與報告算術。 |
+| [缺角上界](studies/nook/README.md) | `python3 -B studies/nook/verify.py` | 比對四份報告，得到 `58827/256000`。加 `--quick` 可只跑三色小圖與報告算術。 |
 | [固定斜框](studies/plume/README.md) | `(cd studies/plume && bash replay.sh)` | `all 2 271357114` 和 `Only optimal first probe [(29, -1)]`。 |
 | [固定斜框的加枝上限](studies/sprout/README.md) | `python3 -B studies/sprout/verify.py` | 實盤 2,160 組，720 個上界全部吻合，依序得到 4、4、5、6、8。 |
 | [放開第 23 回合和外邊](studies/harbor/README.md) | `python3 -B studies/harbor/verify.py` | 144 組上下界相符，20 組繞路可多拿一顆，總數最多 131。加 `--examples` 可只驗盤面和分區。 |
@@ -74,7 +90,9 @@ python3 -B tools/frame.py --free-l18 studies/lantern/early.txt
 
 ### 下界怎麼驗？
 
-[091 的驗證器](studies/crest/verify.py) 對 4,371 張基本圖跑 BFS，再沿著共用的 11,107 個節點重算 557 組八圖。第 352 層的 [完整分數](studies/crest/checks.txt) 由最後一組的 `total` 除以 $8W_0B_0$ 得到。接著 [upper.py](studies/crest/upper.py) 檢查任意樹形，證明這套拼法的極限與新下界相差至多 $10^{-106}$ 個百分點。這一步的上界只適用於該家族。整套重跑約 10 至 15 秒，另跑 `(cd studies/crest && python3 -B find.py)` 可重建證書。
+[099](studies/assembly/acorn/verify.py) 從 32 張基本圖開始，按證書重做每次合併。[八張成品](studies/assembly/acorn/checks.txt)在同一距離合計 152,101,483,873,019 顆，除以 $8W_0B_0=746282024851584$。最後六行是條件式計算，未計入下界。
+
+[091 的驗證器](studies/crest/verify.py) 對 4,371 張基本圖跑 BFS，再沿著共用的 11,107 個節點重算 557 組八圖。第 352 層的 [完整分數](studies/crest/checks.txt) 由最後一組的 `total` 除以 $8W_0B_0$ 得到。接著 [upper.py](studies/crest/upper.py) 檢查任意樹形，證明這套拼法的極限與第 352 層的下界相差至多 $10^{-106}$ 個百分點。這一步的上界只適用於該家族。整套重跑約 10 至 15 秒，另跑 `(cd studies/crest && python3 -B find.py)` 可重建證書。
 
 作為比較，[076 的驗證器](studies/summit/verify.py) 算出的第 96 層下界是
 
@@ -85,6 +103,8 @@ $$
 [原始紀錄](studies/summit/checks.txt)也包含假設找到新盤面後可能得到的數值，標為 CONDITIONAL。這些假設值不計入已知下界。
 
 ### 上界怎麼驗？
+
+[098](studies/panes/verify.py) 從 [090 的係數表](studies/nook/README.md) 開始重算。兩個保留門檻與最後上限給出 $29400415845/128000000000=5880083169/25600000000$。詳見[枚舉報告](studies/panes/upper-report.txt)。
 
 [090 的驗證器](studies/nook/verify.py) 解開四張係數表，重跑三色小圖、實盤、座標與完整枚舉。它沿用 [055](studies/stone/README.md) 的 1,847,613,186 種距離標記，重算邊長 5、6、7 的費用和上限，並把 4,741 類帶缺角的 6×6 窗送進下一輪。Apple Silicon 上完整重算約需 8 分鐘，視負載而定。
 
@@ -106,7 +126,7 @@ $$
 
 ## 只打包一篇
 
-若已用 Git 複製整個倉庫，可在根目錄執行下列指令。把 `summit` 換成[索引](INDEX.md)中的目錄名即可。這會使用當前提交的版本。單篇 ZIP 僅包含該目錄。跨篇閱讀連結與 095 至 097 的整套驗證需要完整倉庫。
+若已用 Git 複製整個倉庫，可在根目錄執行下列指令。把 `summit` 換成[索引](INDEX.md)中的目錄名即可。這會使用當前提交的版本。單篇 ZIP 僅包含該目錄。若要跟著跨篇連結閱讀，或重跑會用到其他篇圖庫和程式的驗證，請保留完整倉庫。
 
 ```bash
 mkdir -p dist

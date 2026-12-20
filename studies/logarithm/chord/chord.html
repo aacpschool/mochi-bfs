@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 106｜一棵樹的三種速度</title>
+<style>
+:root{--paper:#f6f6ee;--ink:#172f3a;--line:#d2ddd8;--sub:#4f6470;--blue:#1746a1;--orange:#ac4118;--teal:#006459;--light:#e4f2e8}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:26px clamp(12px,4vw,42px) 54px}
+header,nav,.choose,.bar,.legend,.line{display:flex;align-items:center;flex-wrap:wrap;gap:8px 12px}
+header,.line{justify-content:space-between}
+header,small,p.note,.legend{font-size:.91rem;color:var(--sub)}
+header{font-weight:650}header strong,output,a{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.8rem,4vw,2.55rem);line-height:1.2;margin:25px 0 10px;letter-spacing:.015em}
+h2{font-size:1.16rem;margin:0 0 6px}p{margin:.5em 0 1em}p:last-child{margin-bottom:0}
+article{background:white;border-radius:16px;border:1px solid var(--line);padding:clamp(12px,2.25vw,24px);margin:18px 0}
+button{font:inherit;font-size:.96rem;background:white;color:var(--ink);font-weight:650;cursor:pointer;border:1px solid #adc3c3;border-radius:9px;padding:6px 13px}
+button[aria-pressed=true],button:hover{background:var(--teal);border-color:var(--teal);color:white}
+
+body{background:linear-gradient(#edf4ee,transparent 440px),var(--paper)}
+label{font-weight:650}input{accent-color:var(--teal);display:block;width:100%;margin:8px 0}
+.choices,.stats{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:20px}
+.stats{grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin:16px 0;border:1px solid var(--line)}
+.stats div{background:#f6fbf8;padding:10px 14px}.stats b{display:block;color:var(--teal);font-size:clamp(1.1rem,3vw,1.55rem)}
+.svg{display:block;width:100%;height:auto;margin-top:5px}.line{gap:3px 12px}
+.key{display:inline-block;width:25px;border-top:3px solid;vertical-align:middle;margin-right:5px}
+.legend{justify-content:center;font-weight:600}.legend span:nth-child(1){color:var(--blue)}.legend span:nth-child(2){color:var(--orange)}.legend span:nth-child(3){color:var(--teal)}
+th,td{padding:9px 4px;text-align:right;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}table{width:100%;border-collapse:collapse}
+.call{padding:12px 16px;background:#eaf4ee;border-radius:12px}button:focus-visible,input:focus-visible{outline:3px solid var(--orange)}
+@media(max-width:630px){.choices{grid-template-columns:1fr 1fr;gap:6px 18px}.choices label:first-child{grid-column:1/3}.stats div{padding:7px}.stats small{font-size:.8rem}.stats b{font-size:1rem}table{font-size:.85rem}.stats{margin-bottom:10px}.key{width:19px}nav{gap:6px}}
+@media(max-width:390px){.stats{grid-template-columns:1fr}.stats div{display:flex;justify-content:space-between;align-items:center}.legend{font-size:.78rem}.line{font-size:.93rem}td,th{padding-inline:1px}}
+</style>
+<main>
+<header><strong>糰子大家族　106</strong><nav><a href="../proofs.md#chord">讀證明</a><a href="../veil/veil.html">長廊上限</a></nav></header>
+<h1>同時抵達，只要三種速度</h1>
+<p>把一排入口縮到寬 1。每次分岔，左支全速走，右支等候或半速走。右邊的孩子會把整張圖左右翻轉。試著改變單價，看兩支在哪裡交棒。</p>
+<article>
+<div class="choices">
+<label><span class="line"><span>時間單價 λ</span><output id="lv"></output></span><input id="lam" type="range" min="5" max="104" value="50"></label>
+<label><span class="line"><span>展開層數</span><output id="dv"></output></span><input id="depth" type="range" min="1" max="8" value="4"></label>
+<label><span class="line"><span>從第幾行開始</span><output id="tv"></output></span><input id="type" type="range" min="0" max="10" value="0"></label>
+</div>
+<div class="choose"><button data-k="20">少走橫路</button><button data-k="50">先等再走</button><button data-k="80">直接半速</button><button data-k="104">面積下限</button></div>
+<div class="stats">
+<div><small>出發位置</small><b id="start"></b></div>
+<div><small>右孩子寬度</small><b id="width"></b></div>
+<div><small>最佳橫移單價 p</small><b id="price"></b></div>
+</div>
+<p class="legend"><span><i class="key"></i>全速</span><span><i class="key" style="border-top-style:dashed"></i>半速</span><span><i class="key" style="border-top-style:dotted"></i>等候</span></p>
+<svg class="svg" id="scene" viewBox="0 0 860 456" role="img" aria-label="樹的水平位置和倒數時間圖"></svg>
+<p class="note">橫軸是位置，越往下，剩餘時間越短。淺色三角形是末段還要接完的範圍，底部的線是同一抵達時刻。虛線位置是第一個分界。</p>
+</article>
+<article>
+<h2>只看第一個分岔</h2>
+<p id="fork" aria-live="polite" class="call"></p>
+<table><thead><tr><th>去處</th><th>耗時</th><th>橫移</th><th>面積</th><th>到達倒數</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="note" id="cost"></p>
+<p>面積取「耗時的 1.5 倍」和「耗時加橫移」之中較大的。面積乘上 2λ/3，再加上橫移乘以 p，就是證明中的費用。本圖展示一維模型，真實格子還得排得下路和牆。</p>
+</article>
+</main>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),cap=1.5*Math.log(2),fmt=x=>Math.abs(x).toFixed(5);
+function solve(l){
+ const d=l/3,N=120;
+ function cols(s){
+  const u=[s],r=Math.exp(-(s+l)/2);
+  let w=Math.exp(-l/2),sum=0;
+  for(let i=0;i<N;i++){
+   const t=Math.min(s+l-u[i],s+(d-u[i])/3);
+   u.push(t);sum+=w*Math.exp(-t/2);w*=r;
+  }
+  return {u,sum};
+ }
+ let a=d,b=6;
+ for(let j=0;j<55;j++){
+  const c=(a+b)/2;
+  if(cols(c).sum>1)a=c;else b=c;
+ }
+ const u=cols(b).u,ds=[];
+ let Z=1,z=0;
+ for(let i=N-1;i>=0;i--){
+  const g=Math.max(0,u[i+1]-b+d),c=Z*Math.exp(-u[i]-g);
+  Z=Math.exp(g-l)+c;
+  const q=c/Z,h=q*(1-z),wait=g<1e-13;
+  z=wait?h:(1+h)/3;
+  ds[i]={q,z,wait};
+ }
+ return {ds,p:b-d};
+}
+function fork(ds,i){
+ const {q,z,wait}=ds[i],b=1-q,t=1-z,L=b*(1-ds[0].z),R=q*(1-ds[i+1].z);
+ return [{i:0,start:0,w:b,t:L,x:L,dt:t-L,dx:t-L,s:0},{i:i+1,start:1,w:-q,t:R,x:1-R,dt:t-R,dx:z-R,s:wait?2:1}];
+}
+function draw(){
+ const k=+$("lam").value,l=Math.min(k/100,cap),d=+$("depth").value,i=+$("type").value,{ds,p}=solve(l);
+ const {q,z,wait}=ds[i],t=1-z,B=fork(ds,i);
+ for(const [id,val] of Object.entries({lv:k===104?"3 ln 2 / 2":l.toFixed(2),dv:d,tv:i,start:fmt(t),width:fmt(q),price:fmt(p)}))$(id).textContent=val;
+ document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.k===k));
+ const X=x=>40+780*x,Y=y=>405-375*y/t;
+ let lines="",fills="",dots="";
+ function branch(lo,w,n,levels){
+  const x=1-ds[n].z,root=X(lo+w*x),y=Y(Math.abs(w)*x);
+  if(!levels){
+   fills+=`<path d="M ${X(lo)} 405 L ${root} ${y} L ${X(lo+w)} 405 Z" fill="#dcece5" stroke="white" stroke-width="1.5"/>`;
+   return;
+  }
+  for(const c of fork(ds,n)){
+   const end=X(lo+w*c.x),ty=Y(Math.abs(w)*c.t);
+   lines+=`<path d="M ${root} ${y} L ${end} ${ty}" stroke="${["#1746a1","#ac4118","#006459"][c.s]}" stroke-width="${levels===d?4.6:3}" stroke-dasharray="${["none","10 6","1 6"][c.s]}"/>`;
+   branch(lo+c.start*w,w*c.w,c.i,levels-1);
+  }
+  dots+=`<circle cx="${root}" cy="${y}" r="${levels===d?7:3.4}" fill="#142c34" stroke="white" stroke-width="1"/>`;
+ }
+ branch(0,1,i,d);
+ $("scene").innerHTML=`<g font-size="22" fill="#435b65"><text x="34" y="35">倒數 ${t.toFixed(3)}</text><text x="34" y="438">0</text><text x="820" y="438" text-anchor="end">1</text></g>
+ <path stroke="#96b2ad" stroke-dasharray="5 6" d="M ${X(1-q)} 18 V 405" stroke-width="2"/>${fills}<path d="M40 405 H820" stroke="#72928b" stroke-width="2"/><g fill="none" stroke-linecap="round">${lines}</g>${dots}`;
+ $("fork").textContent=`左支全速往左，回到第 0 行。右支${wait?"原地等候":"以半速往右走"}，接手第 ${i+1} 行的鏡射。`;
+ let fee=0;
+ $("rows").innerHTML=B.map((c,j)=>{
+  const area=Math.max(1.5*c.dt,c.dt+c.dx);
+  fee+=2*l*area/3+p*c.dx;
+  return `<tr><td>${j?"右支":"左支"}</td>${[c.dt,c.dx,area,c.t].map(v=>`<td>${fmt(v)}</td>`).join("")}</tr>`;
+ }).join("");
+ $("cost").textContent=`這一個分岔共付 ${fmt(fee)}，以下各層還要另計。`;
+}
+document.querySelectorAll('input').forEach(e=>e.oninput=draw);
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{$("lam").value=b.dataset.k;draw()});
+draw();
+</script>
+</html>

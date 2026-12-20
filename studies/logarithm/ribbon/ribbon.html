@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>糰子大家族 106｜路格不算面積，能換到更高的密度嗎？</title>
+<style>
+:root{--ink:#1c3646;--teal:#00665c;--orange:#ac461e;--mute:#506678;--light:#e7f0ec;--stroke:#cedbd9;--gold:#fabb5f}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);font:16px/1.65 system-ui,"PingFang TC",sans-serif;background:#f6f7ef;font-variant-numeric:tabular-nums}
+main{max-width:1000px;margin:auto;padding:28px clamp(12px,4vw,40px) 54px}
+header,nav,.legend,.bar{display:flex;align-items:center;flex-wrap:wrap;gap:8px 13px}
+header{justify-content:space-between;font-size:.91rem;color:var(--teal);font-weight:650}
+h1{font-size:clamp(1.8rem,4.1vw,2.5rem);margin:24px 0 12px;line-height:1.2;letter-spacing:.01em}
+h2{font-size:1.18rem;margin:0 0 6px}p{margin:.6em 0 1em}p:last-child{margin-bottom:0}
+article{border-radius:16px;border:1px solid var(--stroke);background:#fff;margin:18px 0;padding:clamp(13px,2.1vw,23px)}
+a,output,strong{color:var(--teal);font-weight:700;text-underline-offset:4px}
+label{flex:1;min-width:150px;font-weight:650}label span{display:flex;justify-content:space-between}
+input{display:block;width:100%;accent-color:var(--teal);margin:8px 0;cursor:pointer}
+button{font:inherit;font-weight:650;padding:5px 12px;color:var(--ink);background:#fff;border:1px solid #b8cbcb;border-radius:9px;cursor:pointer}
+button[aria-pressed=true],button:hover{background:var(--teal);border-color:var(--teal);color:white}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+nav{gap:6px}.bar{margin:12px 0;gap:12px 24px}
+.legend,.note{font-size:.91rem;color:var(--mute)}.legend i{display:inline-block;width:.78em;height:.78em;border-radius:3px;margin-right:.4em;background:var(--tone)}
+.banner{background:var(--light);color:var(--teal);border-radius:10px;padding:10px 14px;font-weight:650;margin-top:14px}
+.twins{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 6%}
+section{text-align:center}section b{font-size:1.18rem;display:block;margin-top:8px}
+section small{font-size:.96rem;color:var(--mute)}.grid{width:min(325px,100%);margin:10px auto;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:3px;font-weight:650;font-size:clamp(.95rem,2.6vw,1.25rem)}
+.grid>*{aspect-ratio:1;display:flex;align-items:center;justify-content:center;border-radius:6px;padding:0;line-height:1;background:#edf1f1;min-width:0}
+.grid button{color:white;background:var(--teal);border:none}.grid .road{background:#b34b1e;color:white}.road svg{width:100%;height:100%}.grid .num{color:#273f6b;background:#dde6f5}.grid .chosen,.grid button:hover{background:#ffe0a4;color:#573300;box-shadow:inset 0 0 0 2px #dc8824}
+#stats{display:grid;gap:10px;grid-template-columns:1fr 1fr}
+#stats div{background:#eef3f2;padding:10px 14px;border-radius:9px;font-size:.92rem;color:var(--mute)}
+#stats b{display:block;font-size:1.4rem;color:var(--ink)}.meter{height:14px;position:relative;overflow:hidden;background:#e5ebeb;border-radius:5px;margin:15px 0 7px}
+#ceiling{height:100%;background:var(--teal)}.meter i{height:100%;position:absolute;top:0;width:2px;background:#b2531e;left:80%}
+@media(max-width:640px){main{padding-top:15px}.twins{gap:12px;grid-template-columns:1fr}.grid{width:min(278px,100%)}section b{font-size:1.07rem}.grid>*{border-radius:4px}label{flex-basis:100%}.legend{font-size:.83rem;gap:6px 10px}button{padding:5px 10px;font-size:.95rem}.bar{gap:7px}#stats div{padding:7px 8px;font-size:.8rem}#stats b{font-size:1rem}}
+</style>
+<main>
+<header><span>糰子大家族　106</span><a href="../proofs.md#ribbon">回到長廊上界</a></header>
+<h1>路格不算面積，比例會更高嗎？</h1>
+<p>切一塊正方形，把早期走過的路從分母扣掉。路旁不能長糰子，也不能接上最後幾步。試著換個大小，比較這兩種效果。</p>
+<article>
+<div class="bar"><h2>方塊邊長</h2><nav id="sizes" aria-label="方塊邊長"></nav></div>
+<div class="legend"><span><i style="--tone:#00665c"></i>目標 0</span><span><i style="--tone:#dde6f5"></i>回溯步數</span><span><i style="--tone:#b34b1e"></i>早期路</span><span><i style="--tone:#edf1f1"></i>空地</span></div>
+<p class="note">點任一個 0，沿著 1、2、3 逐格走回邊界。邊界上的 0 可以直接停下。</p>
+<div class="twins">
+<section><b>允許放路</b><small id="desc0"></small><div class="grid" id="box0"></div><strong id="ratio0"></strong></section>
+<section><b>路必須進入內部</b><small id="desc1"></small><div class="grid" id="box1"></div><strong id="ratio1"></strong></section>
+</div>
+<div class="banner" id="trace" aria-live="polite"></div>
+<p class="note">兩張都用邊界放寬的規則，各自取到最高比例。這裡可以有多個入口。真實長廊只有一個起點，分母包含路格和空地。這幾個小尺寸還無法判斷無限大的情況。</p>
+</article>
+<article>
+<h2>長廊的 20% 門檻</h2>
+<p>若寬度 W 趨近無限，高度約為 c ln W，同一距離層最多可以占全盤多少？</p>
+<div class="bar">
+<label><span>高度係數 c <output id="factor"></output></span><input id="idx" type="range" min="0" value="0"></label>
+<nav id="presets" aria-label="選取高度係數"></nav>
+</div>
+<div id="stats" aria-live="polite"><div>全盤密度上限<b id="rho"></b></div><div>正方形比例保留上限<b id="ratio"></b></div></div>
+<div class="meter" aria-hidden="true"><div id="ceiling"></div><i></i></div>
+<p class="note">綠條為上限，橘線是五分之一。最右側代表 25%。</p>
+<p id="threshold"></p>
+<p class="note">滑桿沿著<a href="report.txt">驗證表</a>的 126 個數值移動，兩個百分比都往上取整。若需要一張真的能得分的圖，可以看<a href="../../passage/twins/twins.html">共用等待路</a>。</p>
+</article>
+</main>
+<script>
+"use strict";
+const boards={"3":[[0,1,0,-1,0,-1,0,-1,0],[-2,-2,-1,-1,-2,-2,0,-1,-2]],"4":[[0,1,0,-1,-1,0,-1,0,0,-1,0,1,-1,0,-1,0],[-1,-2,-2,-1,-2,-2,-1,0,-2,-1,0,1,-1,0,-1,0]],"5":[[0,1,0,1,0,-1,0,-1,0,-1,0,-1,0,-1,0,-1,0,1,0,-1,0,-1,2,-1,0],[0,-1,-2,-2,-1,1,0,-1,-2,-2,0,-1,0,-1,-2,-1,0,1,0,-1,0,-1,2,-1,0]],"6":[[0,1,0,1,0,-1,-1,0,-1,0,-1,0,0,-1,-1,-1,0,1,1,0,-1,0,-1,0,0,-1,0,1,0,-1,-1,0,-1,2,-1,0],[0,1,0,1,0,-1,-1,0,-1,0,-1,0,0,-1,-1,-1,0,1,1,0,-1,-1,-1,0,0,-1,-2,-2,-2,-1,-1,-2,-2,-1,-2,-2]],"7":[[0,1,0,1,0,-1,0,-1,0,-1,0,-1,0,-1,0,-1,0,-1,0,1,2,-1,0,1,0,-1,0,-1,0,-1,2,1,0,-1,0,-1,-1,3,2,1,0,-1,0,-1,4,-1,0,-1,0],[0,-1,2,-1,-2,-2,-1,-1,0,1,0,-1,-2,-2,0,-1,0,-1,0,-1,-1,1,0,-1,0,1,2,3,0,-1,0,-1,0,1,-1,-1,0,1,0,-1,0,-1,0,-1,2,-1,0,-1,0]],"8":[[0,1,0,1,0,1,0,-1,-1,0,-1,0,-1,0,-1,0,0,-1,0,1,0,-1,0,1,1,0,-1,2,1,0,-1,0,0,1,2,3,2,1,0,-1,-1,0,-1,4,-1,0,-1,0,0,-1,-1,5,-1,-1,0,1,-1,0,-1,6,-1,0,-1,0],[0,1,0,1,0,1,0,-1,-1,0,-1,0,-1,0,-1,0,0,-1,-1,-1,-1,-1,0,1,1,0,-1,-2,-2,-2,-1,0,0,-1,-1,-2,-1,-2,-2,-1,1,0,-1,-2,-2,-1,-2,-2,0,-1,0,-1,-2,-2,-1,-1,-1,0,1,0,-1,-2,-1,0]]};
+const report=[["0.5","1.173988","0.269326"],["0.6","2.639430","0.604596"],["0.7","4.719514","1.078743"],["0.8","7.289871","1.661837"],["0.9","10.201280","2.318580"],["1","13.318159","3.017331"],["1.1","16.532415","3.733254"],["1.2","19.764212","4.448364"],["1.3","22.957652","5.150381"],["1.4","26.075369","5.831379"],["1.5","29.093658","6.486582"],["1.6","31.998578","7.113421"],["1.7","34.783017","7.710836"],["1.8","37.444549","8.278773"],["1.9","39.983896","8.817827"],["2","42.403851","9.329002"],["2.1","44.708509","9.813541"],["2.2","46.902743","10.272809"],["2.3","48.991836","10.708219"],["2.4","50.981230","11.121182"],["2.5","52.876365","11.513075"],["2.6","54.682559","11.885217"],["2.7","56.404944","12.238863"],["2.8","58.048423","12.575195"],["2.9","59.617643","12.895322"],["3","61.116990","13.200278"],["3.1","62.550587","13.491027"],["3.2","63.922296","13.768465"],["3.241","64.467655","13.878562"],["3.3","65.235732","14.033423"],["3.4","66.494272","14.286672"],["3.5","67.701069","14.528929"],["3.6","68.859063","14.760856"],["3.7","69.970999","14.983069"],["3.8","71.039435","15.196138"],["3.9","72.066759","15.400594"],["4","73.055199","15.596929"],["4.1","74.006834","15.785600"],["4.2","74.923608","15.967031"],["4.3","75.807336","16.141620"],["4.329","76.057859","16.191185"],["4.4","76.671313","16.321777"],["4.5","77.502501","16.498720"],["4.6","78.297549","16.667969"],["4.7","79.058766","16.830017"],["4.8","79.788265","16.985313"],["4.9","80.486724","17.134270"],["5","81.145261","17.277269"],["5.1","81.764733","17.414660"],["5.2","82.348436","17.546767"],["5.3","82.899304","17.673888"],["5.4","83.419960","17.796301"],["5.5","83.912756","17.914263"],["5.6","84.379806","18.028013"],["5.7","84.823017","18.137770"],["5.8","85.244114","18.243743"],["5.9","85.644661","18.346124"],["6","86.026079","18.445092"],["6.1","86.389661","18.540816"],["6.2","86.736589","18.633451"],["6.3","87.067943","18.723146"],["6.4","87.384714","18.810037"],["6.5","87.687810","18.894255"],["6.6","87.978067","18.975921"],["6.7","88.256256","19.055150"],["6.8","88.523088","19.132047"],["6.9","88.779218","19.206717"],["7","89.025256","19.279252"],["7.1","89.261764","19.349745"],["7.2","89.489265","19.418279"],["7.2212","89.536385","19.432564"],["7.3","89.708246","19.484935"],["7.4","89.919159","19.549790"],["7.5","90.122425","19.612916"],["7.6","90.318437","19.674380"],["7.7","90.507562","19.734248"],["7.8","90.690143","19.792581"],["7.86","90.796686","19.826868"],["7.9","90.866502","19.849437"],["8","91.036939","19.904872"],["8.1","91.201737","19.958938"],["8.1776","91.325903","19.999982"],["8.2","91.361159","20.011685"],["8.3","91.515456","20.063161"],["8.4","91.664860","20.113412"],["8.5","91.809593","20.162480"],["8.6","91.949861","20.210407"],["8.7","92.085860","20.257233"],["8.8","92.217774","20.302994"],["8.9","92.345779","20.347726"],["8.9577","92.417924","20.373083"],["9","92.470038","20.391465"],["9.1","92.590708","20.434243"],["9.2","92.707935","20.476090"],["9.3","92.821860","20.517038"],["9.4","92.932614","20.557114"],["9.5","93.040323","20.596346"],["9.6","93.145107","20.634762"],["9.7","93.247078","20.672385"],["9.8","93.346343","20.709240"],["9.9","93.443005","20.745305"],["10","93.537162","20.780408"],["10.1","93.628904","20.814563"],["10.2","93.718321","20.847806"],["10.3","93.805497","20.880169"],["10.4","93.890511","20.911685"],["10.5","93.973440","20.942386"],["10.6","94.054357","20.972300"],["10.7","94.133331","21.001455"],["10.8","94.210429","21.029878"],["10.9","94.285714","21.057595"],["11","94.359247","21.084630"],["11.1","94.431086","21.111007"],["11.2","94.501287","21.136747"],["11.3","94.569903","21.161872"],["11.4","94.636985","21.186403"],["11.5","94.702582","21.210359"],["11.6","94.766741","21.233759"],["11.7","94.829507","21.256621"],["11.8","94.890923","21.278962"],["11.9","94.951031","21.300798"],["12","95.009870","21.322147"],["15","96.332548","21.794013"],["20","97.506287","22.196911"],["50","99.225089","22.747432"],["100","99.666735","22.877340"]];
+const $=id=>document.getElementById(id);
+let n=8;
+function menu(id,values,fn){
+  const root=$(id);
+  for(const v of values){
+    const b=document.createElement("button");
+    b.textContent=v;b.value=v;b.onclick=()=>fn(v);root.append(b);
+  }
+}
+function active(id,value){
+  for(const b of $(id).children)b.setAttribute("aria-pressed",b.value===String(value));
+}
+function ns(i){
+  return [i-n,i-1,i+1,i+n].filter(j=>j>=0&&j<n*n&&Math.abs(i%n-j%n)<2);
+}
+function back(a,i){
+  const path=[i];
+  while(ns(i).length===4){
+    i=ns(i).find(j=>a[j]===a[i]+1);
+    if(i===undefined)throw Error("Missing parent");
+    path.push(i);
+  }
+  return path;
+}
+function select(mode,i){
+  const a=boards[n][mode],path=back(a,i);
+  document.querySelectorAll(".grid .chosen").forEach(el=>el.classList.remove("chosen"));
+  path.forEach(j=>$("box"+mode).children[j].classList.add("chosen"));
+  const who=mode?"路進入內部":"允許放路";
+  $("trace").textContent=`${who}的圖，第 ${Math.floor(i/n)+1} 排第 ${i%n+1} 欄的 0`+
+    (path.length===1?" 已在邊界。":` 可以用 ${path.length-1} 步走到邊界。沿途標號為 ${path.map(j=>a[j]).join(" → ")}。`);
+}
+function render(k){
+  n=k;active("sizes",n);
+  let initial=[0,0],longest=0;
+  for(const mode of [0,1]){
+    const a=boards[n][mode],box=$("box"+mode);
+    box.replaceChildren();box.style.setProperty("--n",n);
+    const z=a.filter(x=>x===0).length,m=a.filter(x=>x===-2).length;
+    $("desc"+mode).textContent=`${z} 顆目標　${m} 格路`;
+    $("ratio"+mode).textContent=`${z} / ${n*n-m} = ${(100*z/(n*n-m)).toFixed(3)}%`;
+    a.forEach((x,i)=>{
+      const cell=document.createElement(x===0?"button":"div");
+      if(x>=0)cell.textContent=x;
+      if(x===0){
+        cell.setAttribute("aria-label",`第 ${Math.floor(i/n)+1} 排第 ${i%n+1} 欄的目標`);
+        cell.onclick=()=>select(mode,i);
+        const steps=back(a,i).length;
+        if(steps>longest){initial=[mode,i];longest=steps}
+      }else if(x>0)cell.className="num";
+      else if(x===-2){
+        cell.className="road";
+        const steps=ns(i).filter(j=>a[j]===-2);
+        cell.innerHTML='<svg viewBox="0 0 32 32" aria-label="路格">'+steps.map(j=>`<path d="M16 16L${16+16*(j%n-i%n)} ${16+16*(Math.floor(j/n)-Math.floor(i/n))}" stroke="white" stroke-width="3"/>`).join("")+'<circle cx="16" cy="16" r="3" fill="white"/></svg>';
+      }
+      box.append(cell);
+    });
+  }
+  select(...initial);
+}
+function slide(i){
+  $("idx").value=i;
+  const [c,z,r]=report[i];
+  $("factor").textContent=c;active("presets",c);
+  $("rho").textContent=r+"%";$("ratio").textContent=z+"%";
+  $("ceiling").style.width=(+r*4)+"%";
+  $("threshold").textContent=+r<20?"這個高度吃不到五分之一。":+r<20.37311922?"上界還低於正方形的已知構造。能否達到五分之一，這張表無法判定。":"這個上界沒有排除五分之一。是否已能做到，要另看構造。";
+}
+menu("sizes",[3,4,5,6,7,8],render);render(8);
+menu("presets",["3","7.2212","8.1776","8.9577","10"],t=>slide(report.findIndex(x=>x[0]===t)));
+$("idx").max=report.length-1;
+$("idx").oninput=()=>slide(+$("idx").value);
+slide(report.findIndex(t=>t[0]==="8.1776"));
+</script>
+</html>

@@ -1,0 +1,20 @@
+strip 75657 columns 3344 states 525260 arcs   length 17 OK
+8 x 8 corner minimum -36   Delta <= 36 + 3e + 4b - u
+1296 base paths checked including every residue pair above the threshold
+138 full triangles and 108 full rectangles, exactly one contact each
+56 examples with BFS, disjoint paths and latest common fork checked
+id  H   W  type  width   min-k   round   score
+ 0  60  78     t     11      70    2971      16
+ 1  60  78     t     17     130    2911      30
+ 2  60  78     t     23     214    2827      48
+ 3  60  78     t     29     320    2721      74
+ 4  60  78     t     35     450    2591      95
+ 5  60  78     t     41     610    2431     121
+ 6  60  78     t     47     788    2253     151
+ 7  33  90     r     12     303    1608      59
+ 8  33  90     r     17     402    1509      76
+ 9  33  90     r     22     506    1405      94
+10  33  90     r     27     617    1294     118
+11  33  90     r     32     719    1192     128
+12  33  90     r     37     820    1091     153
+13  33  90     r     47    1021     890     190

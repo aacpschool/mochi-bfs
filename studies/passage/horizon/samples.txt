@@ -1,0 +1,2 @@
+retained 408 checks 1224
+early extra dropped motion crossings marks 360223 120 105 108428 12272 47800

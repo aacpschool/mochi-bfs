@@ -1,0 +1,4 @@
+3x4 masks 2048 distance choices 1983
+hairpins 28 bad corners 56
+including random boards ('bad', 56) ('capped', 2127) ('early', 19439) ('layers', 2842) ('removed', 1160) ('targets', 10545) ('virtual', 17239)
+windows 124448 away from the top 58935

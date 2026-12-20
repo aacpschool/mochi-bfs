@@ -1,0 +1,38 @@
+common 19 disconnected 1 upper 20 lower 20 both 21
+last 7 block 0 9x14 free 88 old 68 best 68 kept 68 edits 0 ways 1
+last 7 block 1 9x13 free 84 old 64 best 64 kept 64 edits 0 ways 1
+last 7 block 2 8x10 free 60 old 46 best 46 kept 46 edits 0 ways 1
+last 7 block 3 9x21 free 143 old 102 best 102 kept 102 edits 0 ways 1
+last 7 best 280 kept 280 edits 0 ways 1
+last 8 block 0 9x14 free 96 old 68 best 68 kept 68 edits 0 ways 1
+last 8 block 1 9x13 free 90 old 64 best 64 kept 64 edits 0 ways 1
+last 8 block 2 10x30 free 226 old 148 best 149 kept 143 edits 20 ways 2
+last 8 best 281 kept 275 edits 20 ways 2
+last 9 block 0 9x14 free 96 old 68 best 68 kept 68 edits 0 ways 1
+last 9 block 1 9x13 free 90 old 64 best 64 kept 64 edits 0 ways 1
+last 9 block 2 10x30 free 231 old 148 best 149 kept 143 edits 20 ways 2
+last 9 best 281 kept 275 edits 20 ways 2
+replace copies 42848
+W 5504 B 4020 nodes 272
+0 w 5504 b 4020 c 4020 cells 14965548 D 9453 F 4505797
+1 w 5502 b 4020 c 4020 cells 14955948 D 9453 F 4504249
+2 w 5504 b 4018 c 4020 cells 14964353 D 9453 F 4504591
+3 w 5502 b 4018 c 4020 cells 14954256 D 9453 F 4503067
+4 w 5504 b 4020 c 4018 cells 14964214 D 9453 F 4504585
+5 w 5502 b 4020 c 4018 cells 14954184 D 9453 F 4503064
+6 w 5504 b 4018 c 4018 cells 14963018 D 9453 F 4503379
+7 w 5502 b 4018 c 4018 cells 14952492 D 9453 F 4501882
+total 36030614 area 177008640
+lower 18015307/88504320
+repack copies 44774
+W 4070 B 2746 nodes 220
+0 w 4070 b 2746 c 2746 cells 7528772 D 6753 F 2278336
+1 w 4068 b 2746 c 2746 cells 7526826 D 6753 F 2277213
+2 w 4070 b 2744 c 2746 cells 7524762 D 6753 F 2277504
+3 w 4068 b 2744 c 2746 cells 7522756 D 6753 F 2276388
+4 w 4070 b 2746 c 2744 cells 7524763 D 6753 F 2277504
+5 w 4068 b 2746 c 2744 cells 7522796 D 6753 F 2276386
+6 w 4070 b 2744 c 2744 cells 7520782 D 6753 F 2276670
+7 w 4068 b 2744 c 2744 cells 7518748 D 6753 F 2275556
+total 18215557 area 89409760
+lower 18215557/89409760

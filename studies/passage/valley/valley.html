@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一段路，兩側空隙｜糰子大家族 104</title>
+<style>
+:root{--ink:#133d37;--fog:#506e66;--paper:#f7f6ef;--green:#006957;--line:#c8dacf;--sky:#dcefe8;--red:#b84a20;--gold:#ffcc55}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main{margin:auto;max-width:1140px;padding:clamp(12px,3.5vw,42px)}
+header,nav,.row,.controls,.key,.levels{display:flex;align-items:center;gap:9px 18px;flex-wrap:wrap}
+header,.row{justify-content:space-between}
+header{padding-bottom:13px;border-bottom:1px solid var(--line);font-size:.92rem;font-weight:660}
+a{color:var(--green);text-underline-offset:5px}
+h1{font-size:clamp(2rem,4.15vw,3.1rem);line-height:1.18;letter-spacing:-.04em;margin:29px 0 13px}
+h2{margin:0;font-size:1.2rem;line-height:1.45}
+p{margin:7px 0 18px;color:var(--fog)}
+article{background:#fffefa;border:1px solid var(--line);border-radius:18px;padding:clamp(12px,2.3vw,25px);margin:0 0 19px}
+label{font-weight:640;flex:1 1 190px}
+output{float:right;color:var(--green);font-weight:720}
+input{accent-color:var(--green);height:20px;display:block;width:100%;margin:8px 0;cursor:pointer}
+button,select{font:inherit;font-weight:610;font-size:.94rem;min-height:40px;cursor:pointer;border-radius:10px;border:1px solid #abc3b7;background:white;color:var(--ink);padding:6px 13px}
+button:hover{background:#e5f2eb}
+#next{background:var(--green);color:white;border-color:var(--green)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 10px}
+.stats div{border-top:1px solid var(--line);padding-top:10px;color:var(--fog);font-size:.9rem}
+.stats strong{display:block;color:var(--ink);font-size:clamp(1.25rem,3vw,1.75rem);line-height:1.35}
+.stats #runs{color:var(--red)}
+canvas{display:block;width:100%;border-radius:9px;touch-action:pan-y;cursor:crosshair}
+.key{font-size:.88rem;margin-top:10px;gap:5px 17px;color:var(--fog)}
+.key span:before{content:"";display:inline-block;background:var(--bg);width:13px;height:13px;vertical-align:-1px;margin-right:6px;border-radius:3px}
+.key .dot:before{border:1px solid #764e00;border-radius:50%}
+#detail{margin-top:15px;padding:14px 16px;background:#f1f5ef;border-radius:12px}
+#hint{font-size:.94rem;margin:2px 0 11px}
+#tip{font-size:.9rem;margin:8px 0 0}
+.levels{align-items:stretch;gap:9px}
+.levels div{flex:1 1 240px;padding:11px 16px;background:var(--sky);border-radius:11px}
+.levels div:first-child{background:#f3f0e8}
+.levels b{display:block;font-size:1.45rem;margin-top:2px}
+.form{font-size:1.15rem;line-height:1.65;color:var(--green);font-weight:650}
+.note{font-size:.9rem;margin-bottom:0}
+@media(max-width:610px){.stats{grid-template-columns:1fr 1fr}.controls{gap:6px 10px}.controls label{flex-basis:100%}nav{gap:10px}#detail{padding:10px}#hint{font-size:.88rem}}
+@media(max-width:410px){.controls select{width:100%}.controls button{flex:1 1 auto}}
+</style>
+</head>
+<body>
+<main>
+<header><span>糰子大家族　104</span><nav><a href="../../../index.html">互動圖集</a><a href="../proofs.md#valley">讀證明</a><a href="family.py">構造程式</a></nav></header>
+<h1>一段路，兩側空隙</h1>
+<p>從左上角出發，最後一顆還差幾步，這裡就記幾。拖動時間帶，看看哪些欄有路正在走。點選空隙，找出終點是從哪一側進來的。</p>
+<article>
+<div class="controls">
+<label>倒數範圍 <output id="range"></output><input id="time" type="range" min="6" max="128" value="25" aria-label="倒數上限"></label>
+<select id="height" aria-label="盤面高度"><option value="5">5 排 × 129 欄</option><option value="7">7 排 × 129 欄</option><option value="9">9 排 × 129 欄</option></select>
+<button id="next">下一個空隙</button><button id="reset">重設</button>
+</div>
+<div class="stats">
+<div>橘色區段<strong id="runs"></strong></div>
+<div>橘色欄數<strong id="total"></strong></div>
+<div>含目標的空隙<strong id="used"></strong></div>
+<div>第 129 回合<strong id="score"></strong></div>
+</div>
+<canvas id="view" role="img" aria-label="完整盤面、橘欄分布和選取範圍，從零開始編欄號"></canvas>
+<div class="key"><span style="--bg:#184d46">可走</span><span style="--bg:#da5a29">倒數在範圍內</span><span style="--bg:#ffe1c4">橘欄</span><span class="dot" style="--bg:#ffcc55">目標</span><span style="--bg:#1688a0">選取範圍</span></div>
+<div id="detail">
+<h2 id="title"></h2>
+<p id="hint" aria-live="polite"></p>
+<canvas id="zoom" role="img" aria-label="選取區域的局部最短路及倒數"></canvas>
+<p id="tip">下圖格內是倒數。點一格可查最短距離。</p>
+</div>
+</article>
+<article>
+<h2>要吃到寬度的幾次方？</h2>
+<p>固定指數 a，目標是至少 W<sup>a</sup> 顆。比較最少排數的兩種漸近估算。</p>
+<div class="controls">
+<label>指數 a <output id="aLabel"></output><input id="exp" type="range" min="10" max="90" step="1" value="50"></label>
+<label>寬度 W <output id="wLabel"></output><input id="magnitude" type="range" min="10" max="500" step="5" value="100"></label>
+</div>
+<p class="form" id="eq"></p>
+<div class="levels"><div>只取第一項<b id="first"></b></div><div>加上分母的常數<b id="second"></b></div></div>
+<p class="note">這裡省略了趨近零的餘項。兩個數都只是大尺度估算，不能用來保證有限盤面的最少排數。上面的實盤專門示範證明如何切段。</p>
+</article>
+</main>
+<script>
+'use strict';
+const el=id=>document.getElementById(id),W=129;
+let H,grid,dist,parent,goals,marks,blocks,gaps,selected,low,high,zoomInfo,idx=65;
+function makeBoard(){
+  H=+el('height').value;
+  grid=Array.from({length:H},()=>Array(W).fill(0));
+  function child(x,y,dir,w){
+    for(let j=0;j<=w;j++)grid[y][x+dir*j]=1;
+    if(y+2>=H)return;
+    for(let t=Math.floor(w/2);t>=6;t=Math.floor(t/2)){
+      const span=2*Math.floor(t/2)-4,tap=x+dir*(w-span-2);
+      grid[y+1][tap]=1;child(tap,y+2,-dir,span);
+    }
+  }
+  child(0,0,1,128);
+  dist=Array(H*W).fill(-1);parent=Array(H*W).fill(-1);
+  const todo=[0];dist[0]=0;
+  for(const u of todo){
+    const x=u%W;
+    for(const v of [u-W,u+W,x?u-1:-1,x+1<W?u+1:-1]){
+      if(v<0||v>=W*H||dist[v]>=0||!grid[Math.floor(v/W)][v%W])continue;
+      dist[v]=dist[u]+1;parent[v]=u;todo.push(v);
+    }
+  }
+  goals=todo.filter(u=>dist[u]===128);
+}
+function segments(){
+  high=+el('time').value;low=Math.floor(high/3);
+  marks=dist.map(d=>d>=0&&128-d>=low&&128-d<=high);
+  blocks=[];
+  for(let x=1;x<W;x++){
+    const paid=grid.some((row,y)=>marks[y*W+x]);
+    if(!blocks.length||blocks.at(-1).paid!==paid)blocks.push({a:x,b:x,paid,from:[[],[]]});
+    let s=blocks.at(-1);s.b=x;
+  }
+  for(const s of blocks)if(!s.paid)for(const v of goals)if(v%W>=s.a&&v%W<=s.b){
+    let u=v;while(u%W>=s.a&&u%W<=s.b)u=parent[u];
+    s.from[u%W<s.a?0:1].push(v%W);
+  }
+  gaps=blocks.filter(x=>!x.paid&&x.from.flat().length);
+  el('range').textContent=`${low} 至 ${high} 步`;
+  el('runs').textContent=blocks.filter(x=>x.paid).length+' 段';
+  el('total').textContent=blocks.reduce((a,s)=>a+(s.paid?s.b-s.a+1:0),0)+' 欄';
+  el('used').textContent=gaps.length+' 處';
+  el('score').textContent=goals.length+' 顆';
+  el('next').disabled=!gaps.length;
+}
+function init(id,height){
+  const canvas=el(id),w=canvas.clientWidth,scale=Math.max(2,window.devicePixelRatio||1);
+  canvas.style.height=height+'px';canvas.width=Math.round(w*scale);canvas.height=Math.round(height*scale);
+  const c=canvas.getContext('2d');c.scale(scale,scale);
+  c.textAlign='center';c.textBaseline='middle';c.font='12px system-ui,sans-serif';
+  return c;
+}
+function paint(id,L,R,detail){
+  const width=el(id).clientWidth,step=width/(R-L+1);
+  const unit=detail?Math.min(step,31):Math.min(16,Math.max(9,step*1.8)),top=detail?20:22;
+  const bottom=top+unit*H,hh=bottom+29,c=init(id,hh);
+  c.fillStyle=detail?'#fffefa':'#f1f3ee';c.fillRect(0,0,width,hh);
+  const center=x=>(x-L+.5)*step;
+  for(const s of blocks){
+    if(!s.paid)continue;
+    c.fillStyle='#ffe1c4';c.fillRect((s.a-L)*step,top-4,(s.b-s.a+1)*step,unit*H+8);
+  }
+  for(let x=L;x<=R;x++)for(let y=0;y<H;y++){
+    const u=y*W+x,p=center(x),q=top+unit*(y+.5);
+    const gap=detail?1.1:Math.min(.7,step*.1);
+    if(!grid[y][x]){
+      if(detail){c.fillStyle='#e5ebe6';c.fillRect(p-1.4,q-1.4,2.8,2.8)}
+      continue;
+    }
+    c.fillStyle=marks[u]?'#da5a29':'#184d46';
+    c.fillRect(p-step/2+gap/2,q-unit/2+gap/2,step-gap,unit-gap);
+    if(dist[u]===128){
+      c.beginPath();c.arc(p,q,detail?unit*.45:Math.min(5,Math.max(2.7,step*.51)),0,2*Math.PI);
+      c.fillStyle='#ffcc55';c.fill();c.strokeStyle='#764e00';c.lineWidth=.9;c.stroke();
+    }
+    if(detail&&unit>=17){
+      const text=u===0?'S':String(128-dist[u]);
+      c.fillStyle=dist[u]===128?'#543900':'white';c.font=(text.length>2?'10':'12')+'px system-ui';c.fillText(text,p,q+.3);
+    }
+  }
+  const x0=step*(selected.a-L),x1=step*(selected.b-L+1);
+  c.beginPath();c.rect(x0,top-4,x1-x0,unit*H+8);c.strokeStyle='#1688a0';c.lineWidth=2;c.stroke();
+  c.fillStyle='#396058';c.font='12px system-ui';
+  const delta=detail?Math.ceil(32/step):width<560?32:16;
+  for(let x=L;x<=R;x++)if(x%delta===0)c.fillText(x,Math.min(width-13,Math.max(7,center(x))),bottom+17);
+  if(!detail){
+    c.fillStyle='#16758a';c.fillText(selected.a+'–'+selected.b,Math.max(23,Math.min(width-23,(x0+x1)/2)),10);
+  }else{
+    zoomInfo={L,R,step,unit,top};
+    for(let i=0;i<2;i++){
+      const coords=selected.from[i];if(!coords.length)continue;
+      const start=i?selected.b:selected.a,end=i?Math.min(...coords):Math.max(...coords);
+      const left=Math.max(L,Math.min(start,end)),right=Math.min(R,Math.max(start,end));
+      if(left<=right){
+        c.fillStyle='#16758a';c.fillText(i?'←':'→',center((left+right)/2),9);
+      }
+    }
+  }
+}
+function select(x){
+  idx=Math.max(1,Math.min(128,x));
+  selected=blocks.find(s=>idx>=s.a&&idx<=s.b);
+  const {a,b,paid,from}=selected;
+  el('title').textContent=`第 ${a}–${b} 欄 · ${paid?'橘段':'空隙'}`;
+  const inside=a>1&&b<W-1;
+  el('hint').textContent=paid?(inside?`這一段有 ${b-a+1} 欄，必須裝進一條從倒數 ${high} 到 ${low} 的路，至少 ${high-low+1} 格。`:'這一段碰到區間端點，可以從外面進來，計算上界時另外處理。'):
+    from.flat().length?from.map((xs,i)=>(i?'從右邊進來':'從左邊進來')+(xs.length?'，目標在第 '+xs.slice().sort((a,b)=>a-b).join('、')+' 欄。':'的目標有 0 顆。')).join(''):'這個空隙裡沒有目標。';
+  const count=Math.min(41,Math.max(13,Math.floor(el('zoom').clientWidth/19)));
+  const L=Math.max(0,Math.min(W-count,idx-Math.floor(count/2)));
+  paint('view',0,W-1,false);paint('zoom',L,L+count-1,true);
+  el('tip').textContent=`放大第 ${L}–${L+count-1} 欄。格內是倒數，點一格可查最短距離。`;
+}
+function refresh(){segments();select(idx)}
+function compute(){
+  const a=+el('exp').value/100,d=+el('magnitude').value,logW=d*Math.LN10,A=2*a*logW,B=Math.log(logW),q=Math.log(8*(1-a)/3);
+  el('aLabel').textContent=a.toFixed(2);el('wLabel').textContent='10 的 '+d+' 次方';
+  el('eq').textContent=`分母 ≈ ln ln W ${q>=0?'+':'−'} ${Math.abs(q).toFixed(4)}`;
+  el('first').textContent=(A/B).toFixed(2)+' 排';el('second').textContent=(A/(B+q)).toFixed(2)+' 排';
+}
+el('view').onclick=e=>select(Math.floor(W*e.offsetX/el('view').clientWidth));
+el('zoom').onclick=e=>{
+  const {L,R,step,unit,top}=zoomInfo,x=L+Math.floor(e.offsetX/step),y=Math.floor((e.offsetY-top)/unit);
+  if(y<0||y>=H||x>R)return;
+  const d=dist[y*W+x];
+  el('tip').textContent=`第 ${y} 排、第 ${x} 欄　`+(d<0?'這格不能走。':`最短距離 ${d}，倒數 ${128-d}。`);
+};
+el('time').oninput=refresh;el('height').onchange=()=>{makeBoard();refresh()};
+el('reset').onclick=()=>{idx=65;el('height').value=5;el('time').value=25;makeBoard();refresh()};
+el('next').onclick=()=>{const s=gaps.find(s=>s.a>selected.b)||gaps[0];if(s)select(Math.floor((s.a+s.b)/2))};
+el('exp').oninput=el('magnitude').oninput=compute;
+window.addEventListener('resize',()=>select(idx));
+makeBoard();refresh();compute();
+</script>
+</body>
+</html>

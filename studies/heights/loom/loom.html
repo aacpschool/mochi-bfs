@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一段路，兩個晚到的出口｜糰子大家族 105</title>
+<style>
+:root{--ink:#1e3545;--teal:#00695e;--leaf:#50701f;--pale:#e5eceb;--paper:#f6f6ef;--violet:#58449b;--rust:#ab421c;--mute:#526778}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1120px;margin:0 auto;padding:30px clamp(14px,4vw,40px) 60px}
+header,nav,.legend,.toolbar{display:flex;align-items:center;gap:8px 14px;flex-wrap:wrap}header{justify-content:space-between;color:var(--teal);font-size:.9rem;font-weight:700}
+a{color:var(--teal);text-underline-offset:4px}
+h1{font-size:clamp(1.8rem,4.5vw,2.85rem);line-height:1.15;margin:26px 0 .38em;letter-spacing:.02em}
+p{margin:.65em 0 1em}h2{font-size:1.24rem;margin:0}article{border:1px solid #cdd8d8;background:white;border-radius:18px;margin:18px 0;padding:clamp(13px,2.3vw,25px)}
+button{font:inherit;font-weight:650;color:var(--ink);background:white;border:1px solid #c4d1d4;padding:5px 13px;cursor:pointer;border-radius:9px}
+button[aria-pressed=true],button:hover{color:white;background:var(--teal);border-color:var(--teal)}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #ef9a23;outline-offset:3px}
+nav{margin:9px 0 15px;gap:6px}.toolbar{justify-content:space-between;margin-top:12px}
+label{flex:1;min-width:135px;font-weight:650}label span{display:flex;justify-content:space-between}output{color:var(--teal)}
+input{width:100%;accent-color:var(--teal);cursor:pointer;display:block;margin:9px 0}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:15px 0 6px}
+.metrics div{background:#f0f5f4;border-radius:10px;padding:8px 12px;color:var(--mute);font-size:.9rem}
+b{display:block;color:var(--ink);font-size:clamp(1.27rem,3.1vw,1.75rem)}
+.legend{font-size:.88rem;color:var(--mute);line-height:1.3}
+.legend i{display:inline-block;background:var(--tone);height:.8em;width:.8em;border-radius:3px;margin-right:.4em}
+.muted{font-size:.94rem;color:var(--mute)}article p:last-child{margin-bottom:0}
+#view{overflow:auto;overscroll-behavior-inline:contain;margin:18px auto 14px}svg{display:block;width:100%;margin:auto}
+#sums{font-size:1.11rem;line-height:1.75;margin-top:14px}strong{color:var(--teal)}
+#ratio{background:#e6efeb;color:var(--teal);border-radius:10px;margin-top:12px;padding:10px 14px;font-weight:700;font-size:clamp(1rem,3vw,1.35rem)}
+@media(max-width:650px){main{padding-top:16px}.metrics{grid-template-columns:repeat(2,1fr)}nav button{padding:4px 9px}label{flex-basis:100%}.toolbar{justify-content:flex-start;gap:6px}.toolbar button{font-size:.88rem}.legend{gap:6px 10px}}
+</style>
+<main>
+<header><span>糰子大家族　105</span><a href="../proofs.md#loom">回到雙支出口的證明</a></header>
+<h1>一段路，兩個晚到的出口</h1>
+<p>從左上角沿主路走到底，再往下繞。兩支可以一起繞很久，最後才分開。試試多放一組週期，左、右出口各會晚幾步到？</p>
+<article>
+<h2>換個高度</h2>
+<nav id="levels" aria-label="盤面高度"></nav>
+<div class="toolbar">
+<label><span>重複幾組 <output id="repeat"></output></span><input type="range" id="n" min="0" max="8" value="1"></label>
+<label><span>從入口走幾步 <output id="now"></output></span><input type="range" id="time" min="0" max="50" value="50"></label>
+<button id="split">到分岔</button><button id="finish">看全程</button>
+</div>
+<div class="metrics" aria-live="polite">
+<div>主路長度<b id="road"></b></div><div>分岔前一起繞<b id="common"></b></div>
+<div>左出口多等<b id="left" style="color:var(--violet)"></b></div><div>右出口多等<b id="right" style="color:var(--rust)"></b></div>
+</div>
+<div id="view"><svg id="map" role="img" aria-label="每一格的顏色表示它屬於哪段路"></svg></div>
+<div class="legend">
+<span><i style="--tone:var(--ink)"></i>主路</span>
+<span><i style="--tone:var(--teal)"></i>共用路</span>
+<span><i style="--tone:var(--violet)"></i>左支</span>
+<span><i style="--tone:var(--rust)"></i>右支</span>
+<span><i style="--tone:#ffca52"></i>這一步</span>
+<span><i style="--tone:#ced9de"></i>還沒到</span>
+</div>
+<div class="toolbar"><button id="zoom" aria-pressed="false">顯示各格距離</button><span id="status" class="muted"></span></div>
+</article>
+<article>
+<h2>多放一組，算一次增量</h2>
+<div id="sums"></div>
+<div id="ratio"></div>
+<p class="muted">兩個出口多等的總步數可以差幾步。以後接上左右兩張小圖時，各自補齊即可。固定高度後，把同樣的週期重複很多組，距離比就趨近上面這個分數。</p>
+</article>
+<p class="muted">每次調高度或組數都從入口重跑四鄰 BFS，沿著最短路找出分岔。格內數字包含還沒到的距離。寬圖可以左右滑動。</p>
+</main>
+<script>
+const parts={"3": [[7, 4, 7, 1], [5], 1, 8, [], []], "4": [[15, 8, 15, 1], [9, 11, 10, 11], 2, 5, [], []], "5": [[21], [17, 23, 20, 23], 4, 1, [], []], "6": [[43, 42, 43, 45, 37, 45], [33, 47, 40, 47], 2, 3, [], []], "7": [[83, 90, 107, 45, 101, 93], [93, 87, 88, 111, 33, 111, 88, 87, 93, 65], 3, 2, [], []], "8": [[189, 163, 186, 203, 89, 215, 180, 167, 185, 139, 186, 163, 189, 133], [187, 173, 183, 144, 183, 173, 187, 130], 1, 2, [131, 130], [130, 131]], "9": [[269, 379, 322, 379, 269, 373, 349, 355, 442, 139, 441, 353, 349, 373], [347, 338, 347, 365, 437, 149, 437, 365], 5, 8, [383, 320, 335, 329], [329, 377, 257]]}
+const $=id=>document.getElementById(id)
+let H=7,N=1,detail=false,board
+function solve(height,n) {
+ const h=height-2,[l,r,nl,nr,pre,post]=parts[h],pl=l[0]&l.at(-1),last=1<<(h-1),outer=1|last
+ let cap=1,fork=(1<<h)-1,end=2
+ if(h>4){
+   const mid=Math.log2(pl^outer)
+   cap=((1<<(mid+1))-1)|last
+   fork=1|((1<<h)-(1<<mid))
+   end=h+1
+ }
+ const m=[cap,pl,pl,...Array(nl*n).fill(l).flat(),pl,pl,fork,outer,outer,...pre,...Array(nr*n).fill(r).flat(),...post,outer,outer].map(x=>(x<<2)|1)
+ const w=m.length
+ m[w-1]|=2
+ const dist=new Int32Array(w*height).fill(-1),parent=dist.slice(),q=[0]
+ dist[0]=0
+ for(let i=0;i<q.length;i++){
+   const p=q[i],x=p%w,y=Math.floor(p/w)
+   for(const t of [x?p-1:-1,x<w-1?p+1:-1,y?p-w:-1,y<height-1?p+w:-1]){
+     if(t<0||dist[t]>=0||!(m[t%w]>>Math.floor(t/w)&1)) continue
+     dist[t]=dist[p]+1
+     parent[t]=p
+     q.push(t)
+   }
+ }
+ const A=end*w,B=w*height-1,path=p=>{const a=[];for(;p>=0;p=parent[p])a.push(p);return a.reverse()}
+ const x=path(A),y=path(B)
+ let j=0
+ while(j<x.length&&x[j]===y[j])j++
+ const groups=new Map()
+ for(let i=0;i<j;i++)groups.set(x[i],i<w?0:1)
+ for(const p of x.slice(j))groups.set(p,2)
+ for(const p of y.slice(j))groups.set(p,3)
+ return {w,q,dist,A,B,groups,fork:x[j-1],m:w-1,s:j-w,l:dist[A]-w+1,r:dist[B]-w+1,max:dist[q.at(-1)]}
+}
+const gcd=(a,b)=>b?gcd(b,a%b):a
+function make(){
+ N=+$('n').value
+ board=solve(H,N)
+ const {m,s,l,r,max}=board
+ $('time').max=max
+ $('time').value=max
+ $('repeat').value=N
+ for(const btn of $('levels').children)btn.setAttribute('aria-pressed',+btn.dataset.height===H)
+ for(const [id,value] of Object.entries({road:m,common:s,left:l,right:r}))$(id).textContent=value+' 步'
+ const b=solve(H,N+1),ds=b.s-s,dm=b.m-m,dz=b.l-l,g=gcd(dm,dz)
+ $('sums').innerHTML=`主路加長 <strong>${dm}</strong> 步。共用路多繞 <strong>${ds}</strong> 步，分開後左支多走 ${dz-ds} 步，右支多走 ${b.r-r-ds} 步。`
+ $('ratio').textContent=`每端多等 ${dz} 步 ÷ 多用 ${dm} 欄 ＝ ${dz/g}/${dm/g}`
+ paint()
+ $('view').scrollLeft=0
+}
+function paint(follow=false){
+ const {w,q,dist,A,B,groups,fork,m,max}=board,t=+$('time').value
+ $('now').value=`${t} / ${max}`
+ const size=detail?(max>=1000?42:33):9,map=$('map')
+ map.setAttribute('viewBox',`0 0 ${w*size} ${H*size}`)
+ map.style.minWidth=w*size+'px'
+ map.style.maxWidth=w*(detail?size:42)+'px'
+ const items=[],at=[]
+ for(const p of q){
+   const x=p%w,y=Math.floor(p/w),d=dist[p],tag=p===0?'起':p===A?'左':p===B?'右':p===fork?'岔':p===m?'主':''
+   if(d===t)at.push(p)
+   const color=d===t?'#ffca52':d>t?'#ced9de':['#1e3545','#00695e','#58449b','#ab421c'][groups.get(p)]
+   const text=detail?d:(w<=30?tag:'')
+   items.push(`<g transform="translate(${x*size},${y*size})"><title>第 ${x+1} 欄，第 ${y+1} 排，距離 ${d}</title><rect x=".45" y=".45" width="${size-.9}" height="${size-.9}" rx="${size/7}" fill="${color}"/>`)
+   if(text!=='')items.push(`<text x="${size/2}" y="${size*.52}" text-anchor="middle" dominant-baseline="middle" font-size="${detail?13:4.3}" fill="${d>=t?'#1e3545':'white'}">${text}</text>`)
+   items.push('</g>')
+ }
+ map.innerHTML=items.join('')
+ $('status').textContent=`這一步到達 ${at.length} 格，${t<m?'還在主路上':t===m?'到主出口':t<dist[fork]?'正在共用路上':t===dist[fork]?'到了分岔':t===max?'兩端都已到達':'左右分開走'}。`
+ if(follow&&at.length){
+   const box=$('view'),center=(at[0]%w+.5)*map.getBoundingClientRect().width/w
+   if(center<box.scrollLeft+size||center>box.scrollLeft+box.clientWidth-size)box.scrollLeft=center-box.clientWidth/2
+ }
+}
+for(let i=5;i<=11;i++){
+ const b=document.createElement('button')
+ b.textContent=i+' 排'
+ b.dataset.height=i
+ b.onclick=()=>{H=i;make()}
+ $('levels').append(b)
+}
+$('n').oninput=make
+$('time').oninput=()=>paint(true)
+$('finish').onclick=()=>{$('time').value=board.max;paint();$('view').scrollLeft=0}
+$('split').onclick=()=>{$('time').value=board.dist[board.fork];paint(true)}
+$('zoom').onclick=()=>{detail=!detail;$('zoom').setAttribute('aria-pressed',detail);paint(true)}
+make()
+</script>
+</html>

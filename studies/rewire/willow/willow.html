@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 101｜少留一顆，少改五格</title>
+<style>
+:root{--paper:#f4f2eb;--ink:#1c3131;--dim:#4d6665;--deep:#114d47;--mint:#dbefe7;--line:#d9e1da;--teal:#006757;--ochre:#aa451a;--blue:#405cac}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.6 ui-sans-serif,system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:21px clamp(10px,3vw,32px) 55px}
+header,footer,.row,.tabs,.key{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+a{color:var(--teal);font-weight:650;text-underline-offset:4px}
+header,footer,.note,.key{color:var(--dim);font-size:.91rem}
+header strong{letter-spacing:.06em;color:var(--deep)}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);line-height:1.25;margin:21px 0 9px;letter-spacing:.015em}
+h2{font-size:1.1rem;margin:0}
+p{margin:0 0 12px}header a{margin-left:16px}
+.grid{margin:20px 0;display:grid;grid-template-columns:minmax(315px,36%) minmax(0,1fr);gap:16px;align-items:start}
+aside,article{display:grid;min-width:0;gap:14px}
+section,article{padding:clamp(12px,1.65vw,21px);background:#fff;border:1px solid var(--line);border-radius:18px;min-width:0}
+button,select{color:var(--ink);font:inherit;border:1px solid #c4d1cc;background:white;cursor:pointer;padding:6px 10px;border-radius:9px;font-weight:650}
+button[aria-pressed=true],button:not(:disabled):hover{color:white;background:var(--deep);border-color:var(--deep)}
+button:disabled{cursor:auto;background:#f4f4f3;color:#6d7776}
+:focus-visible{outline:3px solid #ae4218;outline-offset:3px}
+.matrix{display:grid;gap:6px;grid-template-columns:auto repeat(3,minmax(0,1fr));align-items:center;text-align:center;font-size:.9rem;margin:12px 0 0;color:var(--dim)}
+.matrix button{font-size:1.32rem;line-height:1.9;padding:0}
+.matrix .label{font-weight:700;text-align:left}
+.side{color:var(--teal);font-size:.75rem;font-weight:760;letter-spacing:.08em;margin-bottom:2px}
+#explain{margin:11px 0 0;font-size:.94rem}
+#bill{background:var(--mint);border:1px solid #c7ded3}
+.big{font-weight:760;font-size:1.2rem;line-height:1.25;color:var(--deep)}
+.big strong{font-size:2.65rem;letter-spacing:-.035em}
+#bill .note{color:#345350;margin:7px 0 0}#bill p{margin:10px 0 4px}
+#options{display:grid;gap:7px;margin-top:11px}
+#options button{width:100%;font-size:.9rem;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:4px}
+#options button span:last-child{font-size:.8rem}
+#count{margin-top:10px;overflow-wrap:anywhere}
+.tabs{gap:5px}.tabs button{line-height:1.45;font-size:.91rem}
+.path{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.path button{font-size:.94rem;padding:8px 0}
+#what{font-weight:700;margin:0}
+#canvas{display:block;width:100%;height:auto;aspect-ratio:31 / 22.1;touch-action:pan-y;background:#fafbf8;border-radius:12px}
+.key{gap:4px 15px}.key span{white-space:nowrap}
+.key b{display:inline-block;text-align:center;width:17px;line-height:17px;border-radius:50%;margin-right:5px}
+#inspect{min-height:1.6em;color:var(--dim);font-size:.93rem}
+.files{border-top:1px solid var(--line);padding-top:12px}
+.files button{font-size:.91rem}
+footer{gap:10px}#download{display:flex;gap:6px}
+@media(max-width:895px){
+.grid{display:flex;flex-direction:column;gap:12px}
+aside{width:100%;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+article{width:100%;gap:9px}
+#options{display:flex;flex-wrap:wrap}
+#options button{width:auto;flex:1 1 auto}
+#edit{grid-column:1/-1}
+}
+@media(max-width:645px){
+header a{margin:0}header div{display:flex;gap:14px}
+main{padding-top:14px}.grid{margin:13px 0;display:grid;grid-template-columns:minmax(0,1fr)}
+aside{display:contents}#bill{order:1;padding:12px 16px}.big strong{font-size:2.05rem}
+#pick{order:0}article{order:2}#edit{order:3}
+.matrix{margin-top:7px}.path button{font-size:.85rem}.tabs button{padding:6px 9px;font-size:.86rem}
+#options button{width:100%}#explain,.note{font-size:.88rem}
+}
+</style>
+</head>
+<body>
+<main>
+<header><strong>糰子大家族　101 / WILLOW</strong><div><a href="../proofs.md#willow">讀證明</a><a href="../leap/leap.html">回到 67 格</a></div></header>
+<h1>少留一顆，少改五格</h1>
+<p>第 38 回合保住 67 個新位置，途中可少留一個舊位置。看看怎麼從第 31 回合到達菱形標記的一側，走到第 35 回合才到的另一側。</p>
+<div class="grid">
+<aside>
+<section id="pick">
+<div class="side">01　選擇兩側條件</div>
+<h2>跨過去的這一步，最少改幾格？</h2>
+<div class="matrix" id="matrix">
+<span>早到 ＼ 晚到</span><span>33 舊</span><span>刪一顆</span><span>可搬家</span>
+</div>
+<p id="explain">「刪一顆」只從 33 舊的末層移除一個舊位置。「可搬家」還能重新安排新位置。兩種都留 32 舊。</p>
+</section>
+<section id="bill" aria-live="polite">
+<div class="row"><div class="big"><strong id="cost">62</strong> 格</div><b id="saved">省 5 格</b></div>
+<p id="story"></p>
+<div class="note" id="overall"></div>
+</section>
+<section id="edit">
+<div class="row"><h2>八種改法</h2><strong id="which"></strong></div>
+<div class="note">下面三行各選一邊。點一下就換。</div>
+<div id="options"></div><div class="note" id="count"></div>
+</section>
+</aside>
+<article>
+<div class="row"><h2>走一次</h2><div class="tabs" id="modes"><button data-value="diff">改動</button><button data-value="goals">末層</button><button data-value="score">計分</button></div></div>
+<div class="path" id="legs"><button>先少留</button><button>跨過去</button><button>補回來</button></div>
+<div class="row"><div id="what"></div><div class="tabs" id="times"><button>改前</button><button>改後</button></div></div>
+<canvas id="canvas" aria-label="斜框的實際盤面。選格子可查看座標與抵達回合。"></canvas>
+<div id="legend" class="key"></div>
+<div class="note" id="inspect" aria-live="polite"></div>
+<div class="row files"><span id="info" class="note"></span><div id="download"><button id="save">下載這張盤</button></div></div>
+</article>
+</div>
+<footer><span>座標橫向為 i，向上為 j。下載的 29 列文字可交給 tools/frame.py 重算。</span><a href="report.txt">全部改法與配對數</a></footer>
+</main>
+<script>
+'use strict';
+const data = {"boards":["0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6f9c7b6b3c5effdb0aa386fbae2828a6fdf63abac7fffe24f127fdfe0aea81fff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b583f8efbae6aa0af7bf63eeacdfffe64b12ffdfe0a6a81eff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b583f8efbae2aa0af7bf67eeacdfffe64b12ffdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6f9c7b6b3c5effdb0aa3877bae2828a6fdf63abac7fffe24f127fdfe0aea81fff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b683f8f7bae6aa0af7bf63eeacdfffe64b12ffdfe0a6a81eff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b683f8f7bae2aa0af7bf67eeacdfffe64b12ffdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6f9c7b6b3c5effdb0aa386fbae2828a6fdf63abac7fffe24f127fdfe0aea81fff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6f9c7b6b3c5effdb0aa3877bae2828a6fdf63abac7fffe24f127fdfe0aea81fff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b583f8efbae2aa0af7bf67eeacdfffe24b127fdfe0a6a81eff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b583f8efbae2aa0a77bf63eeacdfffe64b12ffdfe0a6a81eff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b683f8f7bae2aa0af7bf67eeacdfffe24b127fdfe0a6a81eff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fac7b0ebc5efd5b683f8f7bae2aa0a77bf63eeacdfffe64b12ffdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6f9c7b6b3c5f7fdb0aa386fbae3828a6fdf61abac7fffe24f127fdfe0aea81fff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fec7b0ebc5f3d5b6e3f8dfbae38a0aefbf65aeacffffe24b127fdfe0a6a81eff8","3920017a003ecd209afe3eb2e156aa3fb5e012543eabc1db40fd1bc4d354fdebf75e49de3bf51dd6fec7b0ebc5fbd5b683f8cfbae3aa0af7bf66eeacffffe64b12ffdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6f9c7b6b3c5f7fdb0aa387fbae2828a6fdf61abac7fffe24f127fdfe0aea81fff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6fdc7b693c5f7fdb0aa386fbae3828a6fdf61abac7fffe24f127fdfe0aea81fff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6fdc7b693c5f7fdb0aa387fbae2828a6fdf61abac7fffe24f127fdfe0aea81fff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6f9c7b6b3c5f7fdb0aa386fbae3828a6fdf61abac7fffe24f127fdfe0aea81fff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6f9c7b6b3c5f7fdb0aa387fbae2828a6fdf61abac7fffe24f127fdfe0aea81fff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6fdc7b693c5f7fdb0aa386fbae3828a6fdf61abac7fffe24f127fdfe0aea81fff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6fdc7b693c5f7fdb0aa387fbae2828a6fdf61abac7fffe24f127fdfe0aea81fff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6f9c7b6b3c5effdb0aa386fbae2828a6fdf63abac7fffe24f127fdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6f9c7b6b3c5effdb0aa3877bae2828a6fdf63abac7fffe24f127fdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6f9c7b6b3c5effdb0aa386fbae2828a6fdf63abac7fffe24f127fdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6f9c7b6b3c5effdb0aa3877bae2828a6fdf63abac7fffe24f127fdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6f9c7b6b3c5f7fdb0aa386fbae3828a6fdf61abac7fffe24f127fdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6f9c7b6b3c5f7fdb0aa387fbae2828a6fdf61abac7fffe24f127fdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6fdc7b693c5f7fdb0aa386fbae3828a6fdf61abac7fffe24f127fdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc15354fdebf71e499e3bf4edd6fdc7b693c5f7fdb0aa387fbae2828a6fdf61abac7fffe24f127fdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6f9c7b6b3c5f7fdb0aa386fbae3828a6fdf61abac7fffe24f127fdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6f9c7b6b3c5f7fdb0aa387fbae2828a6fdf61abac7fffe24f127fdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6fdc7b693c5f7fdb0aa386fbae3828a6fdf61abac7fffe24f127fdfe0a6a81eff8","0920007a000ecd205afefeb2e516aaffb5e24654feabc5db40ed1bc1d354edebf71e499e3bf4edd6fdc7b693c5f7fdb0aa387fbae2828a6fdf61abac7fffe24f127fdfe0a6a81eff8"],"walks":{"33/33/1":[0,0,1,1],"33/33/2":[0,0,2,2],"33/33/3":[3,3,4,4],"33/33/4":[3,3,5,5],"33/33/5":[6,6,1,1],"33/33/6":[6,6,2,2],"33/33/7":[7,7,4,4],"33/33/8":[7,7,5,5],"33/D/1":[0,0,8,2],"33/D/2":[0,0,9,2],"33/D/3":[3,3,10,5],"33/D/4":[3,3,11,5],"33/D/5":[6,6,8,2],"33/D/6":[6,6,9,2],"33/D/7":[7,7,10,5],"33/D/8":[7,7,11,5],"33/32/1":[12,12,13,14],"33/32/2":[15,15,13,14],"33/32/3":[16,16,13,14],"33/32/4":[17,17,13,14],"33/32/5":[18,18,13,14],"33/32/6":[19,19,13,14],"33/32/7":[20,20,13,14],"33/32/8":[21,21,13,14],"32/33/1":[0,22,1,1],"32/33/2":[0,22,2,2],"32/33/3":[3,23,4,4],"32/33/4":[3,23,5,5],"32/33/5":[6,24,1,1],"32/33/6":[6,24,2,2],"32/33/7":[7,25,4,4],"32/33/8":[7,25,5,5],"32/D/1":[0,22,8,2],"32/D/2":[0,22,9,2],"32/D/3":[3,23,10,5],"32/D/4":[3,23,11,5],"32/D/5":[6,24,8,2],"32/D/6":[6,24,9,2],"32/D/7":[7,25,10,5],"32/D/8":[7,25,11,5],"32/32/1":[12,26,13,14],"32/32/2":[15,27,13,14],"32/32/3":[16,28,13,14],"32/32/4":[17,29,13,14],"32/32/5":[18,30,13,14],"32/32/6":[19,31,13,14],"32/32/7":[20,32,13,14],"32/32/8":[21,33,13,14]},"counts":{"33/33":"4263762217553362944","33/33/1":"152277222055477248","33/33/2":"152277222055477248","33/33/3":"913663332332863488","33/33/4":"913663332332863488","33/33/5":"152277222055477248","33/33/6":"152277222055477248","33/33/7":"913663332332863488","33/33/8":"913663332332863488","33/D":"4263762217553362944","33/D/1":"152277222055477248","33/D/2":"152277222055477248","33/D/3":"913663332332863488","33/D/4":"913663332332863488","33/D/5":"152277222055477248","33/D/6":"152277222055477248","33/D/7":"913663332332863488","33/D/8":"913663332332863488","33/32":"1218217776443817984","33/32/1":"152277222055477248","33/32/2":"152277222055477248","33/32/3":"152277222055477248","33/32/4":"152277222055477248","33/32/5":"152277222055477248","33/32/6":"152277222055477248","33/32/7":"152277222055477248","33/32/8":"152277222055477248","32/33":"4263762217553362944","32/33/1":"152277222055477248","32/33/2":"152277222055477248","32/33/3":"913663332332863488","32/33/4":"913663332332863488","32/33/5":"152277222055477248","32/33/6":"152277222055477248","32/33/7":"913663332332863488","32/33/8":"913663332332863488","32/D":"4263762217553362944","32/D/1":"152277222055477248","32/D/2":"152277222055477248","32/D/3":"913663332332863488","32/D/4":"913663332332863488","32/D/5":"152277222055477248","32/D/6":"152277222055477248","32/D/7":"913663332332863488","32/D/8":"913663332332863488","32/32":"1218217776443817984","32/32/1":"152277222055477248","32/32/2":"152277222055477248","32/32/3":"152277222055477248","32/32/4":"152277222055477248","32/32/5":"152277222055477248","32/32/6":"152277222055477248","32/32/7":"152277222055477248","32/32/8":"152277222055477248"},"tables":{"32":["00000000000200004000c000041000c000064400c00004000000000100000000000000000000e00001000610000428002800200000008008400101002000000400000000080001000","700001c0007100008000080000c80000000030000000000000100004800010000040004000011000060000680000000741c0900005280090200444008000040000800000000000000"],"33":["00000000000200004000c000041000c000064400c00004000000000100000000000000000000e00001000610000028002800200000008008400101002000000400000000080001000","300001c0003100008000080000480000000030000000000000100004800010000040004000011000020000480000000701c0800004280090200444008000058000800000000000000"]},"old":"ff800000009d9ff00000899b900000c099100000c0903000009390100000f01c900000f000f00000f3c0f00000927c900000c064100000c0e03000008c711000008c73100000fffff"};
+const $=id=>document.getElementById(id);
+const id=(i,j)=>i*64+j+24, coord=v=>[Math.floor(v/64),v%64-24], start=id(0,0), mark=id(16,2);
+const fmt=n=>BigInt(n).toLocaleString('en-US');
+const rows=Array.from({length:29},(_,k)=>Array.from({length:k%2?19:20},(_,h)=>id(k+1,-19+k%2+2*h)));
+const points=rows.flat(), cells=points.filter(v=>{const [i,j]=coord(v);return i>2||j>2||v===id(1,-1)||v===id(2,0)});
+function decode(text){
+  const mask=new Set;
+  rows.forEach((row,i)=>{
+    const v=parseInt(text.slice(5*i,5*i+5),16);
+    row.forEach((p,j)=>{if(v>>j&1)mask.add(p)});
+  });
+  return mask;
+}
+const old=decode(data.old), tables=Object.fromEntries(Object.entries(data.tables).map(([b,s])=>[b,s.map(decode)]));
+function board(text){
+  const open=decode(text), d=new Map([[start,0]]), todo=[start];
+  for(const u of todo){
+    for(const t of [-65,-63,63,65])if(open.has(u+t)&&!d.has(u+t)){d.set(u+t,d.get(u)+1);todo.push(u+t)}
+  }
+  const last=todo.filter(v=>d.get(v)===37);
+  const count=last.filter(v=>old.has(v)).length;
+  if(d.size!==open.size+1||d.get(todo.at(-1))!==37||last.length-count!==67||![32,33].includes(count))throw Error('盤面重算失敗');
+  return {open,d,count,turn:1+d.get(mark),text:rows.map(row=>row.map(v=>open.has(v)?'#':'.').join('')).join('\n')+'\n'};
+}
+const boards=data.boards.map(board);
+let a='32', b='32', h=0, leg=1, time=0, mode='diff', focus=mark;
+let path=[],changes=[],current,paint=[];
+const matrix=$('matrix'),canvas=$('canvas'),ctx=canvas.getContext('2d');
+const colors={teal:'#006858',rust:'#ad451c',blue:'#3956aa',plain:'#a4b6b2',text:'#233e3e',empty:'#d8e1dd',muted:'#5b7673'};
+function select(element,pick){
+  [...element.querySelectorAll('button')].forEach((s,i)=>s.setAttribute('aria-pressed',i===pick));
+}
+function makeButton(parent,label,run){
+  const el=document.createElement('button');el.textContent=label;el.onclick=run;parent.append(el);return el;
+}
+function count(x,y){return cells.filter(v=>x.open.has(v)&&!y.open.has(v)).length}
+function route(u,v,k){return data.walks[`${u}/${v}/${k+1}`].map(r=>boards[r])}
+for(const u of ['33','32']){
+  const title=document.createElement('span');title.textContent=u==='33'?'33 舊':'刪一顆';title.className='label';matrix.append(title);
+  for(const v of ['33','D','32']){
+    const [,x,y]=route(u,v,0),n=count(x,y)+count(y,x);
+    const el=makeButton(matrix,String(n),()=>{a=u;b=v;leg=1;time=0;render()});
+    el.dataset.pair=u+'/'+v;
+    el.setAttribute('aria-label',`早到${u}舊，晚到${v==='33'?'33 舊':v==='D'?'刪一顆':'可搬家'}，需改${n}格`);
+  }
+}
+const opts=Array.from({length:3},(_,i)=>makeButton($('options'),'',()=>{h^=4>>i;leg=1;render()}));
+[...$('legs').children].forEach((s,i)=>s.onclick=()=>{leg=i;time=0;render()});
+[...$('times').children].forEach((s,i)=>s.onclick=()=>{time=i;render()});
+[...$('modes').children].forEach(s=>s.onclick=()=>{mode=s.dataset.value;render()});
+function score(v){const [p,q]=tables[b==='32'?'32':'33'];return +p.has(v)-q.has(v)}
+function total(board){return [...board.open].reduce((v,p)=>v+score(p),0)}
+const point=v=>{const [i,j]=coord(v);return [i+.72,10.6-j*.5]};
+function circle(x,y,r,c,stroke=false){
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+  if(stroke){ctx.lineWidth=.07;ctx.strokeStyle=c;ctx.stroke()}else{ctx.fillStyle=c;ctx.fill()}
+}
+function text(x,y,s,c,size=.48){
+  ctx.fillStyle=c;ctx.font=`bold ${size}px system-ui,sans-serif`;ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(s,x,y)
+}
+function draw(){
+  const w=Math.round(canvas.clientWidth*Math.max(2,window.devicePixelRatio));
+  canvas.width=w;canvas.height=Math.round(w*22.1/31);
+  ctx.setTransform(w/31,0,0,canvas.height/22.1,0,0);
+  for(const j of [18,10,0,-10,-18])text(.57,10.6-j/2,String(j),colors.muted,.48);
+  for(const i of [1,5,10,15,20,25,29])text(i+.72,21.25,String(i),colors.muted,.48);
+  for(const v of cells){
+    const [x,y]=point(v),open=current.open.has(v),d=current.d.get(v);
+    const off=path[leg].open.has(v)&&!path[leg+1].open.has(v);
+    const on=!path[leg].open.has(v)&&path[leg+1].open.has(v);
+    let color=colors.plain,sign='',marked=false,r=.31;
+    if(mode==='diff'&&(off||on)){
+      color=off?colors.rust:colors.teal;sign=off?'−':'+';marked=true;r=.44;
+    }else if(mode==='goals'&&d===37){
+      color=old.has(v)?colors.rust:colors.blue;sign=old.has(v)?'舊':'新';marked=true;r=.45;
+    }else if(mode==='score'&&score(v)){
+      color=score(v)>0?colors.teal:colors.rust;sign=score(v)>0?'+':'−';marked=true;r=.44;
+    }
+    if(open||marked){
+      circle(x,y,r,color,!open);
+      if(sign)text(x,y+.01,sign,open?'white':color,mode==='goals'?.52:.77);
+    }else circle(x,y,.075,colors.empty);
+    if(v===mark){
+      ctx.save();ctx.translate(x,y);ctx.rotate(Math.PI/4);ctx.lineWidth=.07;ctx.strokeStyle=colors.text;
+      ctx.strokeRect(-.405,-.405,.81,.81);ctx.restore();
+    }
+    if(v===focus&&v!==mark)circle(x,y,.53,colors.text,true);
+  }
+}
+function inspect(){
+  const show=board=>board.open.has(focus)?`第 ${board.d.get(focus)+1} 回合`:'牆';
+  $('inspect').textContent=`(${coord(focus).join(', ')})　${show(path[leg])} → ${show(path[leg+1])}`+
+    (focus===mark?'　◇ 兩側的分界':'')+(mode==='score'?`　權重 ${score(focus)}`:'');
+}
+canvas.onpointermove=canvas.onclick=e=>{
+  const r=canvas.getBoundingClientRect(),x=(e.clientX-r.left)*31/r.width,y=(e.clientY-r.top)*22.1/r.height;
+  let best=.34,sel=null;
+  for(const u of cells){
+    const [i,j]=point(u),d=(x-i)**2+(y-j)**2;
+    if(d<best){best=d;sel=u}
+  }
+  if(sel!==null&&focus!==sel){focus=sel;inspect();draw()}
+};
+canvas.onpointerleave=e=>{if(e.pointerType==='mouse'){focus=mark;inspect();draw()}};
+$('save').onclick=()=>{
+  const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([current.text],{type:'text/plain;charset=utf-8'}));
+  el.download=`willow-${a}-${b}-${h+1}-${leg+time+1}.txt`;
+  el.click();setTimeout(()=>URL.revokeObjectURL(el.href),800);
+};
+function render(){
+  const key=a+'/'+b;
+  path=route(a,b,h);
+  changes=path.slice(0,3).map((x,i)=>count(x,path[i+1])+count(path[i+1],x));
+  if(!changes[leg])leg=1;
+  const cost=changes[1],x=path[leg],y=path[leg+1];
+  current=path[leg+time];
+  for(const s of matrix.querySelectorAll('button'))s.setAttribute('aria-pressed',s.dataset.pair===key);
+  $('cost').textContent=cost;
+  $('saved').textContent=cost===67?'原來的距離':`省 ${67-cost} 格`;
+  $('story').textContent=(a==='32'?'早到側少留 (29, 5)，省 2 格。':'早到側保留 33 舊。')+
+    (b==='33'?'晚到側也要湊齊 33 舊。':b==='D'?'晚到側刪一顆，再省 2 格。':'晚到側少留 (27, 19)，再把兩顆新的搬家，省 3 格。');
+  $('overall').textContent=`一共 ${fmt(data.counts[key])} 對盤能用 ${cost} 格跨過去。`;
+  $('which').textContent=`${h+1} / 8`;
+  $('count').textContent=`其中 ${fmt(data.counts[key+'/'+(h+1)])} 對用這一種。`;
+  const options=[['12, 12','13, 13'],b==='32'?['17, 9','18, 8']:['20, 14','20, 16'],
+    b==='33'?['22, 18','24, 18']:b==='D'?['23, 19) (24, 18','26, 18) (27, 19']:['21, 13','22, 14']];
+  opts.forEach((s,i)=>{
+    const k=+(!!(h&(4>>i)));
+    s.innerHTML=`<span>開 (${options[i][k]})</span><span>${k?'乙':'甲'} ⇄</span>`;
+    s.setAttribute('aria-pressed',!!k);
+  });
+  [...$('legs').children].forEach((s,i)=>{s.disabled=!changes[i];s.textContent=['先少留','跨過去','補回來'][i]+` ${changes[i]} 格`});
+  select($('legs'),leg);select($('times'),time);select($('modes'),['diff','goals','score'].indexOf(mode));
+  let keylist;
+  if(mode==='diff'){
+    $('what').textContent=`關 ${count(x,y)} 格，開 ${count(y,x)} 格`;
+    keylist=[['−',colors.rust,'關掉'],['+',colors.teal,'打開'],['',colors.plain,'一直開著']];
+  }else if(mode==='goals'){
+    $('what').textContent=`67 新、${current.count} 舊，共 ${67+current.count} 顆`;
+    keylist=[['新',colors.blue,'新位置'],['舊',colors.rust,'舊位置'],['',colors.plain,'較早抵達']];
+  }else{
+    $('what').textContent=`${b==='32'?90:83} 格表　${total(x)} → ${total(y)} 分`;
+    keylist=[['+',colors.teal,'開格加一'],['−',colors.rust,'開格減一'],['',colors.plain,'零分']];
+  }
+  $('legend').innerHTML=keylist.map(([s,c,t])=>`<span><b style="background:${c};color:white">${s||'&nbsp;'}</b>${t}</span>`).join('')+
+    (mode==='goals'?'':'<span>空心為牆</span>');
+  $('info').textContent=`第 ${leg+time+1} 張　67 新、${current.count} 舊　◇ 第 ${current.turn} 回合`;
+  inspect();draw();
+}
+new ResizeObserver(draw).observe(canvas);
+render();
+</script>
+</body>
+</html>

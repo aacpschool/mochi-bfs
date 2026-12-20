@@ -118,6 +118,8 @@ def frames():
         ("ford", "back", (92, 23, 69, 103)),
         ("ford", "pure", (69, 0, 69, 127)),
         ("ford", "last", (65, 0, 65, 131)),
+        ("frontiers/dusk", "old", (98, 30, 68, 94)),
+        ("frontiers/dusk", "best", (99, 31, 68, 95)),
     ]
     for slug, name, expected in cases:
         rows = (DATA / slug / (name + ".txt")).read_text().splitlines()
@@ -172,6 +174,82 @@ def overlap(slug, expected):
     return hi
 
 
+def seven_windows(slug):
+    folder = DATA / slug
+    report = (folder / "upper-report.txt").read_text()
+    k5 = 4 * 405000000 + 195000000
+    cut, cap6 = 81500000, 90376400
+    require(f"width 6 cut {cut} simple 80434331\n" in report, f"{slug} width six cut")
+    peaks = re.findall(r"^six children ([234]) candidates .* peak (\d+)$", report, re.M)
+    require([n for n, _ in peaks] == ["2", "3", "4"] and
+            all(int(v) <= cap6 for _, v in peaks), f"{slug} width six cases")
+    easy = 3 * (cap6 - cut) + 2 * 3700000
+    limit = 34415845
+    require(f"width 7 prices 820239 cap 3700000 simple {easy}\n" in report and easy <= limit,
+            f"{slug} incomplete cases")
+    [counts] = re.findall(r"^seven tested \d+ over (\d+) disagree (\d+) inconsistent (\d+) "
+                          r"lose (\d+) before \d+ peak (\d+)$", report, re.M)
+    total, conflict, impossible, lost, peak = map(int, counts)
+    require(total == conflict + impossible + lost and peak <= limit, f"{slug} exclusions")
+    require(4 * 25 * 400000000 + 36 * 100000000 <= 64 * 10**9, "two deductions")
+    num, den = 4 * (4 * k5 + cut) + limit, 128 * 10**9
+    hi = Fraction(num, den)
+    require(report.endswith(f"upper {num}/{den}\n") and hi == Fraction(5880083169, 25600000000)
+            and (folder / "exact-report.txt").read_text() == f"upper {hi}\n", f"{slug} report")
+    return hi
+
+
+def assembly(lo):
+    folder = DATA / "assembly"
+    shift = (folder / "shift/checks.txt").read_text()
+    twenty = (folder / "twenty/checks.txt").read_text()
+    maple = (folder / "maple/checks.txt").read_text()
+    acorn = (folder / "acorn" / "checks.txt").read_text()
+    require("height 36 tiles 32 copies 549755813888\n" in acorn and
+            "joins 1061 largest tail 14\n" in acorn, "acorn assembly")
+    cases = acorn.split("conditional C D W B time fixed slots need area numerator surplus\n")[1]
+    seen = set()
+    for row in cases.splitlines():
+        c, d, w, b, t, base, slots, f, area, n, extra = map(int, row.split())
+        require(area == 8*w*b and slots > 0 and n == base+slots*f and
+                250*n-51*area == extra > 0 and 250*(n-slots) < 51*area and t > d,
+                "acorn conditional arithmetic")
+        seen.add((c, d, f))
+    require(seen == {(c, c+e, f) for c, f in [(30, 273), (32, 282)] for e in (21, 23, 25)},
+            "acorn slots")
+    for line in ("masks 281 [(53, 64), (55, 22)]", "masks 272 [(55, 9)]",
+                 "from 94 cost 6 best 749 998 1466", "leaves 21 copies 524288 selected 134471 143712 103685"):
+        require(line + "\n" in maple, "maple gates and copies")
+    for k, answer in [(7, "280 kept 280 edits 0 ways 1"), (8, "281 kept 275 edits 20 ways 2"),
+                      (9, "281 kept 275 edits 20 ways 2")]:
+        require(f"last {k} best {answer}\n" in twenty, f"node 25 last {k} steps")
+    for path, report, marker, expected in [
+        ("shift/small", shift, "small height ", Fraction(37563, 185152)),
+        ("shift/large", shift, "large height ", Fraction(5997961, 29501440)),
+        ("shift/large", twenty, "replace copies 42848\n", Fraction(18015307, 88504320)),
+        ("twenty/pack", twenty, "repack copies 44774\n", Fraction(18215557, 89409760)),
+        ("maple/pack", maple, "maple replay\n", Fraction(10433367, 51199072)),
+        ("acorn/pack", acorn, "acorn replay\n", Fraction(152101483873019, 746282024851584)),
+    ]:
+        part = report.split(marker)[1].split("lower ")[0]
+        header = (folder / (path + ".txt")).read_text().splitlines()[0]
+        w, b, count = map(int, header.split())
+        scores = re.findall(r"^([0-7]) w (\d+) b (\d+) c (\d+) cells \d+ D (\d+) F (\d+)$", part, re.M)
+        require(len(scores) == 8 and len({s[4] for s in scores}) == 1, f"{path} common depth")
+        for i, row in enumerate(scores):
+            require(tuple(map(int, row[:4])) == (i, w-2*(i & 1), b-(i & 2), b-2*(i >> 2)),
+                    f"{path} root sizes")
+        total = sum(int(s[5]) for s in scores)
+        require(f"W {w} B {b} nodes {count}\n" in part and
+                part.endswith(f"total {total} area {8*w*b}\n") and
+                Fraction(total, 8*w*b) == expected and f"lower {expected}\n" in report,
+                f"{path} lower certificate")
+        goal = Fraction(507, 2500) if report == shift else Fraction(407, 2000)
+        require(expected > lo and expected > goal, f"{path} improves lower bound")
+        lo = expected
+    return lo
+
+
 def interval():
     log = (DATA / "summit/checks.txt").read_text()
     lo = Fraction(1875540489953098994293643422263, 9248718647319666452716314411088)
@@ -189,6 +267,7 @@ def interval():
     require(f"lower {lo}\n" in crest and f"family upper {cap}\n" in crest
             and int(lo * 10**107) == int(cap * 10**107) and cap < Fraction(507, 2500),
             "restricted family interval")
+    lo = assembly(lo)
     report = (DATA / "stone/upper-report.txt").read_text()
     vals = [int(re.search(word + r" bound (\d+)", report)[1])
             for word in ("missing", "skipped", "listed")]
@@ -197,8 +276,9 @@ def interval():
     require(record == f"upper {hi}" and hi == Fraction(919958153, 4000000000), "upper report")
     stone = hi
     previous = overlap("loft", Fraction(588413, 2560000))
-    hi = overlap("nook", Fraction(58827, 256000))
-    require(Fraction(1, 5) < lo < hi < previous < stone < Fraction(23, 100), "interval")
+    nook = overlap("nook", Fraction(58827, 256000))
+    hi = seven_windows("panes")
+    require(Fraction(1, 5) < lo < hi < nook < previous < stone < Fraction(23, 100), "interval")
     with localcontext() as ctx:
         ctx.prec = 36
         for k, x in [("lower", lo), ("upper", hi)]:
@@ -219,9 +299,19 @@ def links():
     index = (ROOT / "INDEX.md").read_text()
     gallery = (ROOT / "index.html").read_text()
     pages = {f"studies/{slug}/README.md" for slug in studies}
-    html = {p.relative_to(ROOT).as_posix() for p in DATA.glob("*/*.html")}
+    html = {p.relative_to(ROOT).as_posix() for p in DATA.rglob("*.html")}
     require(all("]("+p+")" in index for p in pages), "study index")
     require(set(re.findall(r'href="([^"]+)"', gallery)) == html, "gallery")
+    for path in html:
+        page = ROOT / path
+        for url in re.findall(r'href="([^"]+)"', page.read_text()):
+            parts = urlsplit(url)
+            if parts.scheme or not parts.path:
+                continue
+            target = (page.parent / unquote(parts.path)).resolve()
+            require(target.is_relative_to(ROOT) and target.is_file(), f"{path} {url}")
+            if parts.fragment and target.suffix == ".md":
+                require(f'id="{parts.fragment}"' in target.read_text(), f"{path} {url}")
     count = 0
     for path in docs:
         text = path.read_text()
@@ -252,7 +342,7 @@ def digests():
         path = (ROOT / name).resolve()
         require(path.is_relative_to(ROOT), name)
         require(catalog.digest(path) == digest, name)
-    for pattern in ("README.md", "*/README.md", "00-timeline/catalog.tsv", "*/*.html", "*/*.pdf"):
+    for pattern in ("**/*.md", "00-timeline/catalog.tsv", "**/*.html", "*/*.pdf"):
         for path in DATA.glob(pattern):
             require(path.relative_to(ROOT).as_posix() in names, f"missing checksum for {path}")
     print(f"SHA-256 verified  {len(lines)} files")

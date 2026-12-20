@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族｜最近的兩個角</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#193836;--muted:#506760;--line:#d4ddd2;--teal:#116353;--warm:#ab4521;--cream:#fffef8}
+body{margin:0;background:#f5f3e9;color:var(--ink);font:16px/1.6 system-ui,"PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1110px;margin:auto;padding:24px 25px 50px}
+nav,.rail,.line,.tools,.keys,.switch,.legend{display:flex;align-items:center;gap:10px}
+nav,.rail,.line,.tools{justify-content:space-between}nav{font-size:.9rem;letter-spacing:.04em}
+a{color:var(--teal);text-underline-offset:.25em}
+h1,h2,p,figure{margin:0}
+h1{font:700 clamp(1.9rem,4vw,2.6rem)/1.25 ui-serif,Georgia,"Songti TC",serif;margin:.6em 0 .28em;letter-spacing:.025em}
+h2{font-size:1.12rem}
+small,.note,.legend,.keys{font-size:.89rem;color:var(--muted)}
+button,input{font:inherit;color:inherit}
+button,summary{cursor:pointer}
+button{padding:7px 14px;border:1px solid #c9d6cd;background:var(--cream);border-radius:10px;line-height:1.4}
+button:not(:disabled):hover{background:#e6f2e8}
+button:disabled{opacity:.47;cursor:default}
+button[aria-pressed=true],button[aria-pressed=true]:hover{background:var(--teal);border-color:var(--teal);color:white}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,#grid:focus-visible{outline:3px solid #cb5f27;outline-offset:3px}
+.picks{display:flex;gap:8px;flex-wrap:wrap;margin:19px 0 15px}
+.picks button{border-radius:26px}
+.layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);align-items:start;gap:18px}
+.panel,details{background:var(--cream);border:1px solid #daddd1;border-radius:18px;padding:18px 20px;min-width:0}
+.switch{gap:0}
+.switch button{padding:6px 10px;font-size:.9rem;white-space:nowrap}
+.switch button:first-child{border-radius:8px 0 0 8px}.switch button:last-child{border-radius:0 8px 8px 0}
+#undo{padding:5px 10px;font-size:.88rem}
+.rail{margin-top:13px}
+.rail button{font-size:1.3rem;line-height:1;width:35px;height:35px;padding:0}
+.rail label{white-space:nowrap;flex:0 0 5em;font-weight:650}
+input{accent-color:var(--teal);min-width:40px;width:80%;flex:1}
+#grid{display:block;touch-action:manipulation;cursor:crosshair;width:100%;max-width:418px;aspect-ratio:1;margin:7px auto 0;overflow:visible}
+.legend{flex-wrap:wrap;justify-content:center;gap:6px 14px}
+.legend i{display:inline-block;width:11px;height:11px;margin-right:5px}
+#status{margin-top:8px;min-height:2.8em;font-size:.9rem;line-height:1.45}
+.figure{display:flex;align-items:center;gap:16px;background:#eaf3eb;border-radius:14px;padding:13px 15px;margin:13px 0}
+#large{width:98px;flex:0 0 98px;display:block}
+#kind{font-weight:700;font-size:1.2rem}
+#amount{font-size:1.24rem;font-weight:720;line-height:1.5}
+.space{margin-top:14px}
+dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line);border-radius:12px}
+dl div{padding:7px 6px;text-align:center}dl div+div{border-left:1px solid var(--line)}
+dt{font-size:.88rem;color:var(--muted)}
+dd{font-size:1.15rem;font-weight:650;margin:0}
+#compare{font-size:.94rem;margin:10px 0 13px;min-height:3.15em}
+.table{display:grid;gap:3px}
+.tr{display:grid;align-items:center;grid-template-columns:34px minmax(4em,1fr) minmax(3em,.42fr) minmax(6em,.9fr);gap:6px;text-align:left;font-size:.94rem;padding:3px 8px}
+button.tr{border-color:transparent}button.tr[aria-pressed=true],button.tr[aria-pressed=true]:hover{background:#fff1df;color:var(--ink);border-color:#c36532}
+.tr :nth-child(n+3){text-align:right}
+.tr.head{font-size:.86rem;color:var(--muted);border-top:1px solid var(--line);padding-top:10px}
+.tr svg{display:block;width:32px}
+#summary{margin-top:11px;font-size:.91rem}
+details{margin-top:18px}details summary{font-weight:650}
+details p{margin-top:12px}
+.scroll{overflow:auto}table{width:100%;min-width:465px;border-collapse:collapse}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:5px 10px}tr.now{background:#eaf3eb}td:first-child,th:first-child{text-align:left}
+footer{padding-top:17px}
+@media(max-width:840px){main{max-width:635px;padding:18px 15px 36px}.layout{grid-template-columns:1fr}.figure{gap:12px}.panel{padding:15px}#status,#compare{min-height:0}#grid{max-width:380px}}
+@media(max-width:460px){main{padding:14px 10px 28px}body{font-size:15px}.panel,details{padding:12px}.picks{gap:6px}.picks button{font-size:.92rem;padding:7px 10px}.tr{font-size:.88rem;gap:3px;grid-template-columns:26px 1fr 3em 6.1em;padding:4px 3px}.tr svg{width:26px}#large{width:70px;flex-basis:70px}.figure{padding:10px}.rail{gap:7px}nav{font-size:.82rem}.legend{gap:6px 10px}.tools{gap:4px;flex-wrap:wrap}.legend i{margin-right:3px}dt{font-size:.8rem}h1{font-size:1.67rem}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="../../index.html">← 糰子圖集</a><span>098 · ripple</span></nav>
+<h1>最近的兩個角，差在哪裡？</h1>
+<p>方格的四個角向外找主幹。最近的兩角如果相鄰，就碰到三條邊。如果在對角，就碰到四條。這一條邊會改變估分。</p>
+<div id="presets" class="picks" role="group" aria-label="選擇主幹"></div>
+<div class="layout">
+<section class="panel">
+<div class="tools"><div class="switch"><button id="view" aria-pressed="true">看方格</button><button id="edit" aria-pressed="false">改主幹</button></div><button id="undo" disabled>上一步</button></div>
+<div class="rail"><label for="radius">第 <output id="r"></output> 圈</label><button id="minus" aria-label="往內一圈">−</button><input type="range" id="radius" min="0" max="10" value="2"><button id="plus" aria-label="往外一圈">+</button></div>
+<svg id="grid" viewBox="0 0 440 440" role="application" aria-label="方格圖，方向鍵移動，Enter 選取。改主幹時按 Enter 可切換整點。" tabindex="0"></svg>
+<div class="legend"><span><i style="background:#233f3d;border-radius:50%"></i>主幹</span><span><i style="background:#8dc6b0"></i>這一圈</span><span><i style="background:#fbca85;border:1px solid #aa4826"></i>選取的面</span></div>
+<p id="status" role="status" aria-live="polite"></p>
+</section>
+<section class="panel">
+<div class="line"><h2>哪些角最先碰到主幹？</h2><small id="xy"></small></div>
+<figure class="figure"><svg id="large" viewBox="0 0 100 100" aria-hidden="true"></svg><figcaption><p id="kind"></p><p id="counts"></p><p id="amount"></p></figcaption></figure>
+<dl><div><dt id="fa">4A = n</dt><dd id="va"></dd></div><div><dt>4B = 2(ℓ−n)</dt><dd id="vb"></dd></div><div><dt>4C = 2(4−ℓ)</dt><dd id="vc"></dd></div></dl>
+<p id="compare"></p>
+<div class="tr head"><span></span><span>最近的角</span><span>面數</span><span>每面調整分</span></div>
+<div id="patterns" class="table" role="group" aria-label="在圖上選取一種排列"></div>
+<p class="note" id="summary"></p>
+</section>
+</div>
+<details><summary>十一圈合起來，總分是怎麼算的？</summary>
+<p>用 n 表示最近的角數，ℓ 表示這些角碰到的邊數。每個面只計入第一次碰到主幹的那一圈。第 0 圈用 4A = 2n，其餘用 4A = n。下表把每圈所有面的 4A、4B、4C 相加，再用相鄰兩項的差乘上<a href="shift.txt">固定權重</a>。最遠只取到第 10 圈。</p>
+<div class="scroll"><table><thead><tr><th>圈</th><th>面數</th><th>4A</th><th>4B</th><th>4C</th><th>調整分合計</th></tr></thead><tbody id="all"></tbody></table></div>
+<p id="total"></p>
+<p class="note">這裡只看全域上界中的一項。圖上可換任何八連通的主幹，不需要先造出一張對應的糰子盤面。個別面可以扣分，全部加總的損失有一個與盤面大小無關的上限。</p>
+</details>
+<footer class="note">用棋盤距離量角到主幹的距離，橫、直、斜向移一格都算一步。調整分是估計上界用的整數，一分不代表一顆糰子。<a href="README.md#ripple">閱讀證明與重現指令</a></footer>
+</main>
+<script id="data" type="application/json">[0, 1228596, 0, 755275, 2082612, 2787517, 3963468, 4043211, 1524122, 2652756, 3935496, 3358827, 4592230, 5805529, 6012450, 6007456, 4839750, 3380251, 3598248, 2810156, 1962924, 4928, 2464, 10104, 2893, 1447, 6994, 0, 0, 0, 0, 0]</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const weights=JSON.parse($("data").textContent);
+const labels=["一個角","兩角相鄰","兩角相對","三個角","四個角"];
+const corners=[[0,0],[1,0],[1,1],[0,1]], forms=[1,3,5,7,15];
+const coords=[[17,17],[83,17],[83,83],[17,83]];
+const presets=[
+  ["開口的環",[[1,1],[2,0],[3,0],[4,0],[5,0],[6,0],[7,1],[7,2],[7,3],[7,4],[7,5],[6,6],[0,2],[0,3],[0,4],[0,5],[0,6],[0,7],[1,8],[6,7],[6,8]]],
+  ["斜線",Array.from({length:7},(_,i)=>[i+1,i+1])],
+  ["方框",[]],
+  ["單點",[[4,4]]]
+];
+for(let j=1;j<=6;j++)presets[2][1].push([j,1],[7,j],[8-j,7],[1,8-j]);
+const signed=x=>(x>0?"+":x<0?"−":"")+Math.abs(x).toLocaleString("en-US");
+const key=(x,y)=>x+","+y;
+const table=(v)=>"<td>"+v+"</td>";
+function v4(i,n,l){return [(i?1:2)*n,2*(l-n),2*(4-l)]}
+function value(i,v){
+  return v.reduce((sum,a,t)=>sum+a*((weights[3*i+t]||0)-(weights[3*i+t-1]||0)),0);
+}
+function shape(d){
+  const i=Math.min(...d), mask=d.reduce((m,a,k)=>m|(a===i?1<<k:0),0);
+  const n=d.filter(a=>a===i).length;
+  const l=d.filter((a,k)=>a===i||d[(k+1)%4]===i).length;
+  const t=n===2?(l===4?2:1):n===1?0:n;
+  const v=v4(i,n,l);
+  return {i,mask,n,l,t,v,score:value(i,v)};
+}
+function cases(i){
+  return forms.map(mask=>shape(corners.map((_,j)=>mask>>j&1?i:i+1)));
+}
+function line(x,y,u,v,color,w,dash=""){
+  return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+color+'" stroke-width="'+w+'" stroke-linecap="round" stroke-dasharray="'+dash+'"/>';
+}
+function circle(x,y,r,fill,stroke="none",w=1){
+  return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+}
+function rect(x,y,a,fill,stroke="none",w=1){
+  return '<rect x="'+x+'" y="'+y+'" width="'+a+'" height="'+a+'" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+w+'"/>';
+}
+function diagram(mask,d=null){
+  let z=rect(17,17,66,"#fffdf4");
+  for(let k=0;k<4;k++){
+    const lit=(mask>>k&1)||(mask>>((k+1)%4)&1);
+    z+=line(...coords[k],...coords[(k+1)%4],lit?"#bd5624":"#aab5b0",lit?6:3);
+  }
+  for(let k=0;k<4;k++){
+    const active=mask>>k&1,[x,y]=coords[k];
+    z+=circle(x,y,d?14:12,active?"#ae4520":"#fffef8",active?"#ae4520":"#8da097",2);
+    if(d)z+='<text x="'+x+'" y="'+(y+5)+'" text-anchor="middle" font-weight="700" font-size="15" fill="'+(active?"white":"#4d6461")+'">'+d[k]+'</text>';
+  }
+  return z;
+}
+let pts=[],preset=0,rad=2,edit=false,cursor=[4,4],chosen=[3,3],history=[],groups=[],memo={},lo,side,step;
+const dist=(x,y)=>Math.min(...pts.map(([a,b])=>Math.max(Math.abs(x-a),Math.abs(y-b))));
+function compute(){
+  memo={};
+  const radius=(x,y)=>memo[key(x,y)]??(memo[key(x,y)]=dist(x,y));
+  groups=Array.from({length:11},()=>({all:[],count:[0,0,0,0,0],vals:[0,0,0],sum:0}));
+  for(let y=-11;y<19;y++)for(let x=-11;x<19;x++){
+    const d=corners.map(([u,v])=>radius(x+u,y+v)),e=shape(d);
+    if(e.i>10)continue;
+    const group=groups[e.i];
+    group.all.push({...e,d,x,y}); group.count[e.t]++;
+    e.v.forEach((v,k)=>group.vals[k]+=v);
+    group.sum+=e.score;
+  }
+  for(const g of groups)g.all.sort((a,b)=>(a.x-3.5)**2+(a.y-3.5)**2-((b.x-3.5)**2+(b.y-3.5)**2));
+}
+function connected(a){
+  const seen=new Set([0]);
+  for(const t of seen){
+    const [x,y]=a[t];
+    a.forEach(([u,v],i)=>{if(Math.abs(x-u)<=1&&Math.abs(y-v)<=1)seen.add(i)});
+  }
+  return a.length>0&&seen.size===a.length;
+}
+function change(x,y){
+  cursor=[x,y];
+  if(x<0||x>8||y<0||y>8){draw("請點虛線框內的整點。");return}
+  const index=pts.findIndex(([u,v])=>u===x&&v===y);
+  const a=index<0?[...pts,[x,y]]:pts.filter((_,i)=>i!==index);
+  if(!a.length){draw("主幹至少要有一點。");return}
+  if(!connected(a)){draw("主幹要連在一起，可以斜著接。這一步會讓它斷開。");return}
+  history.push([pts,preset]);pts=a;preset=-1;
+  compute();draw();
+}
+function select(t){
+  const a=groups[rad].all.filter(x=>x.t===t);
+  if(!a.length)return;
+  const k=a.findIndex(e=>e.x===chosen[0]&&e.y===chosen[1]),p=a[(k+1)%a.length];
+  chosen=[p.x,p.y];edit=false;draw();
+}
+function setRadius(i){
+  const v=groups[rad].all.find(e=>e.x===chosen[0]&&e.y===chosen[1]);
+  rad=Math.max(0,Math.min(10,i));
+  const a=groups[rad].all,k=a.find(e=>e.t===v?.t)||a[0];
+  chosen=[k.x,k.y];draw();
+}
+function board(f){
+  lo= -rad-1;side=8-2*lo;step=412/side;
+  const p=x=>14+(x-lo)*step;
+  let z="";
+  for(let y=lo;y<8-lo;y++)for(let x=lo;x<8-lo;x++){
+    const i=Math.min(...corners.map(([u,v])=>memo[key(x+u,y+v)]));
+    z+=rect(p(x),p(y),step,i===rad?"#9aceb7":i<rad?"#e3eee6":"#fffdf7","#fffef8",1);
+  }
+  if(edit){
+    z+='<g stroke-dasharray="5 5">'+rect(p(-.4),p(-.4),8.8*step,"none","#426c65",1.5)+'</g>';
+    for(let y=0;y<=8;y++)for(let x=0;x<=8;x++)z+=circle(p(x),p(y),step*.11,"#fafff8","#5f8980");
+  }
+  for(let k=0;k<pts.length;k++){
+    const [x,y]=pts[k];
+    for(let j=0;j<k;j++){
+      const [a,b]=pts[j];if(Math.max(Math.abs(a-x),Math.abs(b-y))===1)z+=line(p(x),p(y),p(a),p(b),"#244743",step*.115);
+    }
+  }
+  if(!edit){
+    z+=rect(p(f.x),p(f.y),step,"#ffd992","#bc5528",2);
+    for(let k=0;k<4;k++){
+      const [a,b]=corners[k],x=f.x+a,y=f.y+b;
+      if(f.mask>>k&1){
+        const [u,v]=pts.find(([i,j])=>Math.max(Math.abs(x-i),Math.abs(y-j))===rad);
+        if(rad)z+=line(p(x),p(y),p(u),p(v),"#9e431c",1.6,"4 4");
+      }
+    }
+  }
+  for(const [x,y] of pts)z+=circle(p(x),p(y),Math.min(8,step*.24),"#1c3e3b","#fffcf0",1.6);
+  if(edit)z+=circle(p(cursor[0]),p(cursor[1]),step*.36,"none","#c4501a",2.3);
+  else for(let k=0;k<4;k++){
+    const [a,b]=corners[k],lit=f.mask>>k&1;
+    z+=circle(p(f.x+a),p(f.y+b),Math.max(3,step*.14),lit?"#b0431b":"#fffef8",lit?"#fffef8":"#567970",1.4);
+  }
+  $("grid").innerHTML=z;
+}
+function draw(note=""){
+  const group=groups[rad],a=cases(rad);
+  const f=group.all.find(e=>e.x===chosen[0]&&e.y===chosen[1])||group.all[0];
+  chosen=[f.x,f.y];
+  $("radius").value=rad;$("r").textContent=rad;
+  $("minus").disabled=!rad;$("plus").disabled=rad===10;
+  $("edit").setAttribute("aria-pressed",edit);
+  $("view").setAttribute("aria-pressed",!edit);
+  $("undo").disabled=!history.length;
+  [...$("presets").children].forEach((b,i)=>b.setAttribute("aria-pressed",i===preset));
+  board(f);
+  $("status").textContent=note||(edit?"點虛線框裡的整點增減主幹，斜著接也可以。完成後按「看方格」。":"點綠色方格或排列名稱。橘點是最近的角，數字是到主幹的距離。");
+  $("large").innerHTML=diagram(f.mask,f.d);
+  $("kind").textContent=labels[f.t];
+  $("counts").textContent="角數 n = "+f.n+"，邊數 ℓ = "+f.l;
+  $("fa").textContent=rad?"4A = n":"4A = 2n";
+  $("xy").textContent="左上角 ("+f.x+", "+f.y+")";
+  $("amount").textContent=signed(f.score)+" 分";
+  $("amount").style.color=f.score<0?"#a44222":"#155553";
+  for(const [k,id] of ["va","vb","vc"].entries())$(id).textContent=f.v[k];
+  const diff=a[2].score-a[1].score;
+  const tail=diff?"，相差 "+Math.abs(diff).toLocaleString("en-US")+" 分。":"，這一圈的權重讓兩者剛好同分。";
+  $("compare").textContent="第 "+rad+" 圈裡，兩角從相鄰改成相對，4B 增加 2，4C 減少 2"+tail;
+  for(const [k,btn] of [...$("patterns").children].entries()){
+    btn.setAttribute("aria-pressed",f.t===k);btn.disabled=!group.count[k];
+    btn.children[2].textContent=group.count[k];
+    btn.children[3].textContent=signed(a[k].score);
+  }
+  $("summary").textContent="這一圈有 "+group.all.length+" 個面，合計 "+signed(group.sum)+" 分。再按同一種排列可選下一格。";
+  $("all").innerHTML=groups.map((g,i)=>'<tr class="'+(i===rad?"now":"")+'">'+[i,g.all.length,...g.vals,signed(g.sum)].map(table).join("")+'</tr>').join("");
+  $("total").textContent="主幹有 "+pts.length+" 個整點，十一圈合計 "+signed(groups.reduce((n,g)=>n+g.sum,0))+" 分。";
+}
+function choose(i){
+  pts=presets[i][1];preset=i;history=[];edit=false;
+  rad=i?0:2;chosen=i?[4,4]:[3,3];compute();draw();
+}
+for(let k=0;k<5;k++){
+  const b=document.createElement("button");
+  b.className="tr";b.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true">'+diagram(forms[k])+'</svg><span>'+labels[k]+'</span><span></span><span></span>';
+  b.onclick=()=>select(k);$("patterns").append(b);
+}
+presets.forEach(([s],i)=>{
+  const b=document.createElement("button");
+  b.textContent=s;b.onclick=()=>choose(i);$("presets").append(b);
+});
+$("minus").onclick=()=>setRadius(rad-1);$("plus").onclick=()=>setRadius(rad+1);
+$("radius").oninput=e=>setRadius(Number(e.target.value));
+$("view").onclick=()=>{edit=false;draw()};
+$("edit").onclick=()=>{edit=true;cursor=[4,4];draw()};
+$("undo").onclick=()=>{if(history.length){[pts,preset]=history.pop();compute();draw()}};
+function inspect(x,y){
+  const d=corners.map(([a,b])=>dist(x+a,y+b)),i=Math.min(...d);
+  if(i>10){draw("這個面還沒進到前十一圈。請選較靠近主幹的面。");return}
+  rad=i;chosen=[x,y];draw();
+}
+$("grid").addEventListener("click",e=>{
+  const svg=$("grid");
+  const pt=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  const x=(pt.x-14)/step+lo,y=(pt.y-14)/step+lo;
+  if(edit){
+    if(x<-.5||x>8.5||y<-.5||y>8.5){draw("請點虛線框內的整點。");return}
+    change(Math.round(x),Math.round(y));
+  }else if(x>=lo&&y>=lo&&x<8-lo&&y<8-lo)inspect(Math.floor(x),Math.floor(y));
+});
+$("grid").addEventListener("keydown",e=>{
+  const shift={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(e.key==="Enter"||e.key===" "){
+    if(edit)change(...cursor);else select(groups[rad].all.find(f=>f.x===chosen[0]&&f.y===chosen[1]).t);
+  }else if(shift){
+    const arr=(edit?cursor:chosen).map((a,j)=>a+shift[j]);
+    if(edit){cursor=arr.map(x=>Math.max(0,Math.min(8,x)));draw()}
+    else inspect(...arr);
+  }else return;
+  e.preventDefault();
+});
+choose(0);
+</script>
+</body>
+</html>

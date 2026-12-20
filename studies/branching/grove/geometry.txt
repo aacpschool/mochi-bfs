@@ -1,0 +1,8 @@
+side 1 unions 1 tight 1
+side 2 unions 171 tight 45
+side 3 unions 2947 tight 678
+side 4 unions 29202 tight 4453
+side 5 unions 203602 tight 19382
+side 6 unions 1148385 tight 68853
+side 7 unions 5374929 tight 208920
+tree nodes 288614

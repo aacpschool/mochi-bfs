@@ -1,0 +1,27 @@
+ports 2 half-steps 2/2
+ports 3 half-steps 5/5 6/4
+ports 4 half-steps 8/8 9/7 10/6
+ports 5 half-steps 12/12 13/11 14/10 15/9 16/8
+ports 6 half-steps 16/16 17/15 18/14 19/13 20/12 21/11 22/10
+ports 7 half-steps 20/20 21/19 22/18 23/17 24/16 25/15 26/14 29/13 30/12
+ports 8 half-steps 24/24 25/23 26/22 27/21 28/20 29/19 30/18 33/17 34/16 37/15 38/14
+ports 9 half-steps 29/29 30/28 31/27 32/26 33/25 34/24 35/23 36/22 37/21 38/20 41/19 42/18 47/17 48/16
+ports 10 half-steps 34/34 35/33 36/32 37/31 38/30 39/29 40/28 41/27 42/26 43/25 44/24 45/23 46/22 51/21 52/20 57/19 58/18
+ports 11 half-steps 39/39 40/38 41/37 42/36 43/35 44/34 45/33 46/32 47/31 48/30 49/29 50/28 51/27 52/26 55/25 56/24 61/23 62/22 69/21 70/20
+ports 12 half-steps 44/44 45/43 46/42 47/41 48/40 49/39 50/38 51/37 52/36 53/35 54/34 55/33 56/32 57/31 58/30 61/29 62/28 65/27 66/26 73/25 74/24 81/23 82/22
+k 2 ports 8 X/L 0.455556 excess-per-port 0.758130
+k 2 ports 64 X/L 0.473984 excess-per-port 0.750007
+k 2 ports 512 X/L 0.481633 excess-per-port 0.751022
+k 2 ports 4096 X/L 0.485804 excess-per-port 0.750895
+k 3 ports 8 X/L 0.390553 excess-per-port 0.759786
+k 3 ports 64 X/L 0.401914 excess-per-port 0.806935
+k 3 ports 512 X/L 0.403701 excess-per-port 0.823509
+k 3 ports 4096 X/L 0.402475 excess-per-port 0.818832
+k 5 ports 8 X/L 0.320846 excess-per-port 0.943273
+k 5 ports 64 X/L 0.308877 excess-per-port 0.930565
+k 5 ports 512 X/L 0.304054 excess-per-port 0.933400
+k 5 ports 4096 X/L 0.300172 excess-per-port 0.928609
+k 10 ports 8 X/L 0.218819 excess-per-port 1.139379
+k 10 ports 64 X/L 0.214003 excess-per-port 1.162295
+k 10 ports 512 X/L 0.195405 excess-per-port 1.166516
+k 10 ports 4096 X/L 0.188127 excess-per-port 1.153082

@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 271 顆藏在哪裡？｜糰子大家族 099</title>
+<style>
+:root{color-scheme:light;--ink:#143833;--muted:#4b6661;--paper:#f7f5ed;--teal:#09695f;--orange:#c94a1d;--line:#cdd8ce;--gold:#f5b53b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 system-ui,"PingFang TC","Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1190px;margin:auto;padding:clamp(16px,4vw,52px)}
+header,nav,.actions,.legend,.time,.summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,.summary{justify-content:space-between}
+header{border-bottom:1px solid var(--line);padding-bottom:14px;font-size:.88rem;color:var(--teal);font-weight:700}
+a{color:var(--teal);text-underline-offset:.2em}
+h1{font-size:clamp(1.9rem,4vw,3.25rem);line-height:1.22;letter-spacing:-.035em;margin:26px 0 8px}
+h2{font-size:1.35rem;line-height:1.45;margin:.4rem 0 .6rem}
+p{margin:0 0 14px;color:var(--muted)}
+.lede{max-width:53em}
+button{font:inherit;font-size:.94rem;font-weight:630;color:var(--ink);cursor:pointer;padding:8px 13px;border:1px solid #b9cec4;border-radius:9px;background:#fffef7;min-height:42px;touch-action:manipulation}
+button:hover:not(:disabled){border-color:var(--teal);background:#edf6ed}
+button[aria-pressed=true],button[aria-pressed=true]:hover:not(:disabled),.primary{background:var(--teal);color:white;border-color:var(--teal)}
+button.primary:hover:not(:disabled){color:white;background:#09564e}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #d35627;outline-offset:3px}
+.layout{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(310px,1fr);gap:clamp(18px,3vw,35px);align-items:start;margin:20px 0 24px}
+figure{margin:0;min-width:0}
+nav{gap:6px}
+nav button{flex:1;padding-inline:4px}
+#map{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:14px;background:#fffef8;margin-top:12px}
+.legend{font-size:.85rem;color:var(--muted);gap:8px 17px;margin:9px 0 14px}
+.legend span{display:flex;align-items:center;gap:6px}
+.swatch{width:11px;height:11px;display:inline-block;border-radius:2px;transform:rotate(45deg)}
+.time{flex-wrap:nowrap;gap:9px}
+input[type=range]{min-width:45px;flex:1;accent-color:var(--teal);cursor:pointer}
+.time output{font-size:.9rem;font-weight:bold}
+aside{min-width:0}
+.summary{background:#183f3b;color:white;border-radius:14px;padding:17px 20px;gap:10px}
+.summary span{font-size:.88rem;color:#d3e6df}
+.summary strong{display:block;font-size:clamp(2rem,4vw,2.9rem);font-weight:760;line-height:1.28}
+.summary #score{color:#ffd06b}
+.delta{font-size:1.05rem;font-weight:700;color:var(--teal);margin:11px 0 16px}
+.panel{border-top:1px solid var(--line);padding-top:12px}
+.panel p,.hint,details{font-size:.94rem}
+.choices{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:13px 0 8px}
+.choices button{padding:7px 0;display:grid;gap:4px;justify-items:center;min-width:0}
+.choices button::before{content:"＋";font-size:1.06rem;line-height:1.3}
+.choices button[aria-pressed=true]::before{content:"✓"}
+#supply{width:100%;display:block;border-radius:10px;background:#e7eee5;margin-top:10px}
+.actions{gap:8px}
+.actions button{flex:1;padding-inline:4px}
+.hint{margin-top:12px;min-height:3.4em}
+details{border-top:1px solid var(--line);padding-top:11px}
+summary{cursor:pointer;font-weight:700;color:var(--teal);margin-bottom:8px}
+footer{border-top:1px solid var(--line);padding-top:13px;color:var(--muted);font-size:.88rem}
+#explain{margin-top:14px;font-size:.92rem}
+@media(max-width:810px){.layout{grid-template-columns:1fr}main{max-width:660px}.hint{min-height:0}.summary{padding:12px 18px}.summary strong{font-size:2.1rem}h1{margin-top:18px}.layout{gap:15px}.time button{padding:8px}}
+@media(max-width:410px){header{gap:5px;font-size:.8rem}.summary{gap:5px}.summary strong{font-size:1.8rem}.summary span{font-size:.78rem}.time{gap:5px}.time button{font-size:.84rem}.time output{font-size:.8rem}body{font-size:15px}.choices{gap:3px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>糰子大家族　／　099</span><a href="../../../index.html">回到互動圖集 ↗</a></header>
+<h1>第 271 顆藏在哪裡？</h1>
+<p class="lede">同一個入口，同一個斜框。主幹分岔之後，把分界往左挪兩格。接縫上至少要開幾格，才能在第 56 回合多吃一顆？</p>
+<div class="layout">
+<figure>
+<nav aria-label="盤面模式">
+<button id="new" aria-pressed="true">錯開接縫</button>
+<button id="old" aria-pressed="false">舊圖</button>
+<button id="diff" aria-pressed="false">比對末層</button>
+</nav>
+<svg id="map" viewBox="-3.2 -3.2 66.4 48.4" role="img" aria-label="斜框盤面，從上方中央的起點沿斜線走"></svg>
+<div class="legend" id="legend"></div>
+<div class="time">
+<button id="play">播放</button>
+<input id="round" type="range" min="1" max="56" value="56" aria-label="回合">
+<output for="round" id="pos">第 56 回合</output>
+<button id="last">末層</button>
+</div>
+<figcaption id="explain"></figcaption>
+</figure>
+<aside>
+<div class="summary" aria-live="polite">
+<div><span id="label">本回合吃到</span><strong id="score">271</strong></div>
+<div><span>舊圖同回合</span><strong id="baseline">270</strong></div>
+<div><span>接縫開啟</span><strong id="count">7 / 7</strong></div>
+</div>
+<div id="delta" class="delta"></div>
+<div class="panel">
+<h2>從七格裡挑一挑</h2>
+<p>把接縫攤平來看，按數字開關下排七格。上排是要接回來的十顆。兩顆標 25 的糰子分別在 (25, 1) 和 (25, −1)，其餘都在第二座標 −1 那排。</p>
+<svg id="supply" viewBox="0 0 350 104" role="img" aria-label="七格和十個目標的供應關係"></svg>
+<div class="choices" id="buttons" role="group" aria-label="開關接縫上的格子"></div>
+<div class="actions"><button id="none">全部關閉</button><button id="all">全部開啟</button><button class="primary" id="best">試最少格</button></div>
+<p class="hint" id="hint" aria-live="polite"></p>
+<details><summary>為什麼有兩組最少解？</summary>
+<p>只看第二座標為 −1 的那排。要接到 25、31、33、41，必須打開 26、30、34、40。還缺 37，可以選 36 或 38。第一格 26 還會接回另一側的 (25, 1)。</p>
+<p>固定其餘格子，窮舉 128 種開法。開 0 至 7 格時，末層最多依序有 <b id="maxima"></b> 顆。這項最少格數的結論只適用於這七個位置。</p>
+</details>
+</div>
+</aside>
+</div>
+<footer>每次切換都從入口重跑四鄰 BFS。盤面把斜座標 <i>i</i> 畫在縱軸、<i>j</i> 畫在橫軸。原盤的一步在圖上沿斜線移動。這個 271 顆的小例子是整套構造中的一塊。這一階段的八圖給出超過 20.33107875% 的漸近下界。 <a href="../proofs.md#shift">閱讀證明 ↗</a></footer>
+</main>
+<script type="application/json" id="tiles">["42 30 30 0000bfff0002fdfffff7ffffbf59b3fffeefff366bd5fffbdbfdfabd682f7fbbfd7d05a1dc75ff6ffe3b8544bffeeeeef48abd5fbbbdf7ffabd7acffdfbeffcd7a05fffbf7dfffa07f80ff7f05fc07f017ffd01f7ffe807acffdffeffcd7d756f7bffdffeadba8bd77fae5f44769efdeeffbf8ff61c43b2bfcd7d021a35ebdfd7b7eaebd7fffcfffdf36366c7ffffffffeeefddffffffff", "20 12 16 00bf82ffefff59fdffeafebee917c7f9fc375fe0deff7d5fffbeec7fffbdddfff", "22 14 18 00bfc0bb9f7f9d63fef79abbfdbfd42f7d5f8fbef778e10f1d7d1b7af57eb9fbf5f359fffffe77feff"]</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const rows=JSON.parse($("tiles").textContent), key=(i,j)=>i*100+j, iOf=p=>Math.round(p/100), jOf=p=>p-100*iOf(p);
+function decode(row) {
+  const [w,b,c,hex]=row.split(" ");
+  let bits=BigInt("0x"+hex), cells=new Set();
+  for(let i=w-1;i>0;--i) for(let j=c-1;j>-b;--j) if(!((i+j)&1)) {
+    if(bits&1n) cells.add(key(i,j));
+    bits>>=1n;
+  }
+  return cells;
+}
+const original=decode(rows[0]), A=decode(rows[1]), B=decode(rows[2]);
+const slots=[26,28,30,34,36,38,40], cut=slots.map(x=>key(x,0));
+const fixed=new Set(), part=new Map();
+function add(i,j,g=0){const p=key(i,j);fixed.add(p);part.set(p,g)}
+for(const p of A) {
+  if(p===99 || p===200)continue;
+  let i=iOf(p),j=jOf(p);
+  add(22-i,-14-j,1); add(22+i,-14-j,2); add(20-i,14+j,3);
+}
+for(const p of B)if(p!==99 && p!==200)add(20+iOf(p),12+jOf(p),4);
+for(let i=1;i<=20;++i)add(i,-(i%2));
+for(let i=3;i<=12;++i)add(22-i%2,-i);
+for(let i=3;i<=10;++i)add(20-i%2,i);
+for(const [i,j] of [[21,-1],[21,1],[22,-2],[20,2],[21,-13],[23,-13],[20,-14],[24,-14],
+                     [21,11],[20,12],[19,13],[18,14],[22,12]])add(i,j);
+function bfs(cells) {
+  const dist=new Map([[0,0]]),q=[0],freq=[];
+  for(const p of q) {
+    const d=dist.get(p);
+    freq[d]=(freq[d]||0)+1;
+    for(const step of [-101,-99,99,101])if(cells.has(p+step)&&!dist.has(p+step)){
+      dist.set(p+step,d+1); q.push(p+step);
+    }
+  }
+  return {cells,dist,freq};
+}
+function run(mask) {
+  const cells=new Set(fixed);
+  cut.forEach((p,i)=>{if(!(mask>>i&1))cells.delete(p)});
+  return bfs(cells);
+}
+const old=bfs(original), pop=n=>n.toString(2).split("1").length-1, peaks=Array(8).fill(0), solutions=[];
+for(let m=0;m<128;m++){
+  let n=pop(m),f=run(m).freq[55];
+  peaks[n]=Math.max(peaks[n],f);
+  if(n===5&&f===271)solutions.push(m);
+}
+$("maxima").textContent=peaks.join("、");
+let mask=127, curr=run(mask), mode="new", timer=null, solution=0;
+const ink="#163d38", teal="#0c7467", gold="#f5b53b", coral="#d9481c", pale="#e6e9e0", grey="#91a6a0";
+function diamond(x,y,r,fill,stroke="none",width=.08){
+  return '<path d="M'+x+' '+(y-r)+' l'+r+' '+r+' -'+r+' '+r+' -'+r+' -'+r+'Z" fill="'+fill+'" stroke="'+stroke+'" stroke-width="'+width+'"/>';
+}
+function txt(x,y,label,sz=1.12,color=ink) {
+  return '<text x="'+x+'" y="'+y+'" font-size="'+sz+'" font-weight="680" fill="'+color+'" text-anchor="middle">'+label+'</text>';
+}
+function render(){
+  const diff=mode==="diff", compare=mode==="old", d=diff?55:Number($("round").value)-1, shown=compare?old:curr;
+  let svg="",plus=0,minus=0,both=0;
+  const areas=["#204f49","#89b89d","#89b89d","#89b89d","#74a5c2"];
+  if(!compare && !diff)svg+='<path d="M0 0H30V20H28V42H0Z" fill="#eef6ed"/><path d="M30 0H60V42H28V20H30Z" fill="#eef3f7"/>';
+  for(let i=1;i<42;i++) for(let j=-29;j<30;j++) {
+    if((i+j)&1)continue;
+    const p=key(i,j), x=j+30, a=old.dist.get(p), b=curr.dist.get(p),v=shown.dist.get(p);
+    if(a===55&&b===55)both++;else if(a===55)minus++;else if(b===55)plus++;
+    if(diff){
+      if(a===55||b===55)svg+=diamond(x,i,.89,a===55&&b===55?"#a3b8ad":a===55?"#5961a9":coral);
+      continue;
+    }
+    if(!shown.cells.has(p))continue;
+    let tone=compare?grey:areas[part.get(p)];
+    let color=v===d?gold:v<d?tone:v===undefined?"#d5ccc2":pale;
+    svg+=diamond(x,i,v===d?.94:.87,color,v===d?"#925619":"none");
+  }
+  if(!compare&&!diff){
+    svg+='<path d="M30 0 V21 H28 V42" fill="none" stroke="'+ink+'" stroke-dasharray=".55 .55" stroke-width=".15"/>';
+    cut.forEach((p,k)=>{svg+=diamond(30,iOf(p),.93,(mask>>k&1)?coral:"white",coral,.21)});
+  }
+  svg+=diamond(30,0,1.19,d===0?gold:ink)+txt(30,.4,"S",1.1,d===0?ink:"white");
+  svg+=txt(1,-1,"−30",1.15)+txt(59,-1,"30",1.15)+txt(30,44.2,"i = 42",1.15);
+  svg+=txt(32.4,-1.5,"j = 0",1.14);
+  $("map").innerHTML=svg;
+  let labels=diff?[["#a3b8ad","共有 "+both],["#5961a9","僅舊圖 "+minus],[coral,"僅新圖 "+plus]]:
+    compare?[[grey,"走過"],[gold,"本回合"],[pale,"尚未到達"]]:
+    [[areas[1],"64 顆圖"],[areas[4],"79 顆圖"],[ink,"主幹"],[coral,"接縫開關"],[gold,"本回合"]];
+  $("legend").innerHTML=labels.map(([c,t])=>'<span><i class="swatch" style="background:'+c+'"></i>'+t+'</span>').join("");
+  $("label").textContent=compare?"錯縫同回合":diff?"新圖末層":"錯縫本回合";
+  const currN=curr.freq[d]||0,oldN=old.freq[d]||0;
+  $("pos").textContent="第 "+(d+1)+" 回合";
+  $("score").textContent=currN;$("baseline").textContent=oldN;$("count").textContent=pop(mask)+" / 7";
+  $("delta").textContent=diff?"新增 "+plus+" 顆，換掉 "+minus+" 顆":(d===55?"第 56 回合":"這一回合")+"，錯縫圖"+(currN===oldN?"與舊圖同分":(currN>oldN?"多吃 ":"少吃 ")+Math.abs(currN-oldN)+" 顆");
+  $("explain").textContent=diff?"紫色是舊圖獨有的位置，橘紅色是錯縫後才有的。灰綠色在兩張圖都能吃到。":compare?
+    "舊圖來自 091 的圖庫第 625 行。它在第 56 回合吃到 270 顆。":
+    "中央通道分岔後，分界線往左挪。右下的 79 顆圖就能伸進左邊，在橘紅色開關旁多排一列糰子。";
+  for(const id of ["new","old","diff"])$(id).setAttribute("aria-pressed",String(id===mode));
+  for(const id of ["round","play","last"])$(id).disabled=diff;
+  slots.forEach((x,i)=>$("door"+i).setAttribute("aria-pressed",String(!!(mask>>i&1))));
+  const extra=curr.freq[55]-261;
+  $("hint").textContent=extra===10?
+    (pop(mask)===5?"五格就夠了！按「試最少格」看另一種解。":"十顆全接回來了。再試著關掉幾格，讓末層保持 271 顆。"):
+    "第 56 回合接回 "+extra+" 顆，還差 "+(10-extra)+" 顆。開 "+pop(mask)+" 格最多可以吃到 "+peaks[pop(mask)]+" 顆。";
+  renderSupply();
+}
+function renderSupply(){
+  const X=x=>32+17.5*(x-25), targets=[25,25,27,29,31,33,35,37,39,41];
+  let svg="";
+  slots.forEach((x,i)=>{
+    for(const [j,t] of targets.entries())if(Math.abs(x-t)===1) {
+      const active=mask>>i&1;
+      svg+='<path d="M'+X(x)+' 73 L'+(j===0?12:j===1?42:X(t))+' 24" stroke="'+(active?teal:"#b2c3ba")+'" stroke-width="'+(active?2.2:1.4)+'" '+(active?'':'stroke-dasharray="3 3"')+'/>';
+    }
+  });
+  targets.forEach((x,j)=>{
+    const on=curr.dist.get(key(x,j===0?1:-1))===55,px=j===0?12:j===1?42:X(x);
+    svg+='<circle cx="'+px+'" cy="24" r="11" fill="'+(on?gold:"white")+'" stroke="'+(on?"#9d611b":"#b2bfb7")+'"/>';
+    svg+=txt(px,28,String(x),11);
+  });
+  for(let i=0;i<slots.length;i++){
+    const x=slots[i], enabled=mask>>i&1;
+    svg+=diamond(X(x),73,10,enabled?coral:"white",coral,1.7)+txt(X(x),97,String(x),12);
+  }
+  $("supply").innerHTML=svg;
+}
+function stop(){clearInterval(timer);timer=null;$("play").textContent="播放"}
+function choose(m){stop();mask=m;curr=run(m);mode="new";$("round").value=56;render()}
+slots.forEach((x,i)=>{
+  const b=document.createElement("button");b.id="door"+i;b.textContent=x;
+  b.setAttribute("aria-label","接縫 ("+x+", 0)");
+  b.onclick=()=>choose(mask^(1<<i));$("buttons").append(b);
+});
+for(const id of ["new","old","diff"])$(id).onclick=()=>{stop();mode=id;if(id==="diff")$("round").value=56;render()};
+$("all").onclick=()=>choose(127);$("none").onclick=()=>choose(0);
+$("best").onclick=()=>{if(mask===solutions[solution])solution=1-solution;choose(solutions[solution]);solution=1-solution};
+$("last").onclick=()=>{stop();$("round").value=56;render()};
+$("round").oninput=()=>{stop();render()};
+$("play").onclick=()=>{
+  if(timer!==null){stop();return}
+  if(+$("round").value===56)$("round").value=1;
+  $("play").textContent="暫停";render();
+  timer=setInterval(()=>{$("round").stepUp();render();if(+$("round").value>=56)stop()},180);
+};
+render();
+</script>
+</body>
+</html>

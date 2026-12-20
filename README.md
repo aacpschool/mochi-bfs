@@ -38,22 +38,24 @@ $$
 
 ## 研究進度
 
-截至 2026-12-19，已證明的範圍為
+截至 2026-12-20，已證明的範圍為
 
 ```math
-\boxed{20.278922534816666\%\ \le R_*\le\ 22.979296875\%}.
+\boxed{20.381233743807243\%\ \le R_*\le\ 22.96907487890625\%}.
 ```
 
-下界的小數向下截取。最近一次[下界改善](studies/crest/README.md)約 $2.27\times10^{-30}$ 個百分點，在此顯示精度下看不出來。兩界相差約 **2.70037434 個百分點**，$`R_*`$ 的精確數值仍未知。
+下界向下截取，精確值為 $152101483873019/746282024851584$。兩界相差約 **2.58784114 個百分點**，$`R_*`$ 的精確數值仍未知。
 
 | 想知道什麼 | 結論與證明 |
 |---|---|
 | 為什麼有一個共同的極限？ | [正方形與角落起點](studies/limit/README.md)都收斂到同一個值。極窄的長方形另見[短邊條件](studies/crossings/README.md)。 |
 | 如何超過五分之一？ | [斜向分岔](studies/diamond/README.md)給出漸近構造。[原賽可輸出的盤面](studies/flex/README.md)在 $5645\times5645$ 格裡，第 13,896 回合拿到 6,376,492 顆。 |
-| 最新下界怎麼來的？ | [重排分岔](studies/crest/README.md)，第 97 層多 4 顆。一路到第 352 層，這套拼法有 [557 次刷新紀錄](studies/crest/crest.html)，都能[獨立驗算](studies/crest/verify.py)。 |
-| 如何限制任何盤面的得分？ | [全域上界](studies/nook/README.md)把高分視窗從 4×4 逐層拼到 7×7，利用相鄰兩窗重建缺角。[互動小圖](studies/nook/nook.html)可以試算。[歷史比較表](studies/overnight/README.md)整理每一步的改善。 |
+| 最新下界怎麼來的？ | [讓接縫與分岔錯開](studies/assembly/README.md)，同一批 281 顆可以晚兩步抵達。[挑一顆看路線](studies/assembly/acorn/acorn.html) · [八圖驗證](studies/assembly/acorn/verify.py) |
+| 如何限制任何盤面的得分？ | [最後三步與七格窗](studies/panes/README.md)排除無法同時接上的最短路。[試選四個入口](studies/panes/sieve.html) · [整數報告](studies/panes/upper-report.txt) · [歷史比較](studies/overnight/README.md) |
 | Thue–Morse 序列為何出現？ | [五種符號與精確級數](studies/signal/README.md)用它辨別時間差。這個證明沒有要求最佳盤面本身呈現這個序列。 |
-| 固定斜框的第 38 回合能吃幾顆？ | [放開第 21 回合仍最多 131 顆](studies/lantern/README.md)，恰有 96 種滿分末層。換到[最多 69 個新位置](studies/ford/README.md)時，必經一段能反著走的路。 |
+| 固定斜框的第 38 回合能吃幾顆？ | [固定斜框的 6,259 種配對](studies/frontiers/README.md)，拿到 69 個新位置時最多再留 25 個舊位置。[點分數取實盤](studies/frontiers/mist/mist.html)。[能少改幾格？](studies/rewire/README.md) |
+| 拼圖的出口決定哪些位置？ | [四個出口與一圈目標](studies/exits/README.md)給出 296 種滿分末層。[剪下 100 格](studies/exits/quilt/quilt.html)可以切換整張盤的時間。 |
+| 盤面很窄，還能同時走到幾格？ | [分岔與路長](studies/branching/README.md) → [兩個出口共用等待路](studies/passage/README.md) → [固定高度與最晚回合](studies/heights/README.md) → [對數高度的 85.29% 保證](studies/logarithm/README.md)。 |
 
 ## 新方向　如果指定 64 顆糰子的位置呢？
 
@@ -79,7 +81,7 @@ python3 tools/check.py
 
 ## 一起研究
 
-[待解問題](OPEN_PROBLEMS.md)列出六個方向。喜歡小盤搜尋，可以從[69 個新位置](studies/ford/ford.html)挑戰多留一個舊位置，或從[第 21 回合的 575 種走法](studies/lantern/lantern.html)再往前放開兩回合，挑戰 132 顆。想直接縮小漸近密度的範圍，可以挑戰 20.28% 的下界，或改進現有的全域上界。想接著研究同步路網，Q5 問的是再等兩步能省幾格，Q6 則試著只挪動最擁擠的幾個入口。
+[待解問題](OPEN_PROBLEMS.md)從小盤到大盤都有。放開[第 19 回合](studies/lantern/README.md)能拿 132 顆嗎？[六組留空的小圖](studies/assembly/proofs.md#acorn)任填一種，即可把下界推到 20.4%。Q5、Q6 則分別問 64 個目標的路長和外框。
 
 第一次參加，可以先驗[這張有九個新位置的盤面](studies/harbor/nine.txt)。改幾格再跑一次，看看總顆數和新位置數是否一起增加。
 
@@ -93,7 +95,7 @@ python3 -B tools/frame.py studies/harbor/nine.txt
 
 - 想看猜想怎麼被推翻，可以從[超過六分之一的那一格](studies/sixth/README.md)讀到[突破五分之一](studies/diamond/README.md)。
 - 想找更好的圖，可以先試[兩個 79 顆的構造](studies/summit/README.md)，再看[第 72 顆](studies/north/README.md)和[131 顆的兩群排法](studies/latch/README.md)。
-- 想研究上界，可以從[相鄰視窗](studies/flow/README.md)讀到[最後兩步的放寬](studies/routes/README.md)，再核對[倒數第 21 步](studies/stone/README.md)、[逐層拼窗](studies/loft/README.md)與[缺角估計](studies/nook/README.md)。
+- 想研究上界，可以從[相鄰視窗](studies/flow/README.md)讀到[最後兩步的放寬](studies/routes/README.md)，再核對[倒數第 21 步](studies/stone/README.md)、[逐層拼窗](studies/loft/README.md)、[缺角估計](studies/nook/README.md)與[七格窗](studies/panes/README.md)。
 
 ## 來源與範圍
 

@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-Hant">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>糰子大家族 099｜同一批糰子，能晚兩步吃嗎？</title>
+<style>
+:root{--ink:#132e38;--sub:#48636c;--paper:#f5f4ed;--line:#d0dbd8;--teal:#006052;--blue:#1853a0;--ochre:#a94c00}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif;margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1180px;padding:24px clamp(10px,3vw,36px) 56px;margin:auto}
+header,nav,.line,.legend,footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}header,.line{justify-content:space-between}
+header,footer,.legend{color:var(--sub);font-size:.9rem}a,header strong{color:var(--teal);font-weight:700;text-underline-offset:4px}
+h1{font-size:clamp(1.7rem,4.1vw,2.45rem);line-height:1.2;margin:20px 0 12px}button,select{font:inherit;color:var(--ink);cursor:pointer;border:1px solid #9eb5b5;border-radius:8px;background:white;padding:6px 12px}
+button{font-weight:650}button[aria-pressed=true],button:hover{color:white;background:var(--teal);border-color:var(--teal)}button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #b55111;outline-offset:3px}nav{gap:7px}p{margin:10px 0}
+article{padding:clamp(10px,2vw,22px);background:white;border:1px solid var(--line);border-radius:16px;margin:15px 0}
+.help{color:var(--sub);font-size:.92rem}
+#story{font-size:1.03rem;max-width:53em;margin:14px 0}
+.seek{display:flex;align-items:center;gap:10px}input{min-width:30px;flex:1;accent-color:var(--teal);cursor:pointer}
+.seek button{padding:4px 11px}output{font-weight:760;color:var(--teal);min-width:86px}
+.legend{padding:10px 0 2px;gap:6px 14px}.legend span:before{display:inline-block;content:"";width:.72em;height:.72em;border-radius:2px;background:var(--swatch);margin-right:.42em}
+
+:root{--late:#755495;--gold:#ffc76b;--blue:#1458a1;--teal:#006052}
+main{max-width:1160px}
+h1{font-size:clamp(1.55rem,3.7vw,2.35rem)}
+h2{font-size:1.09rem;margin:0}
+.sheets{display:grid;grid-template-columns:minmax(0,41fr) minmax(0,59fr);gap:14px;margin-top:16px}
+.sheets article{min-width:0;margin:0;padding:clamp(11px,1.45vw,18px)}
+#grid{position:relative;aspect-ratio:7/6;width:100%;max-width:425px;margin:12px auto 7px;border-radius:14px;background:#eef5f0;isolation:isolate}
+#grid svg{width:100%;height:100%;position:absolute;inset:0;z-index:-1}
+.node{position:absolute;transform:translate(-50%,-50%);display:grid;place-items:center;border-radius:50%;padding:0;aspect-ratio:1;width:11%;font-size:clamp(.85rem,1.7vw,1.07rem);line-height:1}
+.node[aria-pressed=false]{border:1.5px dashed #728a89;color:#546d6b;background:#fff}
+.node[aria-pressed=true]{background:#006052;border:1px solid #034d43;color:white}
+.node:hover,.node:focus-visible{outline:3px solid #cb740b;outline-offset:2px}
+.node.changed{box-shadow:0 0 0 3px var(--gold)}
+.node.gate{font-weight:750;outline:1px solid #905814;background:#ffdfa4;color:#583904;border-radius:27%}
+#board{display:block;width:100%;aspect-ratio:64/44;height:auto;margin-top:12px;background:#f2f6f7;border-radius:10px}
+#msg,#selection{font-size:.93rem;color:#314d58;min-height:3em}
+.summary{background:#133845;color:white;display:grid;grid-template-columns:repeat(4,1fr);border-radius:13px;margin-top:16px;overflow:hidden}
+.summary div{padding:10px 14px;display:grid;align-content:center;text-align:center}
+.summary b{font-size:clamp(1.5rem,3.5vw,2rem);line-height:1.3}
+.summary span{font-size:.92rem;color:#e3eeed}
+#stamp{color:var(--teal);font-weight:bold}
+#case{font-size:.88rem}
+#rule{margin-top:14px;font-weight:600}
+nav button{font-size:.95rem}
+#choose{margin-top:12px}#all{width:min(100%,17em);font-size:.91rem}
+#gridHint{margin:8px 0}
+#proof{margin:13px 0;padding:9px 14px;border-left:4px solid #427b6d;font-size:.96rem}
+.line{gap:6px}.legend{padding-top:5px}
+footer{margin-top:15px}
+[hidden]{display:none!important}
+@media(max-width:820px){
+.sheets{grid-template-columns:1fr}
+#grid{max-width:360px}.sheets article{padding:14px}
+.summary div{padding:10px 6px}.summary span{font-size:.84rem}
+main{max-width:640px;padding-top:14px}
+}
+@media(max-width:450px){
+main{padding-inline:9px}.sheets article{padding:10px}
+.node{width:11.8%;font-size:.88rem}
+nav button{font-size:.87rem;padding:6px 8px}
+.summary b{font-size:1.4rem}.summary span{font-size:.76rem}
+.legend{font-size:.82rem;gap:4px 9px}#all{width:100%}
+}
+</style>
+<main>
+<header><strong>糰子大家族　099 · maple</strong><nav><a href="../proofs.md#maple">看證明</a><a href="../../../index.html">互動圖集</a></nav></header>
+<h1>同一批糰子，能晚兩步吃嗎？</h1>
+<p id="story">想讓 281 顆一起等兩步，先按「左邊晚到」，看看還有幾顆照原定時間到。再按「兩邊晚到」。</p>
+<nav id="modes" aria-label="選擇盤面"><button data-mode="0">281 顆</button><button data-mode="1">縮窄成 272 顆</button></nav>
+<div class="summary" aria-live="polite">
+<div><span>第 53 步</span><b id="early">—</b></div>
+<div><span>第 55 步</span><b id="late">—</b></div>
+<div><span>其他步數</span><b id="other">—</b></div>
+<div><span>還走不到</span><b id="lost">—</b></div>
+</div>
+<div class="sheets">
+<article>
+<div class="line"><h2>分岔的 11 格</h2><span id="case"></span></div>
+<div id="grid"><svg id="links" viewBox="0 0 700 600" aria-hidden="true"></svg></div>
+<div class="legend"><span style="--swatch:var(--teal)">已開</span><span style="--swatch:#bac8c7">× 關閉</span><span style="--swatch:#ffdfa4">固定</span><span style="--swatch:var(--gold)">金邊是改動</span></div>
+<p class="help" id="gridHint">點格子開關。數字是第一次抵達的步數，問號代表走不到。金邊與所選框的起始圖相比。</p>
+<p id="selection"></p>
+<nav id="presets" aria-label="示範開關"></nav>
+</article>
+<article>
+<div class="line"><h2 id="targets">指定的 281 顆</h2><span id="stamp"></span></div>
+<canvas id="board" width="1280" height="880" role="img" aria-label="整張斜框的目標位置與抵達時間"></canvas>
+<div class="legend">
+<span style="--swatch:var(--blue)">53 步</span>
+<span style="--swatch:var(--late)">55 步</span>
+<span style="--swatch:#b2580f">其他步數</span>
+<span style="--swatch:#cc3346">走不到</span>
+<span style="--swatch:#abc4c0">其他路格</span>
+</div>
+<p id="msg"></p>
+<div class="line" id="choose"><label for="all"><b>所有同步排法</b></label><select id="all"></select></div>
+<p id="rule"></p>
+</article>
+</div>
+<div id="proof"></div>
+<footer>按一步從 0 起算。第 53 步是第 54 回合。圖上方只統計指定位置，每次操作都重算全盤最短距離。<a href="pack.txt">下載八圖證書</a></footer>
+</main>
+<script>
+"use strict";
+const records=[[42, 30, 32, "00017fff0002fddffffbffffefd66c7fffdffff366ad57ffdef7f7ead4205ebff77ffd042dfc3ebfb77b8eed7117de5dfbaf48eaeafd5defdefead4f59f7febeffcd7302ffffebebffe827e01fef80bfc07e0177fe83fdfffa07eb1ffbffef7cd7b3577fdfef6ffabdea17bebebd5f44ad1f7ff1fbdde1fc07087d77f1d7d82da36f7fdebd5fd5cf5cfefffbf5f1b366b3ffffffffddeb73bfffffeff"], [42, 30, 30, "00009fff00027bbffff7ffffbf5763fffeffbf366babfffbdbfdfab5706f5ffb75fd0423f87d7f71fe3bb548bef2eebef48ebd5fabbdf7ffab57acfbff7effcd7205ffffcfdfffa0ff80ff7e05fc07e017ffd07fbffe81facffdfff77cd7b356ffbfdeffeaf7a8ddf5f5d7f44ad1e7fe3f7f787f01c5febbf9f7d82da246ffbd7fff573d75f7ffdfff1b366c7ffffffff77adddffffffff"]];
+
+const $=id=>document.getElementById(id), W=70, cell=(i,j)=>i*W+j+34, adj=[W+1,W-1,-W+1,-W-1];
+const points=[[17,-1],[17,1],[18,0],[18,2],[19,-1],[19,1],[19,3],[20,0],[20,2],[21,-1],[21,3],[16,0],[20,-2],[20,4]];
+const address=points.map(([x,y])=>cell(x,y));
+const coords=t=>[Math.floor(t/W),t%W-34];
+const text=t=>'('+coords(t).join(', ')+')';
+const presets=[
+ [[2046,'兩邊早到'],[2030,'左邊晚到'],[1982,'右邊晚到'],[1966,'兩邊晚到'],[94,'94 號原圖'],[749,'改六格 A'],[998,'改六格 B'],[1466,'改六格 C']],
+ [[998,'縮窄原圖'],[1006,'試開 (18, 2)'],[94,'套用二十格開關'],[2023,'再加兩條路']]
+];
+let mode=0,word=2046,detail=-1;
+const visible=(p,w)=>p>=11||!!(w&(1<<p));
+function decode([w,b,c,h]){
+  const bits=[...h].map(x=>parseInt(x,16).toString(2).padStart(4,'0')).join('');
+  let k=bits.length, open=new Uint8Array(44*W);
+  for(let x=w-1;x>0;x--)for(let y=c-1;y>-b;y--)if((x+y)%2===0)open[cell(x,y)]=Number(bits[--k]);
+  open[cell(0,0)]=1;
+  return open;
+}
+function walk(open,start){
+ const d=new Int16Array(open.length).fill(-1),q=[start];d[start]=0;
+ for(let k=0;k<q.length;k++){
+   const a=q[k];for(const delta of adj){const b=a+delta;
+     if(open[b]&&d[b]<0){d[b]=d[a]+1;q.push(b)}
+   }
+ }
+ return d
+}
+const boards=records.map(decode);
+const targets=boards.map((open,i)=>Array.from(walk(open,cell(0,0)).entries()).filter(([k,t])=>t===(i?55:53)).map(([k])=>k));
+const rules=[[],[]];
+for(let w=0;w<2048;w++){
+ let open=new Uint8Array(44*W);
+ address.forEach((a,i)=>open[a]=visible(i,w)?1:0);
+ const d=walk(open,address[11]);
+ const a=d[address[12]],b=d[address[13]];
+ if(a!==b||(a!==4&&a!==6))continue;
+ rules[0].push([49+a,w]);
+ if(a===6&&!(w&8))rules[1].push([55,w]);
+}
+for(const z of rules)z.sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
+const nodes=points.map(([x,y],k)=>{
+ const el=document.createElement(k<11?'button':'span');
+ el.className='node'+(k>=11?' gate':'');
+ el.style.left=(100*(y+2.5)/7)+'%';el.style.top=(100*(x-15.5)/6)+'%';
+ if(k<11){
+   el.onclick=()=>{word^=1<<k;detail=k;display()};
+   el.onfocus=()=>{detail=k;describe()};
+   el.onpointerenter=()=>{detail=k;describe()};
+ }
+ $('grid').appendChild(el);return el;
+});
+function describe(){
+ const ref=mode?998:94;
+ const edits=points.slice(0,11).filter((_,j)=>(word^ref)&(1<<j));
+ const selected=detail<0?'選一格查看座標。':text(address[detail])+(visible(detail,word)?' 已開。':' 已關。');
+ $('selection').textContent=selected+'共改 '+edits.length+' 格。';
+}
+function diagram(d){
+ const edges=[];
+ points.forEach(([x,y],k)=>{
+   const val=d[address[k]], use=visible(k,word),label=use?(val<0?'?':String(val)):'×';
+   const el=nodes[k];
+   el.textContent=label;el.title=text(address[k])+'　'+(use?(val<0?'走不到':'第 '+val+' 步'):'關閉');
+   el.setAttribute('aria-label',el.title);
+   if(k<11){
+     el.setAttribute('aria-pressed',String(use));
+     el.classList.toggle('changed',!!((word^(mode?998:94))&(1<<k)));
+   }
+   points.forEach(([a,b],j)=>{
+      if(j>=k||Math.abs(a-x)!==1||Math.abs(b-y)!==1)return;
+      const used=visible(j,word)&&use, color=used?(val<0?'#b2580f':'#347b6c'):'#bbd2cd';
+      edges.push(`<path d="M${(y+2.5)*100} ${(x-15.5)*100} L${(b+2.5)*100} ${(a-15.5)*100}" stroke="${color}" stroke-width="${used?8:3}" ${used?'':'stroke-dasharray="7 8"'}/>`)
+   })
+ });
+ $('links').innerHTML=edges.join('');
+}
+function full(open,d){
+ const ctx=$('board').getContext('2d');
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,640,440);
+ const xy=k=>{const [x,y]=coords(k);return [(y+31)*10,(x+1.4)*10]};
+ const dot=(k,r,color)=>{
+   const [x,y]=xy(k);ctx.fillStyle=color;ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.fill()
+ };
+ ctx.strokeStyle='#c8d9db';ctx.lineWidth=1.8;ctx.beginPath();
+ open.forEach((v,k)=>{if(v)for(const a of [W-1,W+1])if(open[k+a]){ctx.moveTo(...xy(k));ctx.lineTo(...xy(k+a))}});
+ ctx.stroke();
+ open.forEach((v,k)=>{if(v)dot(k,3.3,d[k]<0?'#d4a3a7':'#9ab8b8')});
+ for(const k of targets[mode])dot(k,6,d[k]<0?'#cc3346':d[k]===53?'#1458a1':d[k]===55?'#755495':'#b2580f');
+ dot(cell(0,0),6,'#004e3b');ctx.fillStyle='#1b5554';ctx.font='bold 14px system-ui';
+ ctx.fillText('起點',269,18);
+ ctx.strokeStyle='#b76207';ctx.lineWidth=2.6;ctx.fillStyle='#ffc76b26';ctx.fillRect(281,164,78,70);ctx.strokeRect(281,164,78,70);
+ for(const k of address)if(open[k])dot(k,4.3,'#006052');
+}
+function calculate(m,w){
+ const a=boards[m].slice();for(let j=0;j<11;j++)a[address[j]]=visible(j,w)?1:0;
+ const d=walk(a,cell(0,0)),stat=[0,0,0,0],all=[0,0];let missing=0,max=0;
+ for(const k of targets[m])stat[d[k]===53?0:d[k]===55?1:d[k]<0?3:2]++;
+ a.forEach((v,k)=>{if(v){
+  if(d[k]<0)missing++;
+  if(d[k]===53)all[0]++;if(d[k]===55)all[1]++;
+  max=Math.max(max,d[k]);
+ }});
+ return {a,d,stat,all,missing,max}
+}
+function display(){
+ const {a,d,stat,all,missing,max}=calculate(mode,word),n=targets[mode].length;
+ for(const [j,key] of ['early','late','other','lost'].entries())$(key).textContent=stat[j];
+ $('case').textContent='編號 '+word;
+ $('targets').textContent='指定的 '+n+' 顆';
+ const ok=rules[mode].find(([k,w])=>w===word);
+ $('stamp').textContent=ok?'第 '+ok[0]+' 步同步':'尚未同步';
+ const ending=missing?'另有 '+missing+' 個開格走不到。':'全盤連通，最遠 '+max+' 步。';
+ $('msg').textContent=`全盤在第 53 步吃到 ${all[0]} 顆，第 55 步吃到 ${all[1]} 顆。${ending}金框標出放大的分岔。`;
+ $('all').value=ok?String(word):'';
+ for(const b of $('presets').children)b.setAttribute('aria-pressed',String(Number(b.dataset.word)===word));
+ diagram(d);describe();full(a,d)
+}
+function choose(m){
+ mode=m;word=m?998:2046;detail=-1;
+ for(const b of $('modes').children)b.setAttribute('aria-pressed',String(Number(b.dataset.mode)===m));
+ $('presets').replaceChildren();for(const [v,label]of presets[m]){
+   const b=document.createElement('button');b.textContent=label;b.dataset.word=v;
+   b.onclick=()=>{word=v;detail=-1;display()};$('presets').appendChild(b)
+ }
+ $('all').replaceChildren(new Option('選一個可行編號',''));
+ for(const [t,v]of rules[m])$('all').add(new Option(`第 ${t} 步 · 編號 ${v}`,String(v)));
+ $('story').textContent=m?'縮掉斜框右邊兩格，讓 (17, 3) 也在最後一步才到。試開它旁邊的 (18, 2)，看這條路有多快。':'想讓 281 顆一起等兩步，先按「左邊晚到」，看看還有幾顆照原定時間到。再按「兩邊晚到」。';
+ $('rule').textContent=m?'同一批 272 顆只能在第 55 步同步，恰有 9 種排法。':'這 11 格有 64 種排法能在第 53 步同步，22 種能在第 55 步同步。';
+ $('proof').textContent=m?'入口和目標位置固定，其他路都可以重畫。這九種剛好是 281 顆的慢版裡，關閉 (18, 2) 的全部排法。':'從 94 號原圖出發，讓指定位置都晚兩步，最少要改六格。三個「改六格」按鈕是全部最省解。若可以先挑快版，最少只需關兩格。';
+ display()
+}
+for(const b of $('modes').children)b.onclick=()=>choose(Number(b.dataset.mode));
+$('all').onchange=()=>{if($('all').value===''){display();return}word=Number($('all').value);detail=-1;display()};
+choose(0);
+</script>
+</html>

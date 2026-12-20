@@ -1,0 +1,17 @@
+Original four-neighbour BFS checked 70 boards.
+Checked 1,254 path prefixes and six maximal sets of possible near-axis corners.
+Checked cut domains, middle caps and the two suffix cases.
+Using the three stored upper bounds. Run --full to regenerate them.
+All 70 old-site maxima match the upper bounds.
+11 M + 10 O <= 1310   equality at M = 0 10 20 30
+6 M + 5 O <= 670   equality at M = 30 35
+5 M + 4 O <= 543   equality at M = 35 39 43
+7 M + 5 O <= 711   equality at M = 43 48
+3 M + 2 O <= 294   equality at M = 48 50
+5 M + 3 O <= 466   equality at M = 50 53
+2 M + 1 O <= 173   equality at M = 53 54 55 56 57
+11 M + 5 O <= 922   equality at M = 57 62
+17 M + 6 O <= 1342   equality at M = 62 68
+6 M + 1 O <= 439   equality at M = 68 69
+Every nonzero lattice point occurs. Total pairs: 6259
+Independent sums checked by max-plus convolution for 1 to 12 frames.

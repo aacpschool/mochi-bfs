@@ -1,0 +1,8 @@
+25 9000 3 256 D 9006 goals 438 leaves by depth [(1, 6), (2, 12)]
+31 48000 4 512 D 48008 goals 4554 leaves by depth [(1, 8), (2, 56)]
+37 100000 5 256 D 100006 goals 3798 leaves by depth [(1, 6), (2, 72), (3, 16)]
+brute 12285
+columns 17957
+mixed 922
+multiple bands 1461
+peak bands 8
